@@ -1,4 +1,4 @@
-# ABACUS Knowledge Wiki 索引
+# ABACUS 知识库索引
 
 > 知识库导航中心
 
@@ -18,7 +18,54 @@
 | **计算类型** | [[entities/calculation-types/]] | SCF/relax/band 等 | 0 |
 | **最佳实践** | [[synthesis/]] | 材料计算最佳实践 | 2 |
 | **失败模式** | [[failures/]] | 常见失败及解决方案 | 2 |
-| **来源摘要** | [[sources/]] | 源码/论文摘要 | 8 |
+| **源码模块** | [[sources/]] | 源码/论文摘要 | 19 |
+
+---
+
+## 源码模块索引
+
+### 一级模块
+
+| 模块 | 功能 | 页面 |
+|------|------|------|
+| **module_parameter** | 参数定义 | [[abacus-module-parameter]] |
+| **module_io** | 输入输出 | [[abacus-module-io]] |
+| **module_base** | 基础工具 | [[abacus-module-base]] |
+| **module_basis** | 基组 | [[abacus-module-basis]] |
+| **module_cell** | 晶胞处理 | [[abacus-module-cell]] |
+| **module_elecstate** | 电子态 | [[abacus-module-elecstate]] |
+| **module_esolver** | 电子求解器 | [[abacus-module-esolver]] |
+| **module_hamilt_general** | 通用哈密顿量 | [[abacus-module-hamilt-general]] |
+| **module_hamilt_pw** | PW 哈密顿量 | [[abacus-module-hamilt-pw]] |
+| **module_hamilt_lcao** | LCAO 哈密顿量 | [[abacus-module-hamilt-lcao]] |
+| **module_hsolver** | 哈密顿求解器 | [[abacus-module-hsolver]] |
+| **module_relax** | 结构优化 | [[abacus-module-relax]] |
+| **module_md** | 分子动力学 | [[abacus-module-md]] |
+| **module_lr** | 线性响应 | [[abacus-module-lr]] |
+| **module_psi** | 波函数 | [[abacus-module-psi]] |
+| **module_ri** | 分辨率恒等 | [[abacus-module-ri]] |
+
+### 二级子模块
+
+| 父模块 | 子模块 | 功能 |
+|--------|--------|------|
+| module_base | module_mixing | 电荷混合算法 |
+| module_base | module_device | 设备管理 |
+| module_basis | module_pw | 平面波基组 |
+| module_basis | module_ao | 原子轨道基组 |
+| module_basis | module_nao | 数值原子轨道 |
+| module_cell | module_symmetry | 对称性分析 |
+| module_elecstate | module_charge | 电荷密度 |
+| module_elecstate | module_dm | 密度矩阵 |
+| module_hamilt_general | module_xc | 交换相关泛函 |
+| module_hamilt_general | module_vdw | 范德华修正 |
+| module_hamilt_general | module_ewald | Ewald 求和 |
+| module_hamilt_lcao | module_deepks | DeePKS |
+| module_hamilt_lcao | module_dftu | DFT+U |
+| module_hamilt_lcao | module_gint | 网格积分 |
+| module_hamilt_pw | hamilt_pwdft | PW DFT |
+| module_hamilt_pw | hamilt_ofdft | OFDFT |
+| module_hamilt_pw | hamilt_stodft | 随机DFT |
 
 ---
 
@@ -26,22 +73,14 @@
 
 ### INPUT 参数
 
-| 参数 | 类型 | 范围 | 默认值 | 来源 |
-|------|------|------|--------|------|
-| [[ecutwfc]] | Real | > 0 | 0 (必设) | [[abacus-module-parameter]] |
-| [[scf_nmax]] | Integer | 1-1000+ | 100 | [[abacus-module-parameter]] |
-| [[mixing_beta]] | Real | 0-1 | -1 (自动) | [[abacus-module-parameter]] |
-| [[kpoints]] | Grid | - | 自动 | [[abacus-module-cell]] |
-| [[smearing]] | Real | 0-0.1 | 0.015 | [[abacus-module-parameter]] |
-| [[nspin]] | Integer | 1,2,4 | 1 | [[abacus-module-parameter]] |
-
-### STRU 参数
-
-| 参数 | 说明 | 来源 |
-|------|------|------|
-| lattice_constant | 晶格常数 | [[abacus-module-cell]] |
-| atomic_positions | 原子位置 | [[abacus-module-cell]] |
-| mag | 原子磁矩 | [[nspin]] |
+| 参数 | 类型 | 范围 | 默认值 | 模块来源 |
+|------|------|------|--------|---------|
+| [[ecutwfc]] | Real | > 0 | 0 | module_parameter |
+| [[scf_nmax]] | Integer | 1-1000+ | 100 | module_parameter |
+| [[mixing_beta]] | Real | 0-1 | -1 | module_parameter |
+| [[kpoints]] | Grid | - | 自动 | module_cell |
+| [[smearing]] | Real | 0-0.1 | 0.015 | module_parameter |
+| [[nspin]] | Integer | 1,2,4 | 1 | module_parameter |
 
 ---
 
@@ -53,18 +92,6 @@
 | [[Si]] | 半导体 | ecutwfc: 60-80 Ry | - |
 | [[Cu]] | 金属 | ecutwfc: 50-70 Ry, smearing | - |
 | [[O]] | 阴离子 | 配合金属元素 | [[case-Fe2O3-relax-001]] |
-
----
-
-## 计算类型索引
-
-| 类型 | 说明 | 求解器 |
-|------|------|--------|
-| **scf** | 自洽场计算 | ESolver_KS |
-| **relax** | 结构优化 | ESolver_KS + Relax |
-| **cell-relax** | 晶胞优化 | ESolver_KS + Relax |
-| **nscf** | 非自洽计算 | ESolver_KS |
-| **md** | 分子动力学 | ESolver_KS + MD |
 
 ---
 
@@ -86,36 +113,48 @@
 
 ---
 
-## 来源索引
+## 模块依赖图
 
-### ABACUS 源码模块
-
-| 模块 | 功能 | 页面 |
-|------|------|------|
-| **module_parameter** | 参数定义 | [[abacus-module-parameter]] |
-| **module_io** | 输入输出 | [[abacus-module-io]] |
-| **module_cell** | 晶胞处理 | [[abacus-module-cell]] |
-| **module_esolver** | 电子求解 | [[abacus-module-esolver]] |
-| **module_relax** | 结构优化 | [[abacus-module-relax]] |
-
-### 文档
-
-| 文档 | 主题 | 页面 |
-|------|------|------|
-| ABACUS 官方文档 | INPUT 参数 | [[abacus-docs-input-main]] |
-| ABACUS 源码概览 | 模块结构 | [[abacus-source-modules]] |
+```
+main.cpp
+    ↓
+driver.cpp
+    ↓
+module_parameter (参数)
+    ↓
+module_io (读取 INPUT)
+    ↓
+module_cell (结构)
+    ↓
+module_basis (基组)
+    ↓
+module_elecstate (电子态)
+    ↓
+module_hamilt_* (哈密顿量)
+    ├── module_hamilt_general (XC, vdw, Ewald)
+    ├── module_hamilt_pw (PW)
+    └── module_hamilt_lcao (LCAO)
+    ↓
+module_hsolver (求解器)
+    ↓
+module_esolver (SCF)
+    ├── relax → module_relax
+    └── md → module_md
+```
 
 ---
 
 ## 统计
 
 ```
-总页面数: 24
+总页面数: 35
 参数定义: 6
 元素特性: 4
 最佳实践: 2
 失败模式: 2
-源码模块: 6
+源码模块: 16
+来源摘要: 3
+案例文档: 2
 ```
 
 ---

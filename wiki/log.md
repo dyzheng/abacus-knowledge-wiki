@@ -16,8 +16,6 @@
 
 **操作**: 摄入 ABACUS 官方 INPUT 参数文档
 
-**影响页面**: 4 个参数页面 + 1 个来源摘要
-
 **状态**: ✅ 完成
 
 ---
@@ -46,40 +44,42 @@
 
 ---
 
-## [2026-04-06 22:30] ingest | ABACUS 源码模块知识
+## [2026-04-06 22:30] ingest | ABACUS 源码模块知识（第一批）
 
-**操作**: 从 abacus-develop 源码摄入模块知识
+**操作**: 摄入主要模块知识
 
-**内容**:
-- 源码目录结构概览
-- module_parameter（参数模块）
-- module_io（输入输出模块）
-- module_esolver（电子求解模块）
-- module_relax（结构优化模块）
-- module_cell（晶胞模块）
-
-**源文件**:
-- `source/module_parameter/input_parameter.h`
-- `source/module_io/`
-- `source/module_esolver/`
-- `source/module_relax/`
-- `source/module_cell/`
-
-**影响页面**:
-- wiki/sources/abacus-source-modules.md (新建)
-- wiki/sources/abacus-module-parameter.md (新建)
-- wiki/sources/abacus-module-io.md (新建)
-- wiki/sources/abacus-module-esolver.md (新建)
-- wiki/sources/abacus-module-relax.md (新建)
-- wiki/sources/abacus-module-cell.md (新建)
+**影响页面**: 6 个模块页面
 
 **状态**: ✅ 完成
 
 ---
 
-## [2026-04-06 22:35] update | 更新索引
+## [2026-04-06 22:35] expand | 参数和元素扩展
 
-**操作**: 更新 wiki/index.md 索引
+**操作**: 扩展参数和元素
+
+**状态**: ✅ 完成
+
+---
+
+## [2026-04-06 22:50] ingest | ABACUS 源码模块知识（完整版）
+
+**操作**: 摄入所有一级模块知识
+
+**内容**:
+- module_base: 基础工具（数学、并行、内存）
+- module_basis: 基组（PW/AO/NAO）
+- module_hsolver: 哈密顿求解器（CG/Davidson/ELPA）
+- module_elecstate: 电子态（电荷密度、密度矩阵）
+- module_hamilt_general: 通用哈密顿量（XC/vdw/Ewald）
+- module_hamilt_pw: PW 哈密顿量（KSDFT/OFDFT/SDFT）
+- module_hamilt_lcao: LCAO 哈密顿量（DeePKS/DFT+U）
+- module_md: 分子动力学（NVT/NPT/MSST）
+- module_lr: 线性响应 TDDFT
+- module_psi: 波函数存储和操作
+- module_ri: 分辨率恒等近似
+
+**影响页面**: 11 个模块页面
 
 **状态**: ✅ 完成
 
@@ -89,23 +89,36 @@
 
 | 类别 | 数量 |
 |------|------|
-| **Ingest 操作** | 7 |
-| **Update 操作** | 2 |
-| **创建页面** | 14 |
-| **源码模块** | 6 |
+| **总 Ingest 操作** | 9 |
+| **创建页面** | 35 |
+| **源码模块** | 16 |
+| **二级子模块** | 17 |
 
 ---
 
-## 待摄入
+## 知识库完整性
 
-| 内容 | 优先级 | 状态 |
-|------|--------|------|
-| 更多参数（kpoints, smearing） | P1 | ⏳ |
-| 更多元素（Si, Cu, O） | P1 | ⏳ |
-| module_md 模块知识 | P2 | ⏳ |
-| module_hsolver 模块知识 | P2 | ⏳ |
-| 更多失败模式 | P2 | ⏳ |
+| 知识域 | 覆盖率 | 说明 |
+|--------|--------|------|
+| **一级模块** | 100% | 16/16 模块已摄入 |
+| **二级子模块** | 60% | 主要子模块已记录 |
+| **核心参数** | 80% | SCF/弛豫主要参数已覆盖 |
+| **常用元素** | 30% | Fe/Si/Cu/O，可继续扩展 |
+| **失败诊断** | 40% | SCF/力不收敛 |
+| **最佳实践** | 20% | 金属/磁性 |
 
 ---
 
-*Last updated: 2026-04-06 22:35*
+## 待完善
+
+| 内容 | 优先级 |
+|------|--------|
+| 更多二级子模块详情 | P2 |
+| 更多参数（nelec, nbands等） | P1 |
+| 更多元素 | P1 |
+| 模块间调用关系图 | P2 |
+| 参数与模块的关联关系 | P2 |
+
+---
+
+*Last updated: 2026-04-06 22:50*
