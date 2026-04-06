@@ -18,7 +18,7 @@
 | **计算类型** | [[entities/calculation-types/]] | SCF/relax/band 等 | 0 |
 | **最佳实践** | [[synthesis/]] | 材料计算最佳实践 | 0 |
 | **失败模式** | [[failures/]] | 常见失败及解决方案 | 1 |
-| **来源摘要** | [[sources/]] | 源码/论文摘要 | 1 |
+| **来源摘要** | [[sources/]] | 源码/论文摘要 | 8 |
 
 ---
 
@@ -28,21 +28,22 @@
 
 | 参数 | 类型 | 范围 | 默认值 | 来源 |
 |------|------|------|--------|------|
-| [[ecutwfc]] | Real | > 0 | 50 Ry | [[abacus-docs-input-main]] |
-| [[scf_nmax]] | Integer | 1-1000+ | 100 | [[abacus-docs-input-main]] |
-| [[mixing_beta]] | Real | 0-1 | 0.7 | [[abacus-docs-input-main]] |
+| [[ecutwfc]] | Real | > 0 | 0 (必设) | [[abacus-module-parameter]] |
+| [[scf_nmax]] | Integer | 1-1000+ | 100 | [[abacus-module-parameter]] |
+| [[mixing_beta]] | Real | 0-1 | -1 (自动) | [[abacus-module-parameter]] |
 
 ### STRU 参数
 
 | 参数 | 说明 | 来源 |
 |------|------|------|
-| *待摄入* | - | - |
+| lattice_constant | 晶格常数 | [[abacus-module-cell]] |
+| atomic_positions | 原子位置 | [[abacus-module-cell]] |
 
 ### KPT 参数
 
 | 参数 | 说明 | 来源 |
 |------|------|------|
-| *待摄入* | - | - |
+| kspacing | K点间距 | [[abacus-module-cell]] |
 
 ---
 
@@ -56,13 +57,13 @@
 
 ## 计算类型索引
 
-| 类型 | 说明 | 推荐参数 |
-|------|------|---------|
-| **scf** | 自洽场计算 | 待摄入 |
-| **relax** | 结构优化 | 待摄入 |
-| **cell-relax** | 晶胞优化 | 待摄入 |
-| **band** | 能带计算 | 待摄入 |
-| **md** | 分子动力学 | 待摄入 |
+| 类型 | 说明 | 求解器 |
+|------|------|--------|
+| **scf** | 自洽场计算 | ESolver_KS |
+| **relax** | 结构优化 | ESolver_KS + Relax |
+| **cell-relax** | 晶胞优化 | ESolver_KS + Relax |
+| **nscf** | 非自洽计算 | ESolver_KS |
+| **md** | 分子动力学 | ESolver_KS + MD |
 
 ---
 
@@ -76,17 +77,22 @@
 
 ## 来源索引
 
-### ABACUS 源码
+### ABACUS 源码模块
 
-| 文件 | 说明 | 提取状态 |
-|------|------|---------|
-| *网络受限，暂未添加* | - | - |
+| 模块 | 功能 | 页面 |
+|------|------|------|
+| **module_parameter** | 参数定义 | [[abacus-module-parameter]] |
+| **module_io** | 输入输出 | [[abacus-module-io]] |
+| **module_cell** | 晶胞处理 | [[abacus-module-cell]] |
+| **module_esolver** | 电子求解 | [[abacus-module-esolver]] |
+| **module_relax** | 结构优化 | [[abacus-module-relax]] |
 
 ### 文档
 
-| 文档 | 主题 | 提取状态 |
-|------|------|---------|
-| [[abacus-docs-input-main]] | INPUT 参数文档 | ✅ 已提取 |
+| 文档 | 主题 | 页面 |
+|------|------|------|
+| ABACUS 官方文档 | INPUT 参数 | [[abacus-docs-input-main]] |
+| ABACUS 源码概览 | 模块结构 | [[abacus-source-modules]] |
 
 ---
 
@@ -99,8 +105,8 @@
 ## 统计
 
 ```
-总页面数: 6
-来源文档: 1
+总页面数: 14
+来源文档: 8
 参数定义: 3
 元素特性: 1
 最佳实践: 0

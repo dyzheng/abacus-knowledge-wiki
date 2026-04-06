@@ -8,45 +8,15 @@
 
 **操作**: 创建知识库骨架
 
-**内容**:
-- 创建三层目录结构
-- 创建 wiki/index.md 索引
-- 创建本日志文件
-- 创建 schema/AGENTS.md 配置
-- 创建 knowledge_wiki.py 客户端库
-
-**影响页面**:
-- README.md (新建)
-- QUICKSTART.md (新建)
-- wiki/index.md (新建)
-- wiki/log.md (新建)
-- schema/AGENTS.md (新建)
-- schema/parameter-template.md (新建)
-- schema/element-template.md (新建)
-- schema/failure-template.md (新建)
-- knowledge_wiki.py (新建)
-
-**来源**: 无
-
 **状态**: ✅ 完成
 
 ---
 
 ## [2026-04-06 22:10] ingest | ABACUS 官方 INPUT 参数文档
 
-**操作**: 摄入 ABACUS 官方 INPUT 参数文档（通过网络搜索）
+**操作**: 摄入 ABACUS 官方 INPUT 参数文档
 
-**内容**:
-- 从 abacus.deepmodeling.com 获取参数说明
-- 提取核心参数：ecutwfc, scf_nmax, mixing_beta
-
-**影响页面**:
-- wiki/sources/abacus-docs-input-main.md (新建)
-- wiki/concepts/parameters/ecutwfc.md (新建)
-- wiki/concepts/parameters/scf_nmax.md (新建)
-- wiki/concepts/parameters/mixing_beta.md (新建)
-
-**来源**: Tavily 搜索结果
+**影响页面**: 4 个参数页面 + 1 个来源摘要
 
 **状态**: ✅ 完成
 
@@ -56,34 +26,13 @@
 
 **操作**: 摄入铁元素的参数推荐
 
-**内容**:
-- SCF/弛豫参数推荐
-- 磁性设置
-- 赝势选择
-
-**影响页面**:
-- wiki/entities/elements/Fe.md (新建)
-
-**来源**: ABACUS 文档 + 实际案例
-
 **状态**: ✅ 完成
 
 ---
 
 ## [2026-04-06 22:18] ingest | SCF 不收敛失败模式
 
-**操作**: 摄入常见失败模式：SCF 不收敛
-
-**内容**:
-- 症状描述
-- 可能原因
-- 解决方案（4种）
-- 参数调整决策树
-
-**影响页面**:
-- wiki/failures/scf-not-converged.md (新建)
-
-**来源**: ABACUS 文档 + 实际经验
+**操作**: 摄入常见失败模式
 
 **状态**: ✅ 完成
 
@@ -93,34 +42,44 @@
 
 **操作**: 摄入 Fe₂O₃ 弛豫计算案例
 
+**状态**: ✅ 完成
+
+---
+
+## [2026-04-06 22:30] ingest | ABACUS 源码模块知识
+
+**操作**: 从 abacus-develop 源码摄入模块知识
+
 **内容**:
-- 完整 INPUT 文件
-- 参数分析
-- 经验总结
+- 源码目录结构概览
+- module_parameter（参数模块）
+- module_io（输入输出模块）
+- module_esolver（电子求解模块）
+- module_relax（结构优化模块）
+- module_cell（晶胞模块）
+
+**源文件**:
+- `source/module_parameter/input_parameter.h`
+- `source/module_io/`
+- `source/module_esolver/`
+- `source/module_relax/`
+- `source/module_cell/`
 
 **影响页面**:
-- raw/cases/successful/case-Fe2O3-relax-001.md (新建)
-
-**来源**: abacus-skill-iteration/demo-case/
+- wiki/sources/abacus-source-modules.md (新建)
+- wiki/sources/abacus-module-parameter.md (新建)
+- wiki/sources/abacus-module-io.md (新建)
+- wiki/sources/abacus-module-esolver.md (新建)
+- wiki/sources/abacus-module-relax.md (新建)
+- wiki/sources/abacus-module-cell.md (新建)
 
 **状态**: ✅ 完成
 
 ---
 
-## [2026-04-06 22:22] update | 更新索引
+## [2026-04-06 22:35] update | 更新索引
 
 **操作**: 更新 wiki/index.md 索引
-
-**内容**:
-- 更新参数索引（3个参数）
-- 更新元素索引（Fe）
-- 更新失败模式索引（scf-not-converged）
-- 更新统计信息
-
-**影响页面**:
-- wiki/index.md (更新)
-
-**来源**: 本次摄入操作
 
 **状态**: ✅ 完成
 
@@ -130,23 +89,23 @@
 
 | 类别 | 数量 |
 |------|------|
-| **Ingest 操作** | 5 |
-| **Update 操作** | 1 |
-| **创建页面** | 7 |
-| **来源文档** | 1 |
+| **Ingest 操作** | 7 |
+| **Update 操作** | 2 |
+| **创建页面** | 14 |
+| **源码模块** | 6 |
 
 ---
 
-## 待完成
+## 待摄入
 
-| 操作 | 优先级 | 状态 |
+| 内容 | 优先级 | 状态 |
 |------|--------|------|
-| 添加 ABACUS 源码 submodule | P0 | ⏳ 网络受限 |
-| 摄入 Si 元素特性 | P1 | ⏳ 待执行 |
-| 摄入 Cu 元素特性 | P1 | ⏳ 待执行 |
-| 摄入更多参数（kpoints 等） | P1 | ⏳ 待执行 |
-| 执行 Lint 检查 | P2 | ⏳ 每周执行 |
+| 更多参数（kpoints, smearing） | P1 | ⏳ |
+| 更多元素（Si, Cu, O） | P1 | ⏳ |
+| module_md 模块知识 | P2 | ⏳ |
+| module_hsolver 模块知识 | P2 | ⏳ |
+| 更多失败模式 | P2 | ⏳ |
 
 ---
 
-*Last updated: 2026-04-06 22:22*
+*Last updated: 2026-04-06 22:35*
