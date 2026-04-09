@@ -1843,3 +1843,30 @@ python3 tools/index_builder.py /root/projects/abacus-knowledge-wiki --verbose
 **Git commits**: fa68bef + 570ade2
 
 **状态**: ✅ 完成
+
+## [2026-04-09 08:30] 大模块提取 | 完成 7 个核心模块 AST
+
+**操作**: 提取 module_io 和 module_base 大模块（排除 test）
+
+**新建文件**:
+- `graphify-out/module_io_ast.json` - IO 模块（612 nodes, 1693 edges）
+- `graphify-out/module_base_ast.json` - Base 模块（801 nodes, 1704 edges）
+- `graphify-out/abacus_ast_v3.json` - 完整合并（2903 nodes, 7889 edges）
+- `graphify-out/abacus_graph.html` - 交互式可视化
+- `wiki/data/ast-extraction-summary.md` - 完整提取报告
+
+**核心统计**:
+| 指标 | v2 | v3 | 增长 |
+|------|-----|-----|------|
+| Nodes | 1655 | **2903** | +75% |
+| Edges | 4492 | **7889** | +76% |
+| Modules | 5 | **7** | +40% |
+| Token cost | 0 | **0** | 不变 |
+| Confidence | 91.7% | **90.8%** | 稳定 |
+
+**高度节点发现**:
+- parameter.cpp (degree 190) - 最被依赖的文件
+- module_base 是底层基础设施（被 5 个模块依赖）
+- 跨模块导入: io->base (321), hsolver->base (176)
+
+**状态**: ✅ 完成
