@@ -1934,3 +1934,41 @@ python3 tools/index_builder.py /root/projects/abacus-knowledge-wiki --verbose
 - 消歧逻辑
 
 **状态**: ✅ Phase 2 完成
+
+## [2026-04-09 11:45] Phase 3 实施 | Agent 查询接口
+
+**操作**: 完成 Phase 3 - Agent 查询接口实现
+
+**新建文件**:
+- `tools/physical_quantity_query.py` - 物理量状态查询接口
+
+**核心成果**:
+1. **消歧逻辑**: 根据查询上下文识别用户意图
+   - SCF 收敛 → 返回 rho_in/rho_out
+   - E_xc 能量 → 返回 rho_symm
+   - 混合参数 → 返回 rho_mix
+
+2. **属性过滤**: 支持按 stage/iteration/confidence 过滤
+
+3. **转换路径查询**: 追踪完整状态转换链
+
+**测试结果**:
+```
+示例 1: 消歧查询
+  查询: 'SCF 不收敛，rho 的值是多少'
+  结果: 6 个节点 (in/out 状态)
+
+示例 2: 能量计算查询
+  查询: 'E_xc 用的是哪个 rho？'
+  结果: 3 个节点 (symm 状态)
+
+示例 3: 转换路径
+  路径: in → symm
+  步数: 3 (solves_to → mixed_to → symmetrized_to)
+```
+
+**下一步 (Phase 4)**:
+- Lint 规则定义
+- 一致性检查
+
+**状态**: ✅ Phase 3 完成
