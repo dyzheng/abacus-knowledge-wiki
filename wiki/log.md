@@ -2010,3 +2010,29 @@ python3 tools/index_builder.py /root/projects/abacus-knowledge-wiki --verbose
 | Phase 4 | Lint 规则 | ✅ 完成 | 12:03 |
 
 **状态**: ✅ 全部完成
+
+## [2026-04-09 15:47] 案例录入：GaAs 5×5×5 超胞受力异常
+
+**问题**：5×5×5 超胞 Ga 原子受力非零，但 4×4×4 超胞受力为零
+
+**诊断**：
+- 点群和空间群一致 ✅
+- k 点稠密 ✅
+- SCF 收敛 ✅
+- FFT 网格：4×4×4 为 200×200×200，5×5×5 为 243×243×243
+
+**根因**：243 不是 4 的倍数，与 T_d 点群的 4 次旋转轴不兼容
+
+**解决方案**：
+1. 调整 ecutwfc 使 FFT 网格为 4 的倍数
+2. 禁用对称性 (symmetry=0)
+3. 使用偶数倍超胞
+
+**新建文件**：
+- `wiki/cases/force-anomaly-gaas-supercell-fft-grid.md`
+
+**更新文件**：
+- `wiki/parameters/symmetry.md`: 添加 FFT 网格对称性要求
+- `wiki/concepts/physical-quantities/charge-density-states.md`: 添加 FFT 网格注意事项
+
+**状态**: ✅ 完成

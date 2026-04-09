@@ -172,3 +172,9 @@ module_esolver (SCF)
 
 *Created: 2026-04-06*
 *Last updated: 2026-04-06*
+---
+
+## 案例分析
+
+- [GaAs 5×5×5 超胞受力异常 - FFT 网格问题](cases/force-anomaly-gaas-supercell-fft-grid.md) ✅
+
