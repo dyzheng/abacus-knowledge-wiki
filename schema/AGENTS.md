@@ -274,6 +274,43 @@ filtered = [n for n in nodes if n.get("stage") == "out"]
 |------|------|
 | `tools/generate_transformation_edges.py` | 从配置生成转换边 |
 | `tools/generate_state_graph.py` | 生成状态图数据 |
+| `tools/physical_quantity_query.py` | Agent 查询接口 |
+| `tools/wiki_linter_v2.py` | 知识库一致性检查 |
+
+---
+
+## Lint 规则
+
+### 检查项目
+
+| 规则 | 严重程度 | 说明 |
+|------|---------|------|
+| rho-state-unannotated | INFO | rho 状态引用未标注置信度 |
+| invalid-confidence | ERROR | 无效的置信度值 |
+| unknown-relation | WARNING | 未知的转换边类型 |
+| invalid-stage | ERROR | 无效的阶段值 |
+| missing-state-graph | WARNING | 状态图数据文件缺失 |
+
+### 运行方式
+
+```bash
+# 检查知识库一致性
+python3 tools/wiki_linter_v2.py
+
+# 报告位置
+# wiki/data/lint-report.md
+```
+
+### 检查结果示例
+
+```
+检查完成，发现 65 个问题
+  ERROR: 0
+  WARNING: 0
+  INFO: 65
+```
+
+**注意**：INFO 级别问题通常是日志文件中的引用，不影响知识库质量。
 
 ---
 

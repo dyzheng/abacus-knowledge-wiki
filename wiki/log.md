@@ -1972,3 +1972,41 @@ python3 tools/index_builder.py /root/projects/abacus-knowledge-wiki --verbose
 - 一致性检查
 
 **状态**: ✅ Phase 3 完成
+
+## [2026-04-09 12:03] Phase 4 实施 | Lint 规则
+
+**操作**: 完成 Phase 4 - Lint 规则
+
+**新建文件**:
+- `tools/wiki_linter_v2.py` - 知识库一致性检查器
+- `wiki/data/lint-report.md` - 检查报告
+
+**检查规则**:
+| 规则 | 严重程度 | 说明 |
+|------|---------|------|
+| rho-state-unannotated | INFO | rho 状态引用未标注置信度 |
+| invalid-confidence | ERROR | 无效的置信度值 |
+| unknown-relation | WARNING | 未知的转换边类型 |
+| invalid-stage | ERROR | 无效的阶段值 |
+| missing-state-graph | WARNING | 状态图数据文件缺失 |
+
+**检查结果**:
+```
+检查文件数: 110
+问题总数: 65
+  ERROR: 0
+  WARNING: 0
+  INFO: 65
+```
+
+**结论**: 知识库一致性良好，无 ERROR 和 WARNING。
+
+**完整实施进度**:
+| Phase | 内容 | 状态 | 完成时间 |
+|-------|------|------|---------|
+| Phase 1 | 配置文件定义 | ✅ 完成 | 11:32 |
+| Phase 2 | AST 扩展 + 状态图 | ✅ 完成 | 11:37 |
+| Phase 3 | Agent 查询接口 | ✅ 完成 | 11:45 |
+| Phase 4 | Lint 规则 | ✅ 完成 | 12:03 |
+
+**状态**: ✅ 全部完成
