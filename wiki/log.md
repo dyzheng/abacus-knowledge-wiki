@@ -2036,3 +2036,28 @@ python3 tools/index_builder.py /root/projects/abacus-knowledge-wiki --verbose
 - `wiki/concepts/physical-quantities/charge-density-states.md`: 添加 FFT 网格注意事项
 
 **状态**: ✅ 完成
+
+## [2026-04-09 16:27] DFT+U 文档更新：PW/LCAO 投影算符统一性
+
+**问题**：之前错误认为 PW 和 LCAO 的 DFT+U 投影算符不同
+
+**修正**：
+- PW 和 LCAO 使用**相同的投影算符**（数值原子轨道调制投影轨道）
+- 投影函数来源相同：轨道文件
+- U 值定义相同，可以直接迁移
+- 精度差异来自基组收敛性，不是投影算符
+
+**更新文件**：
+- `wiki/sources/abacus-pw-operator-dftu.md`: 添加 PW/LCAO 统一性章节
+- `wiki/synthesis/dftu-faq.md`: 新建 DFT+U 常见问题页面
+
+**核心结论**：
+```
+| 方面 | PW | LCAO | 结论 |
+|------|-----|------|------|
+| 投影算符 | 数值原子轨道调制投影 | 数值原子轨道调制投影 | 相同 |
+| U 值定义 | 基于投影算符 | 基于投影算符 | 定义相同 |
+| U 值迁移 | ✅ 可迁移 | ✅ 可迁移 | 直接迁移 |
+```
+
+**状态**: ✅ 完成

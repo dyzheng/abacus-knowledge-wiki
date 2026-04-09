@@ -178,3 +178,8 @@ module_esolver (SCF)
 
 - [GaAs 5×5×5 超胞受力异常 - FFT 网格问题](cases/force-anomaly-gaas-supercell-fft-grid.md) ✅
 
+
+### DFT+U 相关
+
+- [DFT+U 常见问题](synthesis/dftu-faq.md) ✅
+
