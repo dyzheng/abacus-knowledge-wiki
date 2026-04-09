@@ -147,6 +147,20 @@ SCF 迭代可以看作状态机：
 └─────────────────────────────────────────────────────────────┘
 ```
 
+### 状态图数据
+
+**数据文件**: `graphify-out/state_graph.json`
+
+**生成命令**:
+```bash
+python3 tools/generate_state_graph.py
+```
+
+**当前数据**:
+- 节点数: 12（3 次迭代 × 4 个状态）
+- 边数: 11（转换边 + 迭代边）
+- 置信度: 3 EXTRACTED, 1 INFERRED per iteration
+
 ---
 
 ## 常见问题

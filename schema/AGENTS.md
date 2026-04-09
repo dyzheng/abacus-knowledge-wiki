@@ -260,6 +260,21 @@ filtered = [n for n in nodes if n.get("stage") == "out"]
 /graphify path "rho_in" "rho_symm"
 ```
 
+### 状态图数据文件
+
+| 文件 | 说明 |
+|------|------|
+| `graphify-out/state_graph.json` | 状态节点和边 |
+| `graphify-out/transformation_edges.json` | AST 提取的转换边 |
+| `schema/transformation_config.yaml` | 转换函数配置 |
+
+### 工具脚本
+
+| 脚本 | 用途 |
+|------|------|
+| `tools/generate_transformation_edges.py` | 从配置生成转换边 |
+| `tools/generate_state_graph.py` | 生成状态图数据 |
+
 ---
 
 ## 页面模板

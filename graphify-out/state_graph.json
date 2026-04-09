@@ -1,0 +1,451 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-04-09T11:40:31.226333",
+  "entity": "ChargeDensity",
+  "nodes": [
+    {
+      "id": "charge_density_iter1_in",
+      "label": "ρ_in (iter 1)",
+      "type": "ChargeDensityState",
+      "entity": "ChargeDensity",
+      "attributes": {
+        "stage": "in",
+        "iteration": 1,
+        "representation": "real"
+      },
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "description": "输入电荷密度，当前迭代的初始值"
+    },
+    {
+      "id": "charge_density_iter1_out",
+      "label": "ρ_out (iter 1)",
+      "type": "ChargeDensityState",
+      "entity": "ChargeDensity",
+      "attributes": {
+        "stage": "out",
+        "iteration": 1,
+        "representation": "real"
+      },
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "description": "输出电荷密度，KS 求解后的结果"
+    },
+    {
+      "id": "charge_density_iter1_mix",
+      "label": "ρ_mix (iter 1)",
+      "type": "ChargeDensityState",
+      "entity": "ChargeDensity",
+      "attributes": {
+        "stage": "mix",
+        "iteration": 1,
+        "representation": "real"
+      },
+      "confidence": "INFERRED",
+      "confidence_score": 0.7,
+      "description": "混合电荷密度，rho_in 和 rho_out 的混合"
+    },
+    {
+      "id": "charge_density_iter1_symm",
+      "label": "ρ_symm (iter 1)",
+      "type": "ChargeDensityState",
+      "entity": "ChargeDensity",
+      "attributes": {
+        "stage": "symm",
+        "iteration": 1,
+        "representation": "real"
+      },
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "description": "对称化电荷密度，应用晶体对称性后的结果"
+    },
+    {
+      "id": "charge_density_iter2_in",
+      "label": "ρ_in (iter 2)",
+      "type": "ChargeDensityState",
+      "entity": "ChargeDensity",
+      "attributes": {
+        "stage": "in",
+        "iteration": 2,
+        "representation": "real"
+      },
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "description": "输入电荷密度，当前迭代的初始值"
+    },
+    {
+      "id": "charge_density_iter2_out",
+      "label": "ρ_out (iter 2)",
+      "type": "ChargeDensityState",
+      "entity": "ChargeDensity",
+      "attributes": {
+        "stage": "out",
+        "iteration": 2,
+        "representation": "real"
+      },
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "description": "输出电荷密度，KS 求解后的结果"
+    },
+    {
+      "id": "charge_density_iter2_mix",
+      "label": "ρ_mix (iter 2)",
+      "type": "ChargeDensityState",
+      "entity": "ChargeDensity",
+      "attributes": {
+        "stage": "mix",
+        "iteration": 2,
+        "representation": "real"
+      },
+      "confidence": "INFERRED",
+      "confidence_score": 0.7,
+      "description": "混合电荷密度，rho_in 和 rho_out 的混合"
+    },
+    {
+      "id": "charge_density_iter2_symm",
+      "label": "ρ_symm (iter 2)",
+      "type": "ChargeDensityState",
+      "entity": "ChargeDensity",
+      "attributes": {
+        "stage": "symm",
+        "iteration": 2,
+        "representation": "real"
+      },
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "description": "对称化电荷密度，应用晶体对称性后的结果"
+    },
+    {
+      "id": "charge_density_iter3_in",
+      "label": "ρ_in (iter 3)",
+      "type": "ChargeDensityState",
+      "entity": "ChargeDensity",
+      "attributes": {
+        "stage": "in",
+        "iteration": 3,
+        "representation": "real"
+      },
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "description": "输入电荷密度，当前迭代的初始值"
+    },
+    {
+      "id": "charge_density_iter3_out",
+      "label": "ρ_out (iter 3)",
+      "type": "ChargeDensityState",
+      "entity": "ChargeDensity",
+      "attributes": {
+        "stage": "out",
+        "iteration": 3,
+        "representation": "real"
+      },
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "description": "输出电荷密度，KS 求解后的结果"
+    },
+    {
+      "id": "charge_density_iter3_mix",
+      "label": "ρ_mix (iter 3)",
+      "type": "ChargeDensityState",
+      "entity": "ChargeDensity",
+      "attributes": {
+        "stage": "mix",
+        "iteration": 3,
+        "representation": "real"
+      },
+      "confidence": "INFERRED",
+      "confidence_score": 0.7,
+      "description": "混合电荷密度，rho_in 和 rho_out 的混合"
+    },
+    {
+      "id": "charge_density_iter3_symm",
+      "label": "ρ_symm (iter 3)",
+      "type": "ChargeDensityState",
+      "entity": "ChargeDensity",
+      "attributes": {
+        "stage": "symm",
+        "iteration": 3,
+        "representation": "real"
+      },
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "description": "对称化电荷密度，应用晶体对称性后的结果"
+    }
+  ],
+  "edges": [
+    {
+      "source": "charge_density_iter1_in",
+      "target": "charge_density_iter1_out",
+      "relation": "solves_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "function": "hamilt2density()",
+      "source_module": "module_esolver",
+      "condition": null,
+      "description": "SCF 求解：ρ_out = F[ρ_in]"
+    },
+    {
+      "source": "charge_density_iter1_out",
+      "target": "charge_density_iter1_mix",
+      "relation": "mixed_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.7,
+      "function": "mix_rho()",
+      "source_module": "module_base/module_mixing",
+      "condition": "mixing_beta > 0",
+      "description": "电荷密度混合：ρ_mix = (1-β)ρ_in + βρ_out"
+    },
+    {
+      "source": "charge_density_iter1_mix",
+      "target": "charge_density_iter1_symm",
+      "relation": "symmetrized_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "function": "Symmetry_rho::begin()",
+      "source_module": "module_cell/module_symmetry",
+      "condition": "symmetry = 1",
+      "description": "电荷密度对称化：FFT → 对称化 → IFFT"
+    },
+    {
+      "source": "charge_density_iter1_symm",
+      "target": "charge_density_iter2_in",
+      "relation": "next_iteration",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "function": null,
+      "condition": "not converged",
+      "description": "进入下一次 SCF 迭代"
+    },
+    {
+      "source": "charge_density_iter2_in",
+      "target": "charge_density_iter2_out",
+      "relation": "solves_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "function": "hamilt2density()",
+      "source_module": "module_esolver",
+      "condition": null,
+      "description": "SCF 求解：ρ_out = F[ρ_in]"
+    },
+    {
+      "source": "charge_density_iter2_out",
+      "target": "charge_density_iter2_mix",
+      "relation": "mixed_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.7,
+      "function": "mix_rho()",
+      "source_module": "module_base/module_mixing",
+      "condition": "mixing_beta > 0",
+      "description": "电荷密度混合：ρ_mix = (1-β)ρ_in + βρ_out"
+    },
+    {
+      "source": "charge_density_iter2_mix",
+      "target": "charge_density_iter2_symm",
+      "relation": "symmetrized_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "function": "Symmetry_rho::begin()",
+      "source_module": "module_cell/module_symmetry",
+      "condition": "symmetry = 1",
+      "description": "电荷密度对称化：FFT → 对称化 → IFFT"
+    },
+    {
+      "source": "charge_density_iter2_symm",
+      "target": "charge_density_iter3_in",
+      "relation": "next_iteration",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "function": null,
+      "condition": "not converged",
+      "description": "进入下一次 SCF 迭代"
+    },
+    {
+      "source": "charge_density_iter3_in",
+      "target": "charge_density_iter3_out",
+      "relation": "solves_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "function": "hamilt2density()",
+      "source_module": "module_esolver",
+      "condition": null,
+      "description": "SCF 求解：ρ_out = F[ρ_in]"
+    },
+    {
+      "source": "charge_density_iter3_out",
+      "target": "charge_density_iter3_mix",
+      "relation": "mixed_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.7,
+      "function": "mix_rho()",
+      "source_module": "module_base/module_mixing",
+      "condition": "mixing_beta > 0",
+      "description": "电荷密度混合：ρ_mix = (1-β)ρ_in + βρ_out"
+    },
+    {
+      "source": "charge_density_iter3_mix",
+      "target": "charge_density_iter3_symm",
+      "relation": "symmetrized_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "function": "Symmetry_rho::begin()",
+      "source_module": "module_cell/module_symmetry",
+      "condition": "symmetry = 1",
+      "description": "电荷密度对称化：FFT → 对称化 → IFFT"
+    }
+  ],
+  "ast_transformations": [
+    {
+      "id": "transform_solve_step",
+      "type": "transformation",
+      "transformation_id": "solve_step",
+      "name": "SCF 求解",
+      "description": "从输入电荷密度求解 Kohn-Sham 方程，得到输出电荷密度",
+      "input_entity": "ChargeDensity",
+      "input_stage": "in",
+      "output_entity": "ChargeDensity",
+      "output_stage": "out",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "function": "hamilt2density()",
+      "condition": "",
+      "source_module": "module_esolver",
+      "source_files": [
+        "esolver_ks.cpp",
+        "esolver_ks_pw.cpp",
+        "esolver_ks_lcao.cpp"
+      ],
+      "ast_nodes": [
+        "esolver_ks_hamilt2density_single",
+        "esolver_ks_hamilt2density",
+        "esolver_ks_lcao_hamilt2density_single",
+        "esolver_ks_lcao_tddft_hamilt2density_single",
+        "esolver_ks_lcaopw_hamilt2density_single",
+        "esolver_ks_pw_hamilt2density_single",
+        "esolver_sdft_pw_hamilt2density_single"
+      ],
+      "ast_sources": [
+        "esolver_ks",
+        "esolver_ks_esolver_ks",
+        "esolver_ks_before_all_runners",
+        "esolver_ks_hamilt2density_single",
+        "esolver_ks_hamilt2density"
+      ],
+      "physical_meaning": "ρ_out = F[ρ_in]\nF 是 KS 映射，包含：\n1. 构建有效势 V_eff[ρ_in]\n2. 求解 KS 本征方程 H|ψ⟩ = ε|ψ⟩\n3. 从波函数计算输出密度 ρ_out = Σ|ψ|²\n"
+    },
+    {
+      "id": "transform_mix_step",
+      "type": "transformation",
+      "transformation_id": "mix_step",
+      "name": "电荷密度混合",
+      "description": "混合输入和输出电荷密度，产生下一次迭代的输入",
+      "input_entity": "ChargeDensity",
+      "input_stage": "out",
+      "output_entity": "ChargeDensity",
+      "output_stage": "mix",
+      "confidence": "INFERRED",
+      "confidence_score": 0.7,
+      "function": "mix_rho()",
+      "condition": "mixing_beta > 0",
+      "source_module": "module_base/module_mixing",
+      "source_files": [
+        "mixing.cpp",
+        "mixing_data.cpp"
+      ],
+      "ast_nodes": [
+        "charge_mixing_rho_mix_rho_recip",
+        "charge_mixing_rho_mix_rho_real",
+        "charge_mixing_rho_mix_rho"
+      ],
+      "ast_sources": [
+        "charge_mixing",
+        "charge_mixing_charge_mixing",
+        "charge_mixing_set_mixing",
+        "charge_mixing_init_mixing",
+        "charge_mixing_set_rhopw"
+      ],
+      "physical_meaning": "ρ_mix = (1-β)ρ_in + βρ_out  (简单混合)\n或更复杂的 Broyden/Pulay 混合\n"
+    },
+    {
+      "id": "transform_symmetrize_step",
+      "type": "transformation",
+      "transformation_id": "symmetrize_step",
+      "name": "电荷密度对称化",
+      "description": "对电荷密度应用晶体对称性操作",
+      "input_entity": "ChargeDensity",
+      "input_stage": "mix",
+      "output_entity": "ChargeDensity",
+      "output_stage": "symm",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "function": "Symmetry_rho::begin()",
+      "condition": "symmetry = 1",
+      "source_module": "module_cell/module_symmetry",
+      "source_files": [
+        "symmetry_rho.cpp",
+        "symmetry.cpp"
+      ],
+      "ast_nodes": [
+        "symmetry_rho_begin",
+        "get_pchg_lcao_begin",
+        "get_wf_lcao_begin",
+        "global_function_scan_begin",
+        "ndarray_begin",
+        "ndarray_cbegin"
+      ],
+      "ast_sources": [
+        "run_symmetry",
+        "run_symmetry_main",
+        "run_symmetry_calculate",
+        "symmetry",
+        "symmetry_analy_sys"
+      ],
+      "physical_meaning": "1. FFT: ρ(r) → ρ(G)  (实空间 → 倒空间)\n2. 对称化: ρ(G) → ρ_symm(G)\n3. IFFT: ρ_symm(G) → ρ_symm(r)\n"
+    },
+    {
+      "id": "transform_fft_real_to_recip",
+      "type": "transformation",
+      "transformation_id": "fft_real_to_recip",
+      "name": "实空间到倒空间",
+      "description": "FFT 变换：实空间 → 倒空间",
+      "input_entity": "ChargeDensity",
+      "input_stage": "",
+      "output_entity": "ChargeDensity",
+      "output_stage": "",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "function": "real2recip()",
+      "condition": "",
+      "source_module": "module_base",
+      "source_files": [],
+      "ast_nodes": [],
+      "ast_sources": [],
+      "physical_meaning": "ρ(G) = ∫ ρ(r) e^{-iG·r} dr\n"
+    },
+    {
+      "id": "transform_fft_recip_to_real",
+      "type": "transformation",
+      "transformation_id": "fft_recip_to_real",
+      "name": "倒空间到实空间",
+      "description": "IFFT 变换：倒空间 → 实空间",
+      "input_entity": "ChargeDensity",
+      "input_stage": "",
+      "output_entity": "ChargeDensity",
+      "output_stage": "",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "function": "recip2real()",
+      "condition": "",
+      "source_module": "module_base",
+      "source_files": [],
+      "ast_nodes": [],
+      "ast_sources": [],
+      "physical_meaning": "ρ(r) = Σ_G ρ(G) e^{iG·r}\n"
+    }
+  ],
+  "summary": {
+    "total_nodes": 12,
+    "total_edges": 11,
+    "iterations": 3,
+    "states_per_iteration": 4
+  }
+}

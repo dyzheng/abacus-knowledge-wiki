@@ -1900,3 +1900,37 @@ python3 tools/index_builder.py /root/projects/abacus-knowledge-wiki --verbose
 - 生成转换边
 
 **状态**: ✅ Phase 1 完成
+
+## [2026-04-09 11:37] Phase 2 实施 | AST 扩展与状态图生成
+
+**操作**: 完成 Phase 2 - AST 扩展
+
+**新建文件**:
+- `tools/generate_transformation_edges.py` - 转换边生成器
+- `tools/generate_state_graph.py` - 状态图生成器
+- `graphify-out/transformation_edges.json` - AST 提取的转换边
+- `graphify-out/state_graph.json` - 完整状态图数据
+
+**更新文件**:
+- `wiki/concepts/physical-quantities/charge-density-states.md`: 添加状态图数据说明
+- `schema/AGENTS.md`: 添加工具脚本说明
+
+**核心成果**:
+1. **转换边**: 识别 5 个转换函数（solves_to, mixed_to, symmetrized_to, fft 双向）
+2. **状态图**: 生成 12 个状态节点（3 迭代 × 4 状态），11 条边
+3. **AST 映射**: 找到 16 个 AST 节点对应转换函数
+
+**置信度分布**:
+- EXTRACTED: 4 条（确定性转换）
+- INFERRED: 1 条（混合，依赖参数）
+
+**AST 节点匹配**:
+- hamilt2density(): 7 个 AST 节点
+- mix_rho(): 3 个 AST 节点
+- Symmetry_rho::begin(): 6 个 AST 节点
+
+**下一步 (Phase 3)**:
+- Agent 查询接口实现
+- 消歧逻辑
+
+**状态**: ✅ Phase 2 完成

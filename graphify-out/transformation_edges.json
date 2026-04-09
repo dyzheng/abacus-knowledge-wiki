@@ -1,0 +1,169 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-04-09",
+  "source_config": "/root/projects/abacus-knowledge-wiki/schema/transformation_config.yaml",
+  "source_ast": "/root/projects/abacus-knowledge-wiki/graphify-out/abacus_ast_v3.json",
+  "edges": [
+    {
+      "id": "transform_solve_step",
+      "type": "transformation",
+      "transformation_id": "solve_step",
+      "name": "SCF 求解",
+      "description": "从输入电荷密度求解 Kohn-Sham 方程，得到输出电荷密度",
+      "input_entity": "ChargeDensity",
+      "input_stage": "in",
+      "output_entity": "ChargeDensity",
+      "output_stage": "out",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "function": "hamilt2density()",
+      "condition": "",
+      "source_module": "module_esolver",
+      "source_files": [
+        "esolver_ks.cpp",
+        "esolver_ks_pw.cpp",
+        "esolver_ks_lcao.cpp"
+      ],
+      "ast_nodes": [
+        "esolver_ks_hamilt2density_single",
+        "esolver_ks_hamilt2density",
+        "esolver_ks_lcao_hamilt2density_single",
+        "esolver_ks_lcao_tddft_hamilt2density_single",
+        "esolver_ks_lcaopw_hamilt2density_single",
+        "esolver_ks_pw_hamilt2density_single",
+        "esolver_sdft_pw_hamilt2density_single"
+      ],
+      "ast_sources": [
+        "esolver_ks",
+        "esolver_ks_esolver_ks",
+        "esolver_ks_before_all_runners",
+        "esolver_ks_hamilt2density_single",
+        "esolver_ks_hamilt2density"
+      ],
+      "physical_meaning": "ρ_out = F[ρ_in]\nF 是 KS 映射，包含：\n1. 构建有效势 V_eff[ρ_in]\n2. 求解 KS 本征方程 H|ψ⟩ = ε|ψ⟩\n3. 从波函数计算输出密度 ρ_out = Σ|ψ|²\n"
+    },
+    {
+      "id": "transform_mix_step",
+      "type": "transformation",
+      "transformation_id": "mix_step",
+      "name": "电荷密度混合",
+      "description": "混合输入和输出电荷密度，产生下一次迭代的输入",
+      "input_entity": "ChargeDensity",
+      "input_stage": "out",
+      "output_entity": "ChargeDensity",
+      "output_stage": "mix",
+      "confidence": "INFERRED",
+      "confidence_score": 0.7,
+      "function": "mix_rho()",
+      "condition": "mixing_beta > 0",
+      "source_module": "module_base/module_mixing",
+      "source_files": [
+        "mixing.cpp",
+        "mixing_data.cpp"
+      ],
+      "ast_nodes": [
+        "charge_mixing_rho_mix_rho_recip",
+        "charge_mixing_rho_mix_rho_real",
+        "charge_mixing_rho_mix_rho"
+      ],
+      "ast_sources": [
+        "charge_mixing",
+        "charge_mixing_charge_mixing",
+        "charge_mixing_set_mixing",
+        "charge_mixing_init_mixing",
+        "charge_mixing_set_rhopw"
+      ],
+      "physical_meaning": "ρ_mix = (1-β)ρ_in + βρ_out  (简单混合)\n或更复杂的 Broyden/Pulay 混合\n"
+    },
+    {
+      "id": "transform_symmetrize_step",
+      "type": "transformation",
+      "transformation_id": "symmetrize_step",
+      "name": "电荷密度对称化",
+      "description": "对电荷密度应用晶体对称性操作",
+      "input_entity": "ChargeDensity",
+      "input_stage": "mix",
+      "output_entity": "ChargeDensity",
+      "output_stage": "symm",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "function": "Symmetry_rho::begin()",
+      "condition": "symmetry = 1",
+      "source_module": "module_cell/module_symmetry",
+      "source_files": [
+        "symmetry_rho.cpp",
+        "symmetry.cpp"
+      ],
+      "ast_nodes": [
+        "symmetry_rho_begin",
+        "get_pchg_lcao_begin",
+        "get_wf_lcao_begin",
+        "global_function_scan_begin",
+        "ndarray_begin",
+        "ndarray_cbegin"
+      ],
+      "ast_sources": [
+        "run_symmetry",
+        "run_symmetry_main",
+        "run_symmetry_calculate",
+        "symmetry",
+        "symmetry_analy_sys"
+      ],
+      "physical_meaning": "1. FFT: ρ(r) → ρ(G)  (实空间 → 倒空间)\n2. 对称化: ρ(G) → ρ_symm(G)\n3. IFFT: ρ_symm(G) → ρ_symm(r)\n"
+    },
+    {
+      "id": "transform_fft_real_to_recip",
+      "type": "transformation",
+      "transformation_id": "fft_real_to_recip",
+      "name": "实空间到倒空间",
+      "description": "FFT 变换：实空间 → 倒空间",
+      "input_entity": "ChargeDensity",
+      "input_stage": "",
+      "output_entity": "ChargeDensity",
+      "output_stage": "",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "function": "real2recip()",
+      "condition": "",
+      "source_module": "module_base",
+      "source_files": [],
+      "ast_nodes": [],
+      "ast_sources": [],
+      "physical_meaning": "ρ(G) = ∫ ρ(r) e^{-iG·r} dr\n"
+    },
+    {
+      "id": "transform_fft_recip_to_real",
+      "type": "transformation",
+      "transformation_id": "fft_recip_to_real",
+      "name": "倒空间到实空间",
+      "description": "IFFT 变换：倒空间 → 实空间",
+      "input_entity": "ChargeDensity",
+      "input_stage": "",
+      "output_entity": "ChargeDensity",
+      "output_stage": "",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "function": "recip2real()",
+      "condition": "",
+      "source_module": "module_base",
+      "source_files": [],
+      "ast_nodes": [],
+      "ast_sources": [],
+      "physical_meaning": "ρ(r) = Σ_G ρ(G) e^{iG·r}\n"
+    }
+  ],
+  "summary": {
+    "total_edges": 5,
+    "by_confidence": {
+      "EXTRACTED": 4,
+      "INFERRED": 1
+    },
+    "by_transformation": {
+      "solve_step": 1,
+      "mix_step": 1,
+      "symmetrize_step": 1,
+      "fft_real_to_recip": 1,
+      "fft_recip_to_real": 1
+    }
+  }
+}
