@@ -1,0 +1,284 @@
+# 物理量状态转换函数配置
+
+> 定义 ABACUS 中物理量状态转换的元数据
+
+---
+
+## 转换函数定义
+
+### 电荷密度转换
+
+```yaml
+transformations:
+  - id: solve_step
+    name: "SCF 求解"
+    description: "从输入电荷密度求解 Kohn-Sham 方程，得到输出电荷密度"
+    input_state:
+      entity: ChargeDensity
+      stage: in
+    output_state:
+      entity: ChargeDensity
+      stage: out
+    confidence: EXTRACTED
+    confidence_score: 1.0
+    function: "hamilt2density()"
+    source_module: module_esolver
+    source_files:
+      - esolver_ks.cpp
+      - esolver_ks_pw.cpp
+      - esolver_ks_lcao.cpp
+    physical_meaning: |
+      ρ_out = F[ρ_in]
+      F 是 KS 映射，包含：
+      1. 构建有效势 V_eff[ρ_in]
+      2. 求解 KS 本征方程 H|ψ⟩ = ε|ψ⟩
+      3. 从波函数计算输出密度 ρ_out = Σ|ψ|²
+    notes: |
+      - 每次调用对应一次 SCF 迭代
+      - rho_out 可能不收敛，需要混合
+    
+  - id: mix_step
+    name: "电荷密度混合"
+    description: "混合输入和输出电荷密度，产生下一次迭代的输入"
+    input_state:
+      entity: ChargeDensity
+      stage: out
+    output_state:
+      entity: ChargeDensity
+      stage: mix
+    confidence: INFERRED
+    confidence_score: 0.7
+    function: "mix_rho()"
+    source_module: module_base/module_mixing
+    source_files:
+      - mixing.cpp
+      - mixing_data.cpp
+    condition: "mixing_beta > 0"
+    physical_meaning: |
+      ρ_mix = (1-β)ρ_in + βρ_out  (简单混合)
+      或更复杂的 Broyden/Pulay 混合
+    parameters:
+      - name: mixing_beta
+        type: float
+        range: "0.0 - 1.0"
+        default: "auto"
+        description: "混合参数，太大导致震荡，太小收敛慢"
+      - name: mixing_type
+        type: string
+        options: ["broyden", "pulay", "plain"]
+        default: "broyden"
+        description: "混合方法"
+    notes: |
+      - 混合是 SCF 收敛的关键
+      - 金属需要 Kerker 预处理
+      - 置信度为 INFERRED，因为混合参数影响结果
+    
+  - id: symmetrize_step
+    name: "电荷密度对称化"
+    description: "对电荷密度应用晶体对称性操作"
+    input_state:
+      entity: ChargeDensity
+      stage: mix
+    output_state:
+      entity: ChargeDensity
+      stage: symm
+    confidence: EXTRACTED
+    confidence_score: 1.0
+    function: "Symmetry_rho::begin()"
+    source_module: module_cell/module_symmetry
+    source_files:
+      - symmetry_rho.cpp
+      - symmetry.cpp
+    condition: "symmetry = 1"
+    physical_meaning: |
+      1. FFT: ρ(r) → ρ(G)  (实空间 → 倒空间)
+      2. 对称化: ρ(G) → ρ_symm(G)
+      3. IFFT: ρ_symm(G) → ρ_symm(r)
+    effects:
+      - "保持总电荷不变"
+      - "改变局域分布"
+      - "影响 E_xc 和 E_hartree"
+    notes: |
+      - SCF 默认 symmetry=1
+      - MD 强制 symmetry=0（原子移动破坏对称性）
+      - symmetry 操作改变 rho 的局域分布，但保持总量
+
+---
+
+## 波函数转换
+
+```yaml
+transformations:
+  - id: psi_to_rho
+    name: "波函数到电荷密度"
+    description: "从波函数计算电荷密度"
+    input_state:
+      entity: WaveFunction
+      stage: solved
+    output_state:
+      entity: ChargeDensity
+      stage: out
+    confidence: EXTRACTED
+    confidence_score: 1.0
+    function: "psiToRho()"
+    source_module: module_elecstate
+    source_files:
+      - elecstate_pw.cpp
+      - elecstate_lcao.cpp
+    physical_meaning: |
+      PW: ρ(G) = Σ_k Σ_n f_{nk} |ψ_{nk}(G)|²
+      LCAO: ρ(r) = Σ_{μν} D_{μν} φ_μ(r) φ_ν*(r)
+    notes: |
+      - 线性组合，确定性计算
+      - 自旋极化时分别计算 ρ_up 和 ρ_down
+```
+
+---
+
+## 表示空间转换
+
+```yaml
+transformations:
+  - id: fft_real_to_recip
+    name: "实空间到倒空间"
+    description: "FFT 变换：实空间 → 倒空间"
+    input_state:
+      entity: ChargeDensity
+      representation: real
+    output_state:
+      entity: ChargeDensity
+      representation: recip
+    confidence: EXTRACTED
+    confidence_score: 1.0
+    function: "real2recip()"
+    source_module: module_base
+    physical_meaning: |
+      ρ(G) = ∫ ρ(r) e^{-iG·r} dr
+    notes: |
+      - 可逆变换
+      - 用于对称化操作
+    
+  - id: fft_recip_to_real
+    name: "倒空间到实空间"
+    description: "IFFT 变换：倒空间 → 实空间"
+    input_state:
+      entity: ChargeDensity
+      representation: recip
+    output_state:
+      entity: ChargeDensity
+      representation: real
+    confidence: EXTRACTED
+    confidence_score: 1.0
+    function: "recip2real()"
+    source_module: module_base
+    physical_meaning: |
+      ρ(r) = Σ_G ρ(G) e^{iG·r}
+```
+
+---
+
+## 状态机定义
+
+```yaml
+state_machine:
+  name: SCF_Iteration
+  description: "SCF 迭代状态机"
+  
+  states:
+    - id: rho_in
+      name: "输入电荷密度"
+      entry_action: "读取/初始化电荷密度"
+      exit_action: "构建有效势"
+      
+    - id: rho_out
+      name: "输出电荷密度"
+      entry_action: "从波函数计算"
+      exit_action: "计算残差"
+      
+    - id: rho_mix
+      name: "混合电荷密度"
+      entry_action: "应用混合方案"
+      exit_action: "检查收敛性"
+      
+    - id: rho_symm
+      name: "对称化电荷密度"
+      entry_action: "应用对称性操作"
+      exit_action: "进入下一次迭代或结束"
+  
+  transitions:
+    - from: rho_in
+      to: rho_out
+      event: solve
+      action: "hamilt2density()"
+      
+    - from: rho_out
+      to: rho_mix
+      event: mix
+      action: "mix_rho()"
+      guard: "mixing_beta > 0"
+      
+    - from: rho_mix
+      to: rho_symm
+      event: symmetrize
+      action: "Symmetry_rho::begin()"
+      guard: "symmetry = 1"
+      
+    - from: rho_symm
+      to: rho_in
+      event: next_iteration
+      guard: "not converged"
+      
+    - from: rho_mix
+      to: rho_in
+      event: next_iteration
+      guard: "symmetry = 0 and not converged"
+```
+
+---
+
+## 使用说明
+
+### 在 Agent 查询中使用
+
+```python
+# 加载配置
+config = load_yaml("transformation_config.yaml")
+
+# 查询转换
+def get_transformation(state_from, state_to):
+    for t in config["transformations"]:
+        if t["input_state"]["stage"] == state_from and \
+           t["output_state"]["stage"] == state_to:
+            return t
+    return None
+
+# 获取 rho_in → rho_symm 的完整路径
+path = ["in", "out", "mix", "symm"]
+for i in range(len(path) - 1):
+    transform = get_transformation(path[i], path[i+1])
+    print(f"{path[i]} --{transform['function']}--> {path[i+1]}")
+```
+
+### 在 AST 提取中使用
+
+```python
+# 识别转换函数
+def identify_transformation(function_name, config):
+    for t in config["transformations"]:
+        if t["function"] == function_name:
+            return t
+    return None
+
+# 示例
+transform = identify_transformation("mix_rho()", config)
+# 返回 mix_step 定义
+```
+
+---
+
+## 版本信息
+
+- **Created**: 2026-04-09
+- **Version**: 1.0
+- **Author**: ABACUS Knowledge Wiki Team
+- **Source**: 基于 R1-R4 辩论结论

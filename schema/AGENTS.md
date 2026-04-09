@@ -163,6 +163,105 @@ result = extract(code_files)  # 零 token 成本
 
 ---
 
+## 物理量状态与转换（P1 Graphify 整合）
+
+> 基于辩论结论：扁平图 + 属性标签 + Agent 推理
+
+### 核心原则
+
+**同一物理量的不同状态是"属性差异"而非"不同对象"**：
+- 电荷密度有多个状态：rho_in, rho_out, rho_mix, rho_symm
+- 状态差异通过 `stage` 属性区分
+- 转换关系通过边表示
+
+### 状态属性定义
+
+| 属性 | 值域 | 说明 |
+|------|------|------|
+| **stage** | in, out, mix, symm | SCF 迭代阶段 |
+| **representation** | real, recip | 表示空间 |
+| **basis** | PW, LCAO | 基组类型 |
+| **iteration** | int | 迭代次数 |
+
+### 转换边定义
+
+| 边类型 | 源状态 | 目标状态 | 置信度 | 函数 |
+|--------|--------|---------|--------|------|
+| **solves_to** | in | out | EXTRACTED | hamilt2density() |
+| **mixed_to** | out | mix | INFERRED | mix_rho() |
+| **symmetrized_to** | mix | symm | EXTRACTED | Symmetry_rho::begin() |
+
+### 配置文件
+
+**位置**: `schema/transformation_config.yaml`
+
+**用途**：
+1. AST 提取识别转换函数
+2. Agent 查询理解转换链
+3. Wiki 页面生成状态关系图
+
+### Wiki 页面中的表示
+
+```markdown
+## 电荷密度的状态
+
+| 状态 | stage | 说明 | 置信度 |
+|------|-------|------|--------|
+| rho_in | in | 输入电荷密度 | EXTRACTED |
+| rho_out | out | 输出电荷密度 | EXTRACTED |
+| rho_mix | mix | 混合后电荷密度 | INFERRED |
+| rho_symm | symm | 对称化电荷密度 | EXTRACTED |
+
+## 转换关系
+
+rho_in --solves_to(EXTRACTED)--> rho_out 
+     --mixed_to(INFERRED)--> rho_mix 
+     --symmetrized_to(EXTRACTED)--> rho_symm
+```
+
+### Agent 查询消歧
+
+**原则**：知识固化到属性，复杂推理交给 Agent/LLM
+
+```python
+# Agent 查询示例
+def query_charge_density(query: str, context: dict, graph: Graph) -> Result:
+    nodes = graph.query("rho")
+    
+    # 根据上下文消歧
+    if "SCF 收敛" in context.get("topic", ""):
+        relevant = filter(nodes, stage=["in", "out"])
+    elif "E_xc" in query:
+        relevant = filter(nodes, stage=["symm"])
+    else:
+        relevant = nodes
+    
+    return synthesize(relevant, context)
+```
+
+### 与 Graphify 的整合
+
+**扁平图结构**：
+```
+节点：rho_in_iter5, rho_out_iter5, rho_mix_iter5, rho_symm_iter5
+属性：stage, representation, confidence
+边：solves_to, mixed_to, symmetrized_to
+```
+
+**Graphify 查询**：
+```bash
+# 查询所有 rho 节点
+/graphify query "rho"
+
+# Agent 层过滤特定状态
+filtered = [n for n in nodes if n.get("stage") == "out"]
+
+# 路径查询
+/graphify path "rho_in" "rho_symm"
+```
+
+---
+
 ## 页面模板
 
 ### 参数页面模板

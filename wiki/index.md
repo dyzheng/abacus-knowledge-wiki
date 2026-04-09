@@ -12,7 +12,7 @@
 |------|------|------|------|
 | **参数定义** | [[concepts/parameters/]] | INPUT 参数规则 | 11 |
 | **收敛标准** | [[concepts/convergence/]] | SCF/力收敛标准 | 0 |
-| **物理检查** | [[concepts/physical-checks/]] | 能量/力范围检查 | 0 |
+| **物理量状态** | [[concepts/physical-quantities/]] | 电荷密度等物理量的多态表示 | 1 |
 | **元素特性** | [[entities/elements/]] | 各元素参数推荐 | 4 |
 | **赝势** | [[entities/pseudopotentials/]] | 赝势选择指南 | 0 |
 | **计算类型** | [[entities/calculation-types/]] | SCF/relax/band 等 | 0 |

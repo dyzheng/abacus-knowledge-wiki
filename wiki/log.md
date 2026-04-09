@@ -1870,3 +1870,33 @@ python3 tools/index_builder.py /root/projects/abacus-knowledge-wiki --verbose
 - 跨模块导入: io->base (321), hsolver->base (176)
 
 **状态**: ✅ 完成
+
+## [2026-04-09 11:32] Phase 1 实施 | 物理量状态转换配置
+
+**操作**: 完成 Phase 1 - 配置文件定义
+
+**新建文件**:
+- `schema/transformation_config.yaml` - 转换函数配置（完整定义）
+- `wiki/concepts/physical-quantities/charge-density-states.md` - 电荷密度状态页面
+
+**更新文件**:
+- `schema/AGENTS.md`: 添加"物理量状态与转换"章节
+- `wiki/index.md`: 添加物理量状态索引
+
+**核心成果**:
+1. **配置文件**: 定义 3 个电荷密度转换 + 1 个波函数转换 + 2 个表示空间转换
+2. **Wiki 页面**: 电荷密度状态关系图 + 物理意义 + 常见问题
+3. **AGENTS.md**: 状态属性定义 + 转换边定义 + Agent 查询消歧规范
+
+**转换函数定义**:
+| 转换 | 函数 | 置信度 |
+|------|------|--------|
+| solves_to | hamilt2density() | EXTRACTED |
+| mixed_to | mix_rho() | INFERRED |
+| symmetrized_to | Symmetry_rho::begin() | EXTRACTED |
+
+**下一步 (Phase 2)**:
+- AST 扩展：读取配置，识别转换函数
+- 生成转换边
+
+**状态**: ✅ Phase 1 完成
