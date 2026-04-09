@@ -47,19 +47,31 @@ ecutwfc 定义了平面波基组的动能截断：
 
 ## 与其他参数的关系
 
-- **[[ecutrho]]**: ecutrho = 4 × ecutwfc（默认）
-  - 电荷密度截断能
-  - 通常保持默认关系
-  
-- **[[kpoints]]**: ecutwfc ↑ → kpoints 可适当降低
-  - 两者都影响收敛性
-  - 通常先固定 kpoints 做 ecutwfc 收敛测试
-  
-- **[[scf-niter]]**: ecutwfc ↑ → 收敛可能更快
-  - 更高的基组完备性有助于 SCF 收敛
+> **置信度标签**: 来源标注遵循三级置信度系统（见 [[schema/AGENTS.md]]）
 
-- **[[mixing-beta]]**: ecutwfc ↑ → 可能需要调整 mixing
-  - 高截断能可能影响混合参数
+### 确定性关系（EXTRACTED, 1.0）
+
+- **[[ecutrho]]** (EXTRACTED, 1.0)
+  - 关系：ecutrho = 4 × ecutwfc（默认）
+  - 来源：module_parameter/input_parameter.h（AST 提取）
+  - 物理意义：电荷密度截断能
+
+### 推断关系（INFERRED, 0.7-0.9）
+
+- **[[kpoints]]** (INFERRED, 0.8)
+  - 推断：ecutwfc ↑ → kpoints 可适当降低
+  - 原因：两者都影响收敛性，能量-精度权衡
+  - 建议：先固定 kpoints 做 ecutwfc 收敛测试
+
+- **[[scf_nmax]]** (INFERRED, 0.7)
+  - 推断：ecutwfc ↑ → SCF 收敛可能更快
+  - 原因：更高的基组完备性有助于收敛
+  - 注意：取决于体系特性
+
+- **[[mixing_beta]]** (INFERRED, 0.6)
+  - 推断：ecutwfc ↑ → 可能需要调整 mixing
+  - 原因：高截断能可能影响电荷混合稳定性
+  - 建议：高 ecutwfc 时适当降低 mixing_beta
 
 ---
 
@@ -152,8 +164,21 @@ calculation     nscf
 
 ## 来源
 
+### AST 源码追溯（EXTRACTED, 1.0）
+
+- **参数定义**: `module_parameter/input_parameter.h`（AST 提取）
+- **参数解析**: `module_parameter/parameter.cpp:ecutwfc`（AST 提取）
+- **参数使用**: `module_elecstate`（48 处导入，AST 提取）
+
+### 文档来源
+
 - [[abacus-docs-input-main]]: ABACUS 官方 INPUT 参数文档
 - [[case-Fe2O3-relax-001]]: Fe₂O₃ 弛豫案例（ecutwfc=55 Ry）
+
+### AST 数据位置
+
+- `graphify-out/abacus_ast_v2.json` - 完整 AST 数据（1655 nodes）
+- `wiki/data/ast-extraction-summary.md` - 提取摘要
 
 ---
 

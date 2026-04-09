@@ -11,8 +11,10 @@
 | 属性 | 值 |
 |------|-----|
 | **类型** | String |
-| **可选值** | gauss, mp, mv, fd |
+| **可选值** | gauss, gaussian, fd, fermi-dirac, fixed, mp, mp2, mp3, marzari-vanderbilt, cold, mv |
 | **默认值** | "gauss" |
+
+> 源码位置：`module_io/read_input_item_elec_stru.cpp` L360-373
 
 ### smearing_sigma
 
@@ -20,8 +22,10 @@
 |------|-----|
 | **类型** | Real |
 | **范围** | 0.001 - 0.1 |
-| **默认值** | 0.015 |
+| **默认值** | 0.015 (Ry) |
 | **单位** | Ry |
+
+> 源码位置：`module_parameter/input_parameter.h` L106
 
 ---
 

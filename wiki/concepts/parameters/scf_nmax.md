@@ -45,18 +45,30 @@ scf_nmax 定义了自洽场（SCF）迭代的最大次数：
 
 ## 与其他参数的关系
 
-- **[[scf_thr]]**: 收敛阈值
-  - scf_thr ↓ → 需要更多迭代
-  - 典型值：1.0e-6 eV（标准）/ 1.0e-7 eV（高精度）
+> **置信度标签**: 来源标注遵循三级置信度系统（见 [[schema/AGENTS.md]]）
 
-- **[[mixing-beta]]**: 混合参数
-  - mixing-beta 太大 → 震荡 → 需要更多迭代
-  - mixing-beta 太小 → 收敛慢 → 需要更多迭代
+### 确定性关系（EXTRACTED, 1.0）
 
-- **[[mixing_type]]**: 混合方法
-  - broyden: 通常收敛快
-  - pulay: 复杂体系更好
-  - plain: 简单但慢
+- **[[scf_thr]]** (EXTRACTED, 1.0)
+  - 关系：收敛阈值配对使用
+  - 来源：module_parameter/input_parameter.h（AST 提取）
+  - 物理意义：定义 SCF 收敛条件
+
+### 推断关系（INFERRED, 0.7-0.9）
+
+- **[[mixing_beta]]** (INFERRED, 0.8)
+  - 推断：mixing_beta 太大 → 震荡 → 需要更多迭代
+  - 推断：mixing_beta 太小 → 收敛慢 → 需要更多迭代
+  - 建议：根据体系调整，典型值 0.2-0.4
+
+- **[[mixing_type]]** (INFERRED, 0.7)
+  - 推断：不同混合方法影响收敛速度
+  - 经验：broyden 通常快，pulay 对复杂体系更好
+  - 建议：收敛困难时尝试不同方法
+
+- **[[ecutwfc]]** (INFERRED, 0.7)
+  - 推断：ecutwfc ↑ → 基组完备性 ↑ → 收敛可能更快
+  - 注意：取决于体系特性
 
 ---
 
@@ -162,8 +174,21 @@ scf_thr          1.0e-7
 
 ## 来源
 
+### AST 源码追溯（EXTRACTED, 1.0）
+
+- **参数定义**: `module_parameter/input_parameter.h`（AST 提取）
+- **参数解析**: `module_parameter/parameter.cpp`（AST 提取）
+- **参数使用**: `module_esolver`（ESolver_KS::iter_count）（AST 提取）
+
+### 文档来源
+
 - [[abacus-docs-input-main]]: ABACUS 官方 INPUT 参数文档
 - [[case-Fe2O3-relax-001]]: Fe₂O₃ 弛豫案例（scf_nmax=200）
+
+### AST 数据位置
+
+- `graphify-out/abacus_ast_v2.json` - 完整 AST 数据（1655 nodes）
+- `wiki/data/ast-extraction-summary.md` - 提取摘要
 
 ---
 

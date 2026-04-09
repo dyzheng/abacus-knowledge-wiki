@@ -1,0 +1,210 @@
+{
+  "physical_properties": [
+    {
+      "name": "total_energy",
+      "description": "总能量计算",
+      "formula": "E_tot = E_kin + E_nl + E_H + E_xc + E_ewald + E_ext",
+      "calculation_type": ["scf", "relax", "cell-relax", "md"],
+      "input_parameters": {
+        "scf_nmax": {"type": "int", "default": 100, "description": "SCF最大步数"},
+        "scf_thr": {"type": "double", "default": 1e-6, "description": "密度收敛阈值"},
+        "scf_ene_thr": {"type": "double", "default": 0.0, "description": "能量收敛阈值(eV)"}
+      },
+      "output_files": [
+        {"name": "running_scf.log", "content": "能量各项和总能量"}
+      ],
+      "source_files": ["module_elecstate/elecstate_energy.cpp"],
+      "optimization": {
+        "energy_oscillation": "减小 mixing_beta",
+        "slow_convergence": "增大 scf_nmax, 检查 mixing_beta",
+        "wrong_energy": "检查结构合理性, 检查赝势"
+      }
+    },
+    {
+      "name": "atomic_force",
+      "description": "原子受力计算",
+      "formula": "F_I^α = -∂E/∂R_I^α",
+      "calculation_type": ["relax", "cell-relax"],
+      "input_parameters": {
+        "force_thr_ev": {"type": "double", "default": 0.0257, "description": "力收敛阈值(eV/Å)"},
+        "relax_nmax": {"type": "int", "default": 50, "description": "最大弛豫步数"},
+        "relax_method": {"type": "string", "default": "cg", "options": ["cg", "bfgs", "sd", "cg_bfgs"]}
+      },
+      "output_files": [
+        {"name": "running_relax.log", "content": "TOTAL-FORCE 各原子受力"}
+      ],
+      "source_files": ["module_hamilt_lcao/hamilt_lcaodft/FORCE_STRESS.cpp"],
+      "optimization": {
+        "force_not_converged": "增大 relax_nmax, 检查初始结构",
+        "force_too_large": "检查结构合理性, 可能结构不稳定",
+        "force_NaN": "检查 SCF 收敛, 检查电荷密度"
+      }
+    },
+    {
+      "name": "cell_stress",
+      "description": "晶胞应力计算",
+      "formula": "σ_αβ = (1/Ω) ∂E/∂ε_αβ",
+      "calculation_type": ["cell-relax"],
+      "input_parameters": {
+        "stress_thr": {"type": "double", "default": 0.5, "description": "应力收敛阈值(kBar)"},
+        "relax_nmax": {"type": "int", "default": 100, "description": "最大弛豫步数"},
+        "fixed_axes": {"type": "string", "default": "None", "description": "固定晶胞轴"}
+      },
+      "output_files": [
+        {"name": "running_relax.log", "content": "TOTAL-STRESS 应力张量"}
+      ],
+      "source_files": ["module_hamilt_lcao/hamilt_lcaodft/FORCE_STRESS.cpp"],
+      "optimization": {
+        "stress_not_converged": "增大 relax_nmax",
+        "cell_deformation_abnormal": "检查对称性设置, 检查初始晶胞"
+      }
+    },
+    {
+      "name": "charge_density",
+      "description": "电荷密度",
+      "formula": "ρ(r) = Σ_μν D_μν(R) φ_μ(r) φ_ν*(r-R)",
+      "calculation_type": ["scf", "relax"],
+      "input_parameters": {
+        "out_chg": {"type": "int", "default": 0, "description": "输出电荷密度"}
+      },
+      "output_files": [
+        {"name": "SPIN1_CHG.cube", "content": "自旋向上电荷密度"},
+        {"name": "SPIN2_CHG.cube", "content": "自旋向下电荷密度 (nspin=2)"}
+      ],
+      "source_files": ["module_io/write_cube.cpp", "module_io/cube_io.h"],
+      "optimization": {
+        "negative_charge": "数值误差, 检查 SCF 收敛",
+        "wrong_electron_count": "积分检查, 检查 nelec 参数",
+        "wrong_magnetization": "检查两自旋差, 检查 nspin 设置"
+      }
+    },
+    {
+      "name": "band_structure",
+      "description": "能带结构",
+      "formula": "H(k)ψ_nk = ε_nk ψ_nk",
+      "calculation_type": ["nscf"],
+      "input_parameters": {
+        "calculation": {"type": "string", "value": "nscf"},
+        "bands": {"type": "int", "default": 0, "description": "输出能带"},
+        "nbands": {"type": "int", "description": "能带数目"}
+      },
+      "output_files": [
+        {"name": "BANDS_1.dat", "content": "能带数据 (nspin=1)"},
+        {"name": "BANDS_2.dat", "content": "能带数据 (nspin=2, 自旋向下)"}
+      ],
+      "source_files": ["module_io/nscf_band.cpp"],
+      "optimization": {
+        "band_discontinuity": "增加 k 点密度",
+        "wrong_gap": "检查 nbands 是否足够, 检查 functional"
+      }
+    },
+    {
+      "name": "density_of_states",
+      "description": "态密度",
+      "formula": "D(E) = Σ_nk δ(E - ε_nk)",
+      "calculation_type": ["nscf"],
+      "input_parameters": {
+        "dos_nao": {"type": "int", "default": 0, "description": "输出 DOS"},
+        "dos_emin_ev": {"type": "double", "default": -15, "description": "能量最小值(eV)"},
+        "dos_emax_ev": {"type": "double", "default": 15, "description": "能量最大值(eV)"},
+        "dos_edelta_ev": {"type": "double", "default": 0.01, "description": "能量间隔(eV)"},
+        "dos_sigma": {"type": "double", "default": 0.07, "description": "展宽宽度(eV)"}
+      },
+      "output_files": [
+        {"name": "DOS1_smearing.dat", "content": "总态密度"},
+        {"name": "PDOS_*.dat", "content": "投影态密度"}
+      ],
+      "source_files": ["module_io/write_dos_lcao.cpp", "module_io/cal_dos.cpp"],
+      "optimization": {
+        "dos_resolution": "减小 dos_edelta_ev",
+        "peak_shape": "调整 dos_sigma",
+        "energy_range": "调整 dos_emin/emax, dos_scale"
+      }
+    },
+    {
+      "name": "magnetic_moment",
+      "description": "磁矩",
+      "formula": "M = ∫(ρ_↑ - ρ_↓)dr",
+      "calculation_type": ["scf", "relax"],
+      "input_parameters": {
+        "nspin": {"type": "int", "value": 2, "description": "自旋极化"},
+        "out_mul": {"type": "int", "default": 0, "description": "输出 Mulliken 分析"}
+      },
+      "output_files": [
+        {"name": "mulliken.txt", "content": "Mulliken 电荷和磁矩"}
+      ],
+      "source_files": ["module_io/output_mulliken.cpp"],
+      "optimization": {
+        "wrong_magnetization": "检查初始磁矩设置, 检查 nspin",
+        "spin_not_converged": "设置合理的初始磁矩"
+      }
+    },
+    {
+      "name": "mulliken_charge",
+      "description": "Mulliken 电荷分析",
+      "formula": "q_I = Z_I - Σ_μ∈I D_μμ S_μμ",
+      "calculation_type": ["scf", "relax"],
+      "input_parameters": {
+        "out_mul": {"type": "int", "default": 0, "description": "输出 Mulliken 分析"}
+      },
+      "output_files": [
+        {"name": "mulliken.txt", "content": "Mulliken 电荷和磁矩"}
+      ],
+      "source_files": ["module_io/output_mulliken.cpp"],
+      "optimization": {}
+    },
+    {
+      "name": "wavefunction",
+      "description": "波函数",
+      "formula": "ψ_nk(r) = Σ_μ c_μn(k) φ_μ(r)",
+      "calculation_type": ["scf", "nscf"],
+      "input_parameters": {
+        "out_wfc_lcao": {"type": "int", "default": 0, "description": "输出 LCAO 波函数"},
+        "out_wfc_pw": {"type": "int", "default": 0, "description": "输出 PW 波函数"}
+      },
+      "output_files": [
+        {"name": "WAVEFUNC*.txt", "content": "LCAO 波函数系数"},
+        {"name": "WAVEFUNC*.dat", "content": "PW 波函数"}
+      ],
+      "source_files": ["module_io/write_wfc_nao.cpp", "module_io/write_wfc_pw.cpp"],
+      "optimization": {}
+    }
+  ],
+  "io_functions": {
+    "input": {
+      "main": "module_io/read_input.cpp",
+      "items": [
+        "read_input_item_system.cpp",
+        "read_input_item_elec_stru.cpp",
+        "read_input_item_relax.cpp",
+        "read_input_item_output.cpp"
+      ]
+    },
+    "output": {
+      "energy": "module_elecstate/elecstate_print.cpp",
+      "force_stress": "module_hamilt_lcao/hamilt_lcaodft/FORCE_STRESS.cpp",
+      "cube": ["module_io/cube_io.h", "module_io/write_cube.cpp"],
+      "band": "module_io/nscf_band.cpp",
+      "dos": ["module_io/write_dos_lcao.cpp", "module_io/cal_dos.cpp"],
+      "mulliken": "module_io/output_mulliken.cpp",
+      "wavefunction": ["module_io/write_wfc_nao.cpp", "module_io/write_wfc_pw.cpp"],
+      "potential": "module_io/write_elecstat_pot.cpp",
+      "matrix": ["module_io/write_HS.cpp", "module_io/io_dmk.cpp"]
+    }
+  },
+  "output_control_parameters": [
+    {"name": "out_chg", "default": 0, "description": "输出电荷密度"},
+    {"name": "out_pot", "default": 0, "description": "输出有效势"},
+    {"name": "out_wfc_lcao", "default": 0, "description": "输出 LCAO 波函数"},
+    {"name": "out_wfc_pw", "default": 0, "description": "输出 PW 波函数"},
+    {"name": "out_mul", "default": 0, "description": "输出 Mulliken 分析"},
+    {"name": "out_dipole", "default": 0, "description": "输出偶极矩"},
+    {"name": "out_band", "default": 0, "description": "输出能带"},
+    {"name": "out_proj_band", "default": 0, "description": "输出投影能带"},
+    {"name": "out_dos", "default": 0, "description": "输出 DOS"},
+    {"name": "out_hs", "default": 0, "description": "输出 H/S 矩阵"},
+    {"name": "out_hs2", "default": 0, "description": "输出 H(k)/S(k)"},
+    {"name": "out_mat_hs", "default": 0, "description": "输出 H/S 稀疏矩阵"},
+    {"name": "out_mat_t", "default": 0, "description": "输出动能矩阵"}
+  ]
+}

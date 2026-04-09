@@ -1,0 +1,104 @@
+{
+  "build_options": {
+    "total_options": 29,
+    "categories": {
+      "core": ["ENABLE_LCAO", "ENABLE_MPI", "USE_OPENMP"],
+      "solver": ["USE_ELPA", "ENABLE_PEXSI"],
+      "accelerator": ["USE_CUDA", "USE_ROCM", "USE_CUDA_ON_DCU", "USE_DSP"],
+      "functional": ["ENABLE_LIBXC", "ENABLE_DEEPKS", "ENABLE_PAW", "ENABLE_LIBRI"],
+      "development": ["BUILD_TESTING", "ENABLE_COVERAGE", "ENABLE_ASAN", "DEBUG_INFO"]
+    },
+    "theoretical_combinations": 5120,
+    "effective_combinations": 72
+  },
+  "user_scenarios": {
+    "academic_researcher": {
+      "profile": "学术研究者",
+      "config": ["ENABLE_LCAO=ON", "ENABLE_MPI=ON", "USE_OPENMP=ON"],
+      "percentage": 40
+    },
+    "hpc_user": {
+      "profile": "大规模计算用户",
+      "config": ["ENABLE_MPI=ON", "USE_ELPA=ON"],
+      "percentage": 25
+    },
+    "gpu_user": {
+      "profile": "GPU 用户",
+      "config": ["USE_CUDA=ON"],
+      "percentage": 10
+    },
+    "ml_user": {
+      "profile": "机器学习用户",
+      "config": ["ENABLE_DEEPKS=ON"],
+      "percentage": 3
+    }
+  },
+  "ci_coverage": {
+    "workflows": [
+      {
+        "name": "test.yml",
+        "trigger": "pull_request",
+        "options": ["ENABLE_DEEPKS=ON", "ENABLE_LIBXC=ON", "ENABLE_LIBRI=ON", "ENABLE_PAW=ON"],
+        "coverage": "标准 CPU 全功能"
+      },
+      {
+        "name": "cuda.yml",
+        "trigger": "pull_request, workflow_dispatch",
+        "options": ["USE_CUDA=ON"],
+        "coverage": "GPU 版本"
+      },
+      {
+        "name": "dynamic.yml",
+        "trigger": "schedule (weekly), workflow_dispatch",
+        "options": ["ENABLE_ASAN=ON"],
+        "coverage": "ASAN 版本"
+      },
+      {
+        "name": "coverage.yml",
+        "trigger": "pull_request",
+        "options": ["ENABLE_COVERAGE=ON"],
+        "coverage": "代码覆盖率"
+      }
+    ],
+    "covered_versions": 3,
+    "coverage_percentage": 30,
+    "missing_coverage": [
+      "ROCM",
+      "PEXSI",
+      "串行版本",
+      "单精度 FFTW",
+      "DCU",
+      "无 ELPA"
+    ]
+  },
+  "test_recommendations": {
+    "p0": [
+      {"config": "标准 CPU", "workflow": "test.yml", "frequency": "每个 PR"},
+      {"config": "全功能 CPU", "workflow": "test.yml", "frequency": "每个 PR"},
+      {"config": "CUDA", "workflow": "cuda.yml", "frequency": "每个 PR"}
+    ],
+    "p1": [
+      {"config": "ROCm", "workflow": "建议添加", "frequency": "每个 PR"},
+      {"config": "PEXSI", "workflow": "建议添加", "frequency": "每个 PR"},
+      {"config": "ASAN", "workflow": "dynamic.yml", "frequency": "每周"}
+    ],
+    "p2": [
+      {"config": "串行版本", "workflow": "建议添加", "frequency": "每周"},
+      {"config": "单精度 FFTW", "workflow": "建议添加", "frequency": "每周"},
+      {"config": "DCU", "workflow": "手动触发", "frequency": "按需"}
+    ]
+  },
+  "statistics": {
+    "test_cases": {
+      "cpu": 80,
+      "gpu": 30,
+      "coverage": 50
+    },
+    "ci_coverage_rate": {
+      "standard_cpu": 100,
+      "gpu": 70,
+      "asan": 50,
+      "uncovered": 30
+    }
+  }
+}

@@ -1,102 +1,154 @@
-# nspin / nupdown
+# nspin
 
-> 自旋和初始磁矩设置
+> 自旋极化设置（Spin polarization）
 
 ---
 
 ## 参数规格
-
-### nspin
 
 | 属性 | 值 |
 |------|-----|
 | **类型** | Integer |
 | **可选值** | 1, 2, 4 |
 | **默认值** | 1 |
+| **单位** | 无 |
 
-### nupdown
-
-| 属性 | 值 |
-|------|-----|
-| **类型** | Real |
-| **范围** | ≥ 0 |
-| **默认值** | 0.0 |
-| **单位** | μB (Bohr 磁子) |
+> 源码位置：`module_io/read_input_item_elec_stru.cpp` L308-323
 
 ---
 
-## nspin 取值
+## 物理意义
 
-| 值 | 含义 | 适用场景 |
-|---|------|---------|
-| **1** | 非磁性 | 非磁性体系 |
-| **2** | 共线自旋极化 | 铁磁/反铁磁 |
-| **4** | 非共线自旋 | 自旋轨道耦合 |
+nspin 定义自旋处理方式：
 
----
-
-## 初始磁矩设置
-
-### 方式 1：nupdown
-
-```python
-# INPUT
-nspin = 2
-nupdown = 2.0  # 总初始磁矩
-```
-
-### 方式 2：STRU 文件
-
-```
-ATOMIC_POSITIONS
-Direct
-Fe
-0.0 0.0 0.0 mag 2.0  # 每个原子的磁矩
-```
+| nspin | 含义 | 适用场景 |
+|-------|------|---------|
+| **1** | 自旋非极化 | 非磁性材料 |
+| **2** | 自旋极化（collinear） | 磁性材料、铁磁/反铁磁 |
+| **4** | 非共线自旋（noncollinear） | 自旋螺旋、复杂磁性 |
 
 ---
 
-## 常见磁性元素
+## 自动设置规则
 
-| 元素 | 磁矩 (μB) | nupdown 参考 |
-|------|----------|-------------|
-| **Fe** | 2.2 | 2.0 |
-| **Co** | 1.6 | 1.5 |
-| **Ni** | 0.6 | 0.6 |
-| **Mn** | 5.0 (高自旋) | 5.0 |
+源码中 nspin 会根据其他参数自动调整：
+
+```cpp
+// L313-317
+if (para.input.noncolin || para.input.lspinorb)
+{
+    para.input.nspin = 4;
+}
+```
+
+即：
+- `noncolin = true` → nspin = 4
+- `lspinorb = true` → nspin = 4（自旋轨道耦合）
 
 ---
 
-## 注意事项
+## 与 mixing_beta 的关系
 
-### 磁性体系收敛
+nspin 影响 mixing_beta 的默认值（源码 L380-397）：
 
-```python
-# 磁性体系推荐参数
-nspin = 2
-nupdown = 2.0
-mixing_beta = 0.2  # 较小 mixing
-scf_nmax = 200     # 更多迭代
+| nspin | mixing_beta 默认值 | mixing_beta_mag 默认值 |
+|-------|-------------------|----------------------|
+| **1** | 0.8 | - |
+| **2** | 0.4 | 1.6 |
+| **4** | 0.4 | 1.6 |
+
+---
+
+## 材料类型推荐
+
+| 材料类型 | nspin | 说明 |
+|----------|-------|------|
+| **非磁性金属** | 1 | Cu, Al, Au 等 |
+| **半导体** | 1 | Si, GaAs 等 |
+| **铁磁材料** | 2 | Fe, Co, Ni |
+| **反铁磁材料** | 2 | Fe₂O₃, NiO |
+| **自旋螺旋** | 4 | 复杂磁性结构 |
+| **SOC 计算** | 4 | 重元素体系 |
+
+---
+
+## 常见问题
+
+### 磁性材料使用 nspin=1
+
+**症状**:
+- 能量偏高
+- 磁矩为零
+- 与实验不符
+
+**解决方案**:
+```
+nspin           2
 ```
 
-### 反铁磁
+### nspin 与 noncolin 冲突
 
-需要在 STRU 中设置相反方向的磁矩：
+**症状**:
+```
+WARNING: nspin reset to 4 due to noncolin
+```
+
+**原因**: noncolin 会强制设置 nspin=4
+
+**解决方案**:
+- 让程序自动设置即可
+- 不要手动指定 nspin=2 与 noncolin=true
+
+---
+
+## 示例配置
+
+### 铁磁材料
 
 ```
-Fe
-0.0 0.0 0.0 mag 2.0
-Fe
-0.5 0.5 0.5 mag -2.0  # 反向
+INPUT_PARAMETERS
+nspin           2
+mixing_beta     0.4
+mixing_beta_mag 1.6
+```
+
+### SOC 计算
+
+```
+INPUT_PARAMETERS
+lspinorb        true
+noncolin        true
+# nspin 自动设置为 4
+```
+
+### 反铁磁材料
+
+```
+INPUT_PARAMETERS
+nspin           2
+# 需要在 STRU 中设置初始磁矩方向
+```
+
+---
+
+## 源码检查逻辑
+
+```cpp
+// L319-323
+if (para.input.nspin != 1 && para.input.nspin != 2 && para.input.nspin != 4)
+{
+    ModuleBase::WARNING_QUIT("ReadInput", "nspin should be 1, 2 or 4.");
+}
 ```
 
 ---
 
 ## 来源
 
-- [[abacus-module-parameter]] - 参数定义
-- [[Fe]] - 铁元素特性
+- [[abacus-source-input-parameter-h]] - 参数定义
+- [[abacus-source-read-input-item-elec-stru]] - 读取和检查逻辑
 
 ---
 
-*Created: 2026-04-06*
+*Created: 2026-04-07*
+*Sources: ABACUS source code*

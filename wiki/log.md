@@ -1819,3 +1819,27 @@ python3 tools/index_builder.py /root/projects/abacus-knowledge-wiki --verbose
 - 测试 Git Hooks 自动更新
 
 **状态**: ✅ 完成
+
+## [2026-04-09 08:22] P1 实施 | AST 扩展 + 参数整合 + Git Hook 测试
+
+**操作**: 扩展 AST 提取，整合到参数页面，验证 Git Hook
+
+**新建文件**:
+- `graphify-out/abacus_ast_v2.json` - 扩展 AST 数据（1655 nodes）
+- `graphify-out/module_elecstate_ast.json` - 电子态模块 AST
+- `wiki/data/parameter-module-dependency.md` - 参数-模块依赖图
+- `wiki/development/p1-ast-integration.md` - P1 实施报告
+
+**更新文件**:
+- `wiki/concepts/parameters/ecutwfc.md`: 添加置信度标签
+- `wiki/concepts/parameters/scf_nmax.md`: 添加置信度标签
+- `wiki/data/ast-extraction-summary.md`: 更新统计数据
+
+**核心成果**:
+1. **AST 扩展**: 1655 nodes, 4492 edges（+233%）
+2. **参数整合**: 2 个参数页面添加置信度标注
+3. **Git Hook 验证**: post-commit 自动重建成功
+
+**Git commits**: fa68bef + 570ade2
+
+**状态**: ✅ 完成
