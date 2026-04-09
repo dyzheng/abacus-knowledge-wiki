@@ -10,15 +10,22 @@
 
 | 类别 | 路径 | 说明 | 数量 |
 |------|------|------|------|
-| **参数定义** | [[concepts/parameters/]] | INPUT 参数规则 | 6 |
+| **参数定义** | [[concepts/parameters/]] | INPUT 参数规则 | 11 |
 | **收敛标准** | [[concepts/convergence/]] | SCF/力收敛标准 | 0 |
 | **物理检查** | [[concepts/physical-checks/]] | 能量/力范围检查 | 0 |
 | **元素特性** | [[entities/elements/]] | 各元素参数推荐 | 4 |
 | **赝势** | [[entities/pseudopotentials/]] | 赝势选择指南 | 0 |
 | **计算类型** | [[entities/calculation-types/]] | SCF/relax/band 等 | 0 |
-| **最佳实践** | [[synthesis/]] | 材料计算最佳实践 | 2 |
+| **最佳实践** | [[synthesis/]] | 材料计算最佳实践 | 11 |
 | **失败模式** | [[failures/]] | 常见失败及解决方案 | 2 |
-| **源码模块** | [[sources/]] | 源码/论文摘要 | 19 |
+| **调试指南** | [[debugging/]] | MPI/GPU/段错误调试 | 2 |
+| **验证方案** | [[validation/]] | 数值正确性验证 | 1 |
+| **开发规范** | [[development/]] | 代码风格/测试/性能 | 7 |
+| **LLM Wiki 合规** | [[synthesis/]] | LLM Wiki 架构分析 | 1 |
+| **源码模块** | [[sources/]] | 源码/论文摘要 | 27 |
+| **数据文件** | [[data/]] | 结构化数据（含 AST 提取） | 3 |
+| **Schema** | [[schema/]] | AGENTS.md + 模板 | 4 |
+| **Tools** | [[tools/]] | 编译/索引/Lint | 3 |
 
 ---
 
@@ -75,12 +82,16 @@
 
 | 参数 | 类型 | 范围 | 默认值 | 模块来源 |
 |------|------|------|--------|---------|
-| [[ecutwfc]] | Real | > 0 | 0 | module_parameter |
+| [[ecutwfc]] | Real | > 0 | 50(PW)/100(LCAO) | module_parameter |
 | [[scf_nmax]] | Integer | 1-1000+ | 100 | module_parameter |
-| [[mixing_beta]] | Real | 0-1 | -1 | module_parameter |
-| [[kpoints]] | Grid | - | 自动 | module_cell |
-| [[smearing]] | Real | 0-0.1 | 0.015 | module_parameter |
+| [[mixing_beta]] | Real | 0-1 | 自动(见页面) | module_parameter |
 | [[nspin]] | Integer | 1,2,4 | 1 | module_parameter |
+| [[smearing_method]] | String | gauss/mp/mv/fd | gauss | module_parameter |
+| [[smearing_sigma]] | Real | 0.001-0.1 | 0.015 | module_parameter |
+| [[kpoints]] | Grid | - | 自动 | module_cell |
+| [[force_thr]] | Real | > 0 | 0.0257 eV/Å | module_parameter |
+| [[relax_method]] | String | cg/bfgs/sd | cg | module_parameter |
+| [[relax_nmax]] | Integer | > 0 | 50 | module_parameter |
 
 ---
 

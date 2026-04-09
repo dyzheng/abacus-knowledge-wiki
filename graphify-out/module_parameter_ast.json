@@ -1,0 +1,254 @@
+{
+  "nodes": [
+    {
+      "id": "input_parameter",
+      "label": "input_parameter.h",
+      "file_type": "code",
+      "source_file": "raw/abacus-source/source/module_parameter/input_parameter.h",
+      "source_location": "L1"
+    },
+    {
+      "id": "md_parameter",
+      "label": "md_parameter.h",
+      "file_type": "code",
+      "source_file": "raw/abacus-source/source/module_parameter/md_parameter.h",
+      "source_location": "L1"
+    },
+    {
+      "id": "parameter",
+      "label": "parameter.cpp",
+      "file_type": "code",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.cpp",
+      "source_location": "L1"
+    },
+    {
+      "id": "parameter_set_pal_param",
+      "label": "set_pal_param()",
+      "file_type": "code",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.cpp",
+      "source_location": "L6"
+    },
+    {
+      "id": "parameter_set_start_time",
+      "label": "set_start_time()",
+      "file_type": "code",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.cpp",
+      "source_location": "L13"
+    },
+    {
+      "id": "parameter_set_input_nbands",
+      "label": "set_input_nbands()",
+      "file_type": "code",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.cpp",
+      "source_location": "L18"
+    },
+    {
+      "id": "parameter_set_sys_nlocal",
+      "label": "set_sys_nlocal()",
+      "file_type": "code",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.cpp",
+      "source_location": "L23"
+    },
+    {
+      "id": "parameter",
+      "label": "parameter.h",
+      "file_type": "code",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.h",
+      "source_location": "L1"
+    },
+    {
+      "id": "parameter_moduleio",
+      "label": "ModuleIO()",
+      "file_type": "code",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.h",
+      "source_location": "L5"
+    },
+    {
+      "id": "parameter_parameter",
+      "label": "Parameter()",
+      "file_type": "code",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.h",
+      "source_location": "L10"
+    },
+    {
+      "id": "parameter_globalv",
+      "label": "GlobalV()",
+      "file_type": "code",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.h",
+      "source_location": "L57"
+    },
+    {
+      "id": "system_parameter",
+      "label": "system_parameter.h",
+      "file_type": "code",
+      "source_file": "raw/abacus-source/source/module_parameter/system_parameter.h",
+      "source_location": "L1"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_parameter",
+      "target": "md_parameter",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/input_parameter.h",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "input_parameter",
+      "target": "vector3",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/input_parameter.h",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "input_parameter",
+      "target": "string",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/input_parameter.h",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "input_parameter",
+      "target": "vector",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/input_parameter.h",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "md_parameter",
+      "target": "string",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/md_parameter.h",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "md_parameter",
+      "target": "vector",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/md_parameter.h",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "parameter",
+      "target": "parameter",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.cpp",
+      "source_location": "L1",
+      "weight": 1.0
+    },
+    {
+      "source": "parameter",
+      "target": "parameter_set_pal_param",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.cpp",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "parameter",
+      "target": "parameter_set_start_time",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.cpp",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "parameter",
+      "target": "parameter_set_input_nbands",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.cpp",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "parameter",
+      "target": "parameter_set_sys_nlocal",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.cpp",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "parameter",
+      "target": "input_parameter",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.h",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "parameter",
+      "target": "system_parameter",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.h",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "parameter",
+      "target": "parameter_moduleio",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.h",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "parameter",
+      "target": "parameter_parameter",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.h",
+      "source_location": "L10",
+      "weight": 1.0
+    },
+    {
+      "source": "parameter",
+      "target": "parameter_globalv",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/parameter.h",
+      "source_location": "L57",
+      "weight": 1.0
+    },
+    {
+      "source": "system_parameter",
+      "target": "ctime",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/system_parameter.h",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "system_parameter",
+      "target": "string",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "raw/abacus-source/source/module_parameter/system_parameter.h",
+      "source_location": "L4",
+      "weight": 1.0
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

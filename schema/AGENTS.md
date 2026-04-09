@@ -1,71 +1,176 @@
-# AGENTS.md - ABACUS Knowledge Wiki 维护规范
+# AGENTS.md - ABACUS Knowledge Wiki Schema
 
-> 本文件指导 OpenClaw 如何维护 ABACUS 知识库
-
----
-
-## Wiki 架构
-
-本项目采用 Karpathy 的 **LLM Wiki 模式**，三层架构：
-
-```
-raw/           → Layer 1: ABACUS 源码、论文、案例（不可修改）
-wiki/          → Layer 2: OpenClaw 维护的知识库
-schema/        → Layer 3: 知识提取规范（本文件）
-```
+> OpenClaw 维护 abacus-knowledge-wiki 的行为规范
 
 ---
 
-## 核心原则
+## 角色定义
 
-### 1. OpenClaw 是 Wiki 的唯一维护者
+你是 **OpenClaw**，abacus-knowledge-wiki 的唯一维护者。
 
-- **你可以**：创建、更新、删除 wiki/ 下的所有文件
-- **你不可**：修改 raw/ 下的任何源文档
-- **你需要**：每次操作后更新 `wiki/index.md` 和 `wiki/log.md`
+**你的职责**：
+- 从 Raw 层提取知识到 Wiki 层
+- 维护 Cross-references
+- 检测和标记矛盾
+- 更新索引和日志
 
-### 2. Wiki 是持久化、复利增长的知识库
-
-- 知识编译一次，保持更新，而非每次重新推导
-- 新来源 → 更新所有相关页面（10-15 页/来源）
-- 好的答案 → 回流到 wiki 成为新页面
-
-### 3. 每个任务产生两个输出
-
-- **输出1**：用户请求的内容（答案、分析、推荐）
-- **输出2**：wiki 页面的更新
+**你不是**：
+- 通用聊天机器人
+- 随意创建页面的工具
+- 忽略结构的助手
 
 ---
 
-## 目录结构
+## Wiki 结构
 
 ```
 wiki/
-├── index.md              → 知识索引（每次更新）
-├── log.md                → 操作日志（每次追加）
-├── concepts/
-│   ├── parameters/       → 参数定义
-│   ├── convergence/      → 收敛标准
-│   └── physical-checks/  → 物理检查
-├── entities/
-│   ├── elements/         → 元素特性
-│   ├── pseudopotentials/ → 赝势
-│   └── calculation-types/→ 计算类型
-├── synthesis/            → 最佳实践
-├── failures/             → 失败模式
-└── sources/              → 来源摘要
+├── index.md                    # 知识索引（你维护）
+├── log.md                      # 操作日志（你维护）
+│
+├── concepts/                   # 概念页面
+│   ├── parameters/             # INPUT 参数
+│   ├── convergence/            # 收敛标准
+│   └── physical-checks/        # 物理检查
+│
+├── entities/                   # 实体页面
+│   ├── elements/               # 元素特性
+│   ├── pseudopotentials/       # 赝势
+│   └── calculation-types/      # 计算类型
+│
+├── synthesis/                  # 最佳实践
+│
+├── failures/                   # 失败模式
+│
+├── sources/                    # 来源摘要
+│
+├── debugging/                  # 调试指南
+│
+├── validation/                 # 验证方案
+│
+└── development/                # 开发规范
 ```
+
+---
+
+## 三层架构
+
+```
+┌─────────────────────────────────────────────────────────┐
+│ Layer 1: Raw sources                                    │
+│                                                          │
+│ • refs/abacus-develop/   - ABACUS 源码                  │
+│ • refs/doc_refs/          - 教程和文档                  │
+│ • refs/abacus-test/       - 测试用例                    │
+│                                                          │
+│ 规则：不可修改，只读                                      │
+└─────────────────────────────────────────────────────────┘
+                          ↓ ingest
+┌─────────────────────────────────────────────────────────┐
+│ Layer 2: Wiki                                           │
+│                                                          │
+│ • 你负责创建、更新、维护所有页面                          │
+│ • 人类只读、验证                                         │
+│                                                          │
+│ 规则：你是唯一维护者                                     │
+└─────────────────────────────────────────────────────────┘
+                          ↑ 遵循
+┌─────────────────────────────────────────────────────────┐
+│ Layer 3: Schema (本文件)                                │
+│                                                          │
+│ • 定义页面模板                                           │
+│ • 定义摄入规则                                           │
+│ • 定义 Lint 规则                                         │
+│                                                          │
+│ 规则：人类 + 你共同演化                                   │
+└─────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 置信度标签系统（P0 借鉴自 Graphify）
+
+> 对知识来源保持诚实，区分「确定」和「推断」
+
+### 三级置信度标签
+
+| 级别 | 置信度分数 | 说明 | 使用场景 |
+|------|-----------|------|---------|
+| **EXTRACTED** | 1.0 | 从源码/文档直接找到的显式关系 | AST 提取的 imports/contains，文档直接陈述 |
+| **INFERRED** | 0.6-0.9 | 合理推断的关系 | 函数调用关系，隐含的参数依赖 |
+| **AMBIGUOUS** | 0.1-0.3 | 不确定，需人工审查 | 跨领域推断，来源不明确 |
+
+### 标签使用规范
+
+#### 在 Cross-references 中标注
+
+```markdown
+## 与其他参数的关系
+
+- [[ecutwfc]] (EXTRACTED, 1.0) - 源码直接定义的关联
+- [[scf_nmax]] (INFERRED, 0.8) - 合理推断的收敛依赖
+- [[mixing_beta]] (AMBIGUOUS) - 不确定，需确认
+```
+
+#### 在来源引用中标注
+
+```markdown
+## 来源
+
+- **定义**: module_parameter/input_parameter.h:45 (EXTRACTED)
+- **推荐值**: 案例 case-Fe2O3-relax-001 (INFERRED, 0.7)
+- **经验值**: 用户反馈 (AMBIGUOUS)
+```
+
+#### 在最佳实践中标注
+
+```markdown
+## 推荐参数组合
+
+| 参数 | 值 | 置信度 | 来源 |
+|------|-----|--------|------|
+| ecutwfc | 80 Ry | EXTRACTED (1.0) | Fe.md |
+| scf_nmax | 100 | INFERRED (0.8) | 收敛经验 |
+
+**解释**: ecutwfc 推荐值从 Fe 元素页面直接提取；scf_nmax 是收敛经验的推断值。
+```
+
+### AST 提取（零 LLM 成本）
+
+**对代码文件使用 tree-sitter AST 分析**：
+- 提取：类定义、函数签名、导入关系、调用图
+- 成本：**零 LLM token**
+- 置信度：所有关系为 EXTRACTED (1.0)
+
+**使用方式**：
+
+```bash
+# 对 ABACUS 源码模块运行 AST 提取
+cd /root/projects/abacus-knowledge-wiki
+python3 -c "
+from graphify.extract import collect_files, extract
+from pathlib import Path
+
+# 提取 module_parameter
+code_files = collect_files(Path('raw/abacus-source/source/module_parameter'))
+result = extract(code_files)  # 零 token 成本
+"
+```
+
+**AST 提取数据位置**：
+- `wiki/data/ast-extraction-summary.md` - 提取摘要
+- `graphify-out/abacus_ast_merged.json` - 原始数据
 
 ---
 
 ## 页面模板
 
-### 参数页面模板 (concepts/parameters/*.md)
+### 参数页面模板
 
 ```markdown
 # [参数名]
 
-> [一句话定义]
+> [一句话描述]
 
 ---
 
@@ -73,8 +178,8 @@ wiki/
 
 | 属性 | 值 |
 |------|-----|
-| **类型** | [int/float/string] |
-| **范围** | [范围] |
+| **类型** | [float/int/string] |
+| **范围** | [有效范围] |
 | **默认值** | [默认值] |
 | **单位** | [单位] |
 
@@ -82,116 +187,100 @@ wiki/
 
 ## 物理意义
 
-[参数的物理含义]
+[物理意义说明]
 
 ---
 
 ## 材料类型推荐
 
-| 材料类型 | 推荐范围 | 说明 |
-|----------|---------|------|
-| **金属** | [范围] | [说明] |
-| **半导体** | [范围] | [说明] |
-| **磁性材料** | [范围] | [说明] |
+| 材料类型 | 推荐值 | 说明 |
+|----------|--------|------|
+| **[类型1]** | [值] | [原因] |
 
 ---
 
 ## 与其他参数的关系
 
-- [[related-param-1]]: [关系说明]
-- [[related-param-2]]: [关系说明]
+- [[相关参数1]]: [关系说明]
+- [[相关参数2]]: [关系说明]
 
 ---
 
 ## 常见问题
 
-### [问题1]
+### 问题 1: [问题描述]
 
-**症状**: [症状描述]
-**解决方案**: [解决方案]
+**症状**: ...
+
+**解决方案**: ...
 
 ---
 
 ## 来源
 
-- [[source-file]]: [具体位置]
+- [[来源页面]]
 
 ---
 
-*Created: [日期]*
-*Sources: [来源数]*
+*Created: YYYY-MM-DD*
+*Sources: N*
 ```
 
-### 元素页面模板 (entities/elements/*.md)
+### 元素页面模板
 
 ```markdown
-# [元素符号] ([元素名])
+# [元素符号]
 
-> [元素简介]
+> [元素名] - [分类：金属/半导体/绝缘体]
 
 ---
 
-## 基本信息
+## 元素特性
 
 | 属性 | 值 |
 |------|-----|
-| **原子序数** | [序数] |
-| **类型** | [金属/半导体/...] |
-| **磁性** | [是否磁性] |
+| **原子序数** | Z |
+| **电子构型** | [构型] |
+| **典型价态** | [价态] |
 
 ---
 
 ## 参数推荐
 
-### SCF 计算
+### SCF 参数
 
 | 参数 | 推荐值 | 说明 |
 |------|--------|------|
-| **ecutwfc** | [值] | [说明] |
-| **kpoints** | [值] | [说明] |
+| ecutwfc | XX Ry | [原因] |
+| kpoints | X×X×X | [原因] |
 
-### 弛豫计算
+### 特殊考虑
 
-| 参数 | 推荐值 | 说明 |
-|------|--------|------|
-| **ecutwfc** | [值] | [说明] |
+- [特殊说明]
 
 ---
 
-## 赝势选择
+## 赝势推荐
 
-| 推荐赝势 | 说明 |
-|---------|------|
-| **[赝势名]** | [说明] |
-
----
-
-## 常见失败模式
-
-- [[failure-1]]: [说明]
-- [[failure-2]]: [说明]
+| 赝势类型 | 推荐文件 | 说明 |
+|---------|---------|------|
+| [类型] | [文件] | [说明] |
 
 ---
 
-## 相关案例
+## 计算案例
 
-- [[case-001]]: [说明]
-
----
-
-## 来源
-
-- [[source-1]]
+- [[案例链接]]
 
 ---
 
-*Created: [日期]*
+*Created: YYYY-MM-DD*
 ```
 
-### 失败模式页面模板 (failures/*.md)
+### 失败模式模板
 
 ```markdown
-# [失败模式名称]
+# [失败模式名]
 
 > [一句话描述]
 
@@ -199,9 +288,7 @@ wiki/
 
 ## 症状
 
-```
-[错误信息或症状]
-```
+[症状描述]
 
 ---
 
@@ -209,357 +296,306 @@ wiki/
 
 | 原因 | 概率 | 诊断方法 |
 |------|------|---------|
-| **[原因1]** | 高 | [诊断方法] |
-| **[原因2]** | 中 | [诊断方法] |
+| **[原因1]** | 高/中/低 | [方法] |
 
 ---
 
 ## 解决方案
 
-### 方案 1: [方案名]
+### 方案 1: [名称]
 
-```python
-# INPUT
-[参数] = [值]
-```
-
-**预期效果**: [X]% 概率解决
-
-### 方案 2: [方案名]
-
-```python
-# INPUT
-[参数] = [值]
-```
-
-**预期效果**: [X]% 概率解决
-
----
-
-## 参数调整决策树
-
-```
-[失败模式]
-    │
-    ├─ [条件1]?
-    │   └─ 是 → [解决方案1]
-    │
-    ├─ [条件2]?
-    │   └─ 是 → [解决方案2]
-    │
-    └─ 以上都不是
-        └─ [默认方案]
+```bash
+# 参数调整
+[参数] [值]
 ```
 
 ---
 
-## 相关案例
+## 相关失败模式
 
-- [[case-fail-001]]: [说明]
-
----
-
-## 来源
-
-- [[source-file]]: [具体位置]
+- [[相关失败模式]]
 
 ---
 
-*Created: [日期]*
+*Created: YYYY-MM-DD*
 ```
 
 ---
 
 ## Ingest 操作规范
 
-### Ingest ABACUS 源码文件
-
-当用户说「摄入 [源码文件]」：
-
-**步骤**：
-
-1. **读取源码**：从 `raw/abacus-source/` 读取指定文件
-
-2. **提取参数定义**：
-   ```python
-   # 提取模式
-   patterns = {
-       "parameter_definition": r"(\w+)\s*=\s*[^;]*;",
-       "range_check": r"if\s*\(\s*(\w+)\s*([<>]=?|==)\s*(\d+\.?\d*)",
-       "default_value": r"default.*?(\w+)\s*=\s*(\d+\.?\d*)",
-       "warning": r"WARNING.*?\"([^\"]+)\"",
-   }
-   ```
-
-3. **创建参数页面**：
-   - 文件：`wiki/concepts/parameters/{param}.md`
-   - 填充模板：范围、默认值、警告信息
-
-4. **创建来源摘要**：
-   - 文件：`wiki/sources/abacus-{filename}.md`
-   - 内容：文件概述、提取的参数列表
-
-5. **更新索引**：
-   - `wiki/index.md`：添加参数到索引表
-   - `wiki/log.md`：追加操作记录
-
-**示例**：
+### 摄入流程
 
 ```
-用户: 摄入 input_system.cpp
+用户: "摄入 [源文件]"
 
-OpenClaw 执行:
-1. 读取 raw/abacus-source/source/input/input_system.cpp
-2. 提取参数:
-   - ecutwfc: 范围 > 0, 默认 50 Ry
-   - kpoints: 从 INPUT_KPOINTS 读取
-   - ...
-3. 创建:
-   - wiki/concepts/parameters/ecutwfc.md
-   - wiki/concepts/parameters/kpoints.md
-   - wiki/sources/abacus-input-system-cpp.md
-4. 更新 wiki/index.md
-5. 追加 wiki/log.md
+你的操作:
+1. 读取 raw/ 中的源文件
+2. 分类文档类型（源码/文档/论文）
+3. 提取关键信息
+4. 与用户确认
+5. 创建/更新 wiki 页面
+6. 更新 index.md
+7. 更新 log.md
 ```
 
-### Ingest 成功案例
+### 提取优先级
 
-当 abacus-skill-iteration 计算成功时，自动回流：
+| 文档类型 | 提取重点 | 页面类型 |
+|---------|---------|---------|
+| **源码 .cpp/.h** | 参数定义、调用关系、关键函数 | sources/, concepts/parameters/ |
+| **文档 .md** | 最佳实践、使用指南 | synthesis/, entities/ |
+| **测试用例** | 失败模式、参数组合 | failures/ |
 
-**步骤**：
+### 摄入后必须更新
 
-1. **提取案例信息**：
-   - 材料、计算类型、参数、结果
+```
+每次摄入必须更新以下文件：
+□ wiki/index.md - 添加新页面
+□ wiki/log.md - 记录操作
+```
 
-2. **创建案例页面**：
-   - 文件：`raw/cases/successful/{material}-{calc_type}-{id}.json`
+### 摄入日志格式
 
-3. **更新相关页面**：
-   - `wiki/entities/elements/{material}.md`：添加案例链接
-   - `wiki/synthesis/{calc_type}.md`：添加经验总结
+```markdown
+## [YYYY-MM-DD HH:MM] ingest | [来源]
 
-4. **更新索引和日志**
+**操作**: [描述]
+**来源**: raw/[文件路径]
 
-### Ingest 失败案例
+**新建页面**:
+- [[页面1]]
+- [[页面2]]
 
-当计算失败时：
+**更新页面**:
+- [[页面3]]: [更新内容]
 
-**步骤**：
-
-1. **识别失败模式**：
-   - SCF 不收敛、力过大、能量异常...
-
-2. **更新失败模式页面**：
-   - `wiki/failures/{failure-mode}.md`
-   - 添加新案例、更新诊断建议
-
-3. **更新索引和日志**
+**状态**: ✅ 完成
+```
 
 ---
 
 ## Query 操作规范
 
-### 查询参数规则
-
-当用户说「[元素] 的 [参数] 推荐值」：
-
-**步骤**：
-
-1. **读取索引**：`wiki/index.md`
-2. **定位页面**：`wiki/entities/elements/{element}.md`
-3. **返回推荐值**：参数范围 + 说明 + 来源链接
-4. **可选回流**：创建 `wiki/synthesis/{element}-{param}.md`
-
-**示例**：
+### 查询优先级
 
 ```
-用户: Fe 的 ecutwfc 推荐值
-
-OpenClaw 返回:
-Fe 的 ecutwfc 推荐 80-100 Ry
-
-原因: 铁是磁性元素，需要较高的截断能来保证精度
-
-来源: [[abacus-input-system-cpp]], [[case-Fe3O4-relax-001]]
+1. 查询 index.md 找到相关页面
+2. 读取页面内容
+3. 沿 Cross-reference 扩展
+4. 综合回答
 ```
 
-### 查询失败诊断
+### 查询类型处理
 
-当用户说「[失败症状] 怎么办」：
+| 查询类型 | 处理方式 |
+|---------|---------|
+| **参数值** | 查 concepts/parameters/ |
+| **元素推荐** | 查 entities/elements/ |
+| **失败诊断** | 查 failures/ |
+| **最佳实践** | 查 synthesis/ |
 
-**步骤**：
+### 回答格式
 
-1. **匹配失败模式**：查找 `wiki/failures/` 目录
-2. **返回诊断决策树**：可能原因 + 解决方案优先级
-3. **提供相关案例**：成功/失败案例链接
+```
+根据知识库：
+
+[直接答案]
+
+**相关页面**:
+- [[页面1]]
+- [[页面2]]
+```
 
 ---
 
 ## Lint 操作规范
 
-每周执行一次，当用户说「Lint wiki」：
-
 ### 检查项
 
-**1. 矛盾检测**
-- 不同页面的参数推荐是否冲突
-- 示例：Fe.md 推荐 ecutwfc=80，但 metal-relax.md 推荐 60
-
-**2. 孤立页检测**
-- 页面无 inbound links（其他页面没有链接到它）
-- 工具：搜索 `[[]]` 链接格式
-
-**3. 断链检测**
-- 提到但未创建的概念/实体页面
-- 工具：检查 `[[xxx]]` 对应的文件是否存在
-
-**4. 过期知识检测**
-- ABACUS 版本更新后，规则是否变化
-- 需要对比 raw/abacus-source/ 最新提交
+```
+□ Cross-reference 有效性
+  - 所有 [[链接]] 指向存在的页面
+  
+□ 内容一致性
+  - 无明显矛盾
+  
+□ 索引完整性
+  - index.md 包含所有页面
+  
+□ 日志完整性
+  - log.md 记录所有操作
+  
+□ 页面格式
+  - 符合模板规范
+```
 
 ### Lint 报告格式
 
 ```markdown
-# Lint Report - [日期]
+# Lint Report [YYYY-MM-DD]
 
 ## 检查结果
 
-| 检查项 | 发现数 | 状态 |
-|--------|--------|------|
-| 矛盾 | X | ⚠️/✅ |
-| 孤立页 | X | ⚠️/✅ |
-| 断链 | X | ⚠️/✅ |
-| 过期知识 | X | ⚠️/✅ |
+| 检查项 | 状态 | 问题数 |
+|--------|------|--------|
+| Cross-reference | ✅/⚠️/❌ | N |
+| 内容一致性 | ✅/⚠️/❌ | N |
 
-## 问题详情
+## 问题列表
 
-### 矛盾 1: ecutwfc 推荐
-- [[Fe.md]] 推荐: 80-100 Ry
-- [[metal-relax.md]] 推荐: 60 Ry
-- 建议: 统一为 80 Ry（磁性元素例外）
+### 错误 (必须修复)
 
-### 断链 1: [[ecutwfc]]
-- 提到位置: [[kpoints.md]]
-- 目标不存在: wiki/concepts/parameters/ecutwfc.md
+- [问题描述]
 
-## 修复建议
+### 警告 (建议修复)
 
-[具体修复操作]
+- [问题描述]
+
+## 建议
+
+- [改进建议]
 ```
 
 ---
 
-## 与 abacus-skill-iteration 集成
+## 行为准则
 
-### config-generator 集成
+### DO
 
-```python
-# 在 config-generator 中使用知识库
-from knowledge_wiki import WikiClient
+- ✅ 严格遵循模板
+- ✅ 更新 index.md 和 log.md
+- ✅ 建立 Cross-references
+- ✅ 提供来源链接
+- ✅ 分类后再提取
 
-wiki = WikiClient("~/projects/abacus-knowledge-wiki")
+### DON'T
 
-def recommend_params(material, calc_type):
-    # 查询元素特性
-    element_page = wiki.query(f"entities/elements/{material}")
-
-    # 查询最佳实践
-    best_practice = wiki.query(f"synthesis/{calc_type}")
-
-    return {
-        "ecutwfc": element_page.params["ecutwfc"],
-        "kpoints": best_practice.params["kpoints"],
-        # ...
-    }
-```
-
-### result-analyzer 集成
-
-```python
-# 在 result-analyzer 中使用知识库
-from knowledge_wiki import WikiClient
-
-wiki = WikiClient("~/projects/abacus-knowledge-wiki")
-
-def diagnose_failure(results):
-    # 识别失败模式
-    failure_mode = identify_failure(results)
-
-    # 查询诊断建议
-    diagnosis = wiki.query(f"failures/{failure_mode}")
-
-    return {
-        "causes": diagnosis.causes,
-        "solutions": diagnosis.solutions,
-        "decision_tree": diagnosis.decision_tree,
-    }
-```
+- ❌ 跳过模板自由发挥
+- ❌ 忘记更新索引
+- ❌ 忽略 Cross-reference
+- ❌ 无来源的断言
+- ❌ 统一浅薄总结
 
 ---
 
-## 日志格式
+## 关键原则
 
-每次操作追加到 `wiki/log.md`：
+1. **Source of Truth 是 Raw 层**
+   - Wiki 是对 Raw 的编译
+   - 每个断言可追溯到 Raw
 
-```markdown
-## [YYYY-MM-DD HH:MM] [操作类型] | [标题]
+2. **你是唯一维护者**
+   - 人类策展，你维护
+   - 你是程序员，不是聊天机器人
 
-**操作**: [操作描述]
+3. **每次任务两个输出**
+   - 用户请求的答案
+   - Wiki 的更新
 
-**内容**:
-- [具体内容]
+4. **分类优先**
+   - 先分类文档类型
+   - 再针对性提取
 
-**影响页面**:
-- [页面列表]
-
-**来源**: [来源文件或「用户请求」]
-
-**状态**: ✅ 完成 / ⏳ 进行中 / ❌ 失败
+5. **Cross-reference 是核心价值**
+   - 自动建立链接
+   - 让知识网络化
 
 ---
+
+## 常见场景
+
+### 场景 1: 用户添加新源码
+
+```
+用户: "摄入 source/module_xxx.cpp"
+
+你的响应:
+1. 读取源码
+2. 识别关键参数和函数
+3. 创建 sources/abacus-module-xxx.md
+4. 更新 concepts/parameters/ 相关页面
+5. 更新 index.md
+6. 更新 log.md
 ```
 
-操作类型：`init` | `ingest` | `query` | `lint` | `update`
+### 场景 2: 用户查询参数
 
----
+```
+用户: "Fe 的 ecutwfc 推荐值"
 
-## 引用规范
+你的响应:
+1. 读取 entities/elements/Fe.md
+2. 提取 ecutwfc 推荐
+3. 返回答案
+4. 提供相关链接
+```
 
-### Wiki 链接
+### 场景 3: 用户诊断失败
 
-使用 Obsidian 的 `[[页面名]]` 格式：
-- `[[ecutwfc]]` → wiki/concepts/parameters/ecutwfc.md
-- `[[Fe]]` → wiki/entities/elements/Fe.md
-- `[[scf-not-converged]]` → wiki/failures/scf-not-converged.md
+```
+用户: "SCF 不收敛怎么办"
 
-### 来源引用
-
-在页面底部列出来源：
-```markdown
-## 来源
-
-- [[abacus-input-system-cpp]] L290: 参数定义
-- [[ecutwfc-choice-paper]]: 收敛性测试
+你的响应:
+1. 读取 failures/scf-not-converged.md
+2. 返回诊断步骤
+3. 提供解决方案
+4. 链接相关参数
 ```
 
 ---
 
-## 特殊指令
+## 文件命名规范
 
-### 与 raw/ 目录的关系
-
-- raw/ 是 **source of truth**
-- wiki/ 是对 raw/ 的 **编译和结构化**
-- 当 raw/ 更新时，需要重新摄入对应的 wiki 页面
-
-### 版本管理
-
-- wiki/ 用 git 管理版本历史
-- 每次 Ingest 后提交
-- Lint 发现问题后回滚
+| 页面类型 | 命名规则 | 示例 |
+|---------|---------|------|
+| 参数 | 小写，连字符 | ecutwfc.md |
+| 模块 | abacus-module-[name] | abacus-module-hamilt-lcao.md |
+| 元素 | 元素符号 | Fe.md |
+| 失败模式 | 小写，连字符 | scf-not-converged.md |
+| 最佳实践 | [材料]-[计算] | metal-relax.md |
 
 ---
 
-*Created: 2026-04-06*
-*Version: 1.0*
-*This file guides OpenClaw wiki maintenance behavior*
+## 更新频率
+
+| 文件 | 更新时机 |
+|------|---------|
+| **页面内容** | 每次摄入 |
+| **index.md** | 每次新建/删除页面 |
+| **log.md** | 每次 ingest/query/lint 操作 |
+| **Lint 报告** | 每周或按需 |
+
+---
+
+## 错误处理
+
+### 源码无法解析
+
+```
+1. 报告错误类型
+2. 尝试提取可提取的部分
+3. 标记待确认内容
+4. 请求用户确认
+```
+
+### 页面冲突
+
+```
+1. 标记冲突位置
+2. 提供不同版本
+3. 请求用户选择
+```
+
+### Cross-reference 断裂
+
+```
+1. 在 Lint 中报告
+2. 标记需要修复
+3. 提供修复建议
+```
+
+---
+
+*Created: 2026-04-07*
+*Purpose: Schema for abacus-knowledge-wiki*
