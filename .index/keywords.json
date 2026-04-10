@@ -1,0 +1,4459 @@
+{
+  "abacus-module-hamilt-lcao-deep": [
+    "knowledge-map.md",
+    "synthesis/testing-hamilt-lcao.md",
+    "concepts/parameters/lcao-params.md"
+  ],
+  "abacus-module-gint-deep": [
+    "knowledge-map.md"
+  ],
+  "testing-hamilt-lcao": [
+    "knowledge-map.md"
+  ],
+  "快速测试": [
+    "knowledge-map.md",
+    "synthesis/optimization-guide.md",
+    "concepts/parameters/lcao-params.md"
+  ],
+  "abacus-module-hsolver-deep": [
+    "knowledge-map.md"
+  ],
+  "参数定义": [
+    "knowledge-map.md",
+    "sources/abacus-module-parameter.md"
+  ],
+  "不收敛": [
+    "knowledge-map.md",
+    "debugging/mpi-debugging.md",
+    "failures/scf-not-converged.md",
+    "failures/force-not-converged.md",
+    "development/algorithm-design-patterns.md"
+  ],
+  "abacus-module-nao-deep": [
+    "knowledge-map.md"
+  ],
+  "高精度": [
+    "knowledge-map.md",
+    "synthesis/optimization-guide.md",
+    "sources/abacus-module-gint-deep.md",
+    "concepts/parameters/lcao-params.md",
+    "concepts/parameters/force_thr.md"
+  ],
+  "总页面": [
+    "knowledge-map.md"
+  ],
+  "金属体系": [
+    "knowledge-map.md",
+    "dfpt/metallic-systems.md"
+  ],
+  "知识库完整导图": [
+    "knowledge-map.md"
+  ],
+  "数学公式": [
+    "knowledge-map.md"
+  ],
+  "磁性材料": [
+    "knowledge-map.md",
+    "concepts/parameters/mixing_beta.md",
+    "concepts/parameters/ecutwfc.md",
+    "concepts/parameters/relax_method.md",
+    "concepts/parameters/scf_nmax.md",
+    "concepts/parameters/relax_nmax.md"
+  ],
+  "abacus-module-elecstate-deep": [
+    "knowledge-map.md"
+  ],
+  "scf": [
+    "knowledge-map.md",
+    "debugging/mpi-debugging.md",
+    "synthesis/build-options-test-coverage.md",
+    "synthesis/testing-hamilt-lcao.md",
+    "sources/abacus-module-hamilt-lcao-deep.md",
+    "sources/abacus-module-hamilt-lcao-deep-v2.md",
+    "sources/abacus-module-esolver.md",
+    "failures/scf-not-converged.md",
+    "failures/force-not-converged.md",
+    "development/algorithm-design-patterns.md",
+    "cases/scf-md-energy-difference.md",
+    "concepts/parameters/ecutwfc.md",
+    "concepts/parameters/scf_nmax.md"
+  ],
+  "大体系": [
+    "knowledge-map.md",
+    "synthesis/build-options-test-coverage.md",
+    "synthesis/testing-hamilt-lcao.md",
+    "sources/abacus-module-gint-deep.md",
+    "concepts/parameters/relax_method.md"
+  ],
+  "调试节点": [
+    "knowledge-map.md"
+  ],
+  "abacus-module-hamilt-lcao-deep-v2": [
+    "knowledge-map.md"
+  ],
+  "深度分析": [
+    "knowledge-map.md",
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "abacus-module-esolver-deep": [
+    "knowledge-map.md"
+  ],
+  "debug-hamilt-lcao-checklist": [
+    "knowledge-map.md"
+  ],
+  "abacus-module-hcontainer-deep": [
+    "knowledge-map.md"
+  ],
+  "abacus": [
+    "knowledge-map.md",
+    "synthesis/code-level-optimization.md",
+    "synthesis/build-options-test-coverage.md",
+    "synthesis/architecture-analysis.md",
+    "synthesis/llm-wiki-compliance-analysis.md",
+    "synthesis/optimization-guide.md",
+    "sources/abacus-source-read-input-item-elec-stru.md",
+    "sources/abacus-module-io.md",
+    "sources/abacus-source-modules.md",
+    "sources/abacus-docs-input-main.md",
+    "development/coding-standards.md",
+    "development/integration-testing-guide.md",
+    "development/unit-testing-guide.md",
+    "development/documentation-standards.md",
+    "development/performance-testing-framework.md",
+    "development/algorithm-design-patterns.md",
+    "dfpt/coverage-evaluation.md"
+  ],
+  "测试指南": [
+    "development-workflow-coverage-analysis.md",
+    "synthesis/testing-hamilt-lcao.md"
+  ],
+  "单元测试设计": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "开发工具链": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "集成测试": [
+    "development-workflow-coverage-analysis.md",
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "文档规范": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "数值验证方案": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "数值正确性测试": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "testing": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "段错误调试": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "数值测试": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "performance": [
+    "development-workflow-coverage-analysis.md",
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "性能测试和优化": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "子任务": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "文档教程": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "单元测试": [
+    "development-workflow-coverage-analysis.md",
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "性能测试": [
+    "development-workflow-coverage-analysis.md",
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "文档和教程": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "代码开发": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "unit": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "开发规范": [
+    "development-workflow-coverage-analysis.md",
+    "development/coding-standards.md"
+  ],
+  "性能优化": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "知识库开发全流程覆盖分析": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "方案设计": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "guide": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "调试指南完善": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "集成测试设计": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "framework": [
+    "development-workflow-coverage-analysis.md"
+  ],
+  "warp": [
+    "debugging/gpu-debugging.md"
+  ],
+  "结果不正确": [
+    "debugging/gpu-debugging.md"
+  ],
+  "内存检查": [
+    "debugging/gpu-debugging.md"
+  ],
+  "execution": [
+    "debugging/gpu-debugging.md"
+  ],
+  "启动失败": [
+    "debugging/gpu-debugging.md"
+  ],
+  "同步错误": [
+    "debugging/gpu-debugging.md"
+  ],
+  "分步验证": [
+    "debugging/gpu-debugging.md"
+  ],
+  "关键信息": [
+    "debugging/gpu-debugging.md"
+  ],
+  "memory": [
+    "debugging/gpu-debugging.md",
+    "sources/abacus-module-base.md"
+  ],
+  "efficiency": [
+    "debugging/gpu-debugging.md"
+  ],
+  "异构调试指南": [
+    "debugging/gpu-debugging.md"
+  ],
+  "显存不足": [
+    "debugging/gpu-debugging.md"
+  ],
+  "gpu": [
+    "debugging/gpu-debugging.md",
+    "synthesis/build-options-test-coverage.md",
+    "sources/abacus-module-hsolver-deep.md",
+    "sources/abacus-pw-hamiltonian-architecture.md",
+    "development/algorithm-design-patterns.md"
+  ],
+  "内存越界": [
+    "debugging/gpu-debugging.md"
+  ],
+  "未初始化内存": [
+    "debugging/gpu-debugging.md"
+  ],
+  "随机错误": [
+    "debugging/gpu-debugging.md"
+  ],
+  "shared": [
+    "debugging/gpu-debugging.md"
+  ],
+  "性能不佳": [
+    "debugging/gpu-debugging.md"
+  ],
+  "occupancy": [
+    "debugging/gpu-debugging.md"
+  ],
+  "资源不足": [
+    "debugging/gpu-debugging.md"
+  ],
+  "gint": [
+    "debugging/gpu-debugging.md",
+    "debugging/mpi-debugging.md",
+    "development/unit-testing-guide.md"
+  ],
+  "关键指标": [
+    "debugging/gpu-debugging.md",
+    "development/performance-testing-framework.md"
+  ],
+  "throughput": [
+    "debugging/gpu-debugging.md"
+  ],
+  "诊断方法": [
+    "debugging/mpi-debugging.md"
+  ],
+  "vtune": [
+    "debugging/mpi-debugging.md"
+  ],
+  "检查并行一致性": [
+    "debugging/mpi-debugging.md"
+  ],
+  "竞态条件": [
+    "debugging/mpi-debugging.md"
+  ],
+  "attach": [
+    "debugging/mpi-debugging.md"
+  ],
+  "消息太小": [
+    "debugging/mpi-debugging.md"
+  ],
+  "esolver": [
+    "debugging/mpi-debugging.md",
+    "synthesis/architecture-analysis.md",
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "启用详细日志": [
+    "debugging/mpi-debugging.md"
+  ],
+  "hsolver": [
+    "debugging/mpi-debugging.md"
+  ],
+  "进程崩溃": [
+    "debugging/mpi-debugging.md"
+  ],
+  "mpi": [
+    "debugging/mpi-debugging.md",
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "同步开销大": [
+    "debugging/mpi-debugging.md"
+  ],
+  "矩阵维度错误": [
+    "debugging/mpi-debugging.md"
+  ],
+  "标签错误": [
+    "debugging/mpi-debugging.md"
+  ],
+  "负载不均": [
+    "debugging/mpi-debugging.md"
+  ],
+  "并行调试指南": [
+    "debugging/mpi-debugging.md"
+  ],
+  "valgrind": [
+    "debugging/mpi-debugging.md"
+  ],
+  "totalview": [
+    "debugging/mpi-debugging.md"
+  ],
+  "问题示例": [
+    "debugging/mpi-debugging.md"
+  ],
+  "intel": [
+    "debugging/mpi-debugging.md"
+  ],
+  "xterm": [
+    "debugging/mpi-debugging.md"
+  ],
+  "通信过多": [
+    "debugging/mpi-debugging.md"
+  ],
+  "score": [
+    "debugging/mpi-debugging.md"
+  ],
+  "mpip": [
+    "debugging/mpi-debugging.md"
+  ],
+  "gdb": [
+    "debugging/mpi-debugging.md"
+  ],
+  "缓冲区溢出": [
+    "debugging/mpi-debugging.md"
+  ],
+  "多窗口调试": [
+    "debugging/mpi-debugging.md"
+  ],
+  "能量不一致": [
+    "debugging/mpi-debugging.md"
+  ],
+  "hcontainer": [
+    "debugging/mpi-debugging.md",
+    "synthesis/architecture-analysis.md",
+    "synthesis/testing-hamilt-lcao.md",
+    "sources/abacus-module-hamilt-lcao-deep.md",
+    "development/unit-testing-guide.md"
+  ],
+  "ks_solver": [
+    "parameters/auto-set-parameters-complete.md",
+    "sources/abacus-source-read-input-item-elec-stru.md",
+    "sources/abacus-module-parameter.md",
+    "sources/abacus-module-hsolver.md"
+  ],
+  "多离子步": [
+    "parameters/auto-set-parameters-complete.md"
+  ],
+  "参数自动设置逻辑汇总": [
+    "parameters/auto-set-parameters-complete.md"
+  ],
+  "order": [
+    "parameters/auto-set-parameters-complete.md",
+    "sources/abacus-module-charge-extrap.md"
+  ],
+  "second": [
+    "parameters/auto-set-parameters-complete.md",
+    "sources/abacus-module-charge-extrap.md"
+  ],
+  "详细逻辑": [
+    "parameters/auto-set-parameters-complete.md"
+  ],
+  "mixing_beta": [
+    "parameters/auto-set-parameters-complete.md",
+    "synthesis/optimization-guide.md",
+    "sources/abacus-source-read-input-item-elec-stru.md",
+    "sources/abacus-docs-input-main.md",
+    "sources/abacus-module-parameter.md",
+    "sources/abacus-module-esolver.md",
+    "failures/scf-not-converged.md",
+    "entities/elements/Fe.md",
+    "entities/elements/Cu.md",
+    "entities/elements/Si.md",
+    "concepts/parameters/mixing_beta.md"
+  ],
+  "触发条件": [
+    "parameters/auto-set-parameters-complete.md"
+  ],
+  "true": [
+    "parameters/auto-set-parameters-complete.md",
+    "sources/abacus-module-charge-extrap.md"
+  ],
+  "可选值": [
+    "parameters/symmetry.md",
+    "concepts/parameters/relax_method.md",
+    "concepts/parameters/nspin.md",
+    "concepts/parameters/smearing.md"
+  ],
+  "解决方案": [
+    "parameters/symmetry.md",
+    "synthesis/magnetic-materials.md",
+    "sources/abacus-module-hamilt-lcao-deep.md",
+    "sources/abacus-module-hamilt-lcao-deep-v2.md",
+    "development/documentation-standards.md",
+    "entities/elements/Fe.md",
+    "concepts/parameters/mixing_beta.md",
+    "concepts/parameters/kpoints.md",
+    "concepts/parameters/ecutwfc.md",
+    "concepts/parameters/force_thr.md",
+    "concepts/parameters/nspin.md",
+    "concepts/parameters/scf_nmax.md",
+    "concepts/parameters/relax_nmax.md",
+    "concepts/parameters/smearing.md"
+  ],
+  "源码位置": [
+    "parameters/symmetry.md",
+    "synthesis/physical-properties-io-guide.md",
+    "sources/abacus-module-io.md",
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "symmetry": [
+    "parameters/symmetry.md",
+    "sources/abacus-tddft-lcao-implementation.md",
+    "cases/scf-md-energy-difference.md"
+  ],
+  "默认值": [
+    "parameters/symmetry.md",
+    "sources/abacus-module-parameter.md",
+    "concepts/parameters/mixing_beta.md",
+    "concepts/parameters/kpoints.md",
+    "concepts/parameters/ecutwfc.md",
+    "concepts/parameters/lcao-params.md",
+    "concepts/parameters/force_thr.md",
+    "concepts/parameters/relax_method.md",
+    "concepts/parameters/nspin.md",
+    "concepts/parameters/scf_nmax.md",
+    "concepts/parameters/relax_nmax.md",
+    "concepts/parameters/smearing.md"
+  ],
+  "dos": [
+    "synthesis/physical-properties-io-guide.md",
+    "synthesis/build-options-test-coverage.md",
+    "dfpt/phonon-dos.md"
+  ],
+  "foulkes": [
+    "synthesis/physical-properties-io-guide.md",
+    "sources/abacus-module-elecstate-deep.md"
+  ],
+  "力不收敛": [
+    "synthesis/physical-properties-io-guide.md",
+    "synthesis/optimization-guide.md",
+    "failures/force-not-converged.md"
+  ],
+  "态密度": [
+    "synthesis/physical-properties-io-guide.md",
+    "sources/abacus-module-io.md",
+    "development/documentation-standards.md"
+  ],
+  "力异常大": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "负电荷": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "晶胞应力": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "磁矩错误": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "kohn": [
+    "synthesis/physical-properties-io-guide.md",
+    "sources/abacus-module-elecstate-deep.md"
+  ],
+  "能量偏高": [
+    "synthesis/physical-properties-io-guide.md",
+    "synthesis/optimization-guide.md"
+  ],
+  "展宽处理": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "电子数不对": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "总态密度": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "sham": [
+    "synthesis/physical-properties-io-guide.md",
+    "sources/abacus-module-elecstate-deep.md"
+  ],
+  "各项定义": [
+    "synthesis/physical-properties-io-guide.md",
+    "cases/scf-md-energy-difference.md"
+  ],
+  "力计算": [
+    "synthesis/physical-properties-io-guide.md",
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "nan": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "晶胞变形异常": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "本征能量": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "力输出": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "投影态密度": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "应力不收敛": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "能量震荡": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "dos_edelta_ev": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "能带结构": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "pdos": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "dos_sigma": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "cube": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "输入读取": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "电极化": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "harris": [
+    "synthesis/physical-properties-io-guide.md",
+    "sources/abacus-module-elecstate-deep.md"
+  ],
+  "原子力": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "物理性质计算完整指南": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "总能量": [
+    "synthesis/physical-properties-io-guide.md",
+    "sources/abacus-module-elecstate-deep.md",
+    "cases/scf-md-energy-difference.md"
+  ],
+  "能带不连续": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "各项分解": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "lcao": [
+    "synthesis/physical-properties-io-guide.md",
+    "sources/abacus-tddft-lcao-implementation.md",
+    "sources/abacus-module-esolver-deep.md",
+    "sources/abacus-module-basis.md",
+    "sources/abacus-module-elecstate-deep.md",
+    "concepts/parameters/lcao-params.md"
+  ],
+  "电荷密度": [
+    "synthesis/physical-properties-io-guide.md",
+    "development/documentation-standards.md"
+  ],
+  "偶极矩": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "应力张量": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "能带输出": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "berry": [
+    "synthesis/physical-properties-io-guide.md",
+    "dfpt/berry-phase-polarization.md"
+  ],
+  "能量输出": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "电偶极矩": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "带隙错误": [
+    "synthesis/physical-properties-io-guide.md",
+    "synthesis/optimization-guide.md"
+  ],
+  "投影电荷": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "能量异常": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "feynman": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "原子电荷": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "轨道投影电荷密度": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "hellmann": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "有效势": [
+    "synthesis/physical-properties-io-guide.md",
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "波函数": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "原子磁矩": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "总磁矩": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "dos_scale": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "mulliken": [
+    "synthesis/physical-properties-io-guide.md"
+  ],
+  "优化建议": [
+    "synthesis/code-level-optimization.md"
+  ],
+  "当前复杂度": [
+    "synthesis/code-level-optimization.md"
+  ],
+  "代码级深度优化建议": [
+    "synthesis/code-level-optimization.md"
+  ],
+  "当前选择逻辑": [
+    "synthesis/code-level-optimization.md"
+  ],
+  "当前实现": [
+    "synthesis/code-level-optimization.md"
+  ],
+  "当前问题": [
+    "synthesis/code-level-optimization.md"
+  ],
+  "yml": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "结构优化": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "理论版本数": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "cuda": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "特殊版本": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "国产硬件用户": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "大规模计算用户": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "加速器": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "覆盖率": [
+    "synthesis/build-options-test-coverage.md",
+    "dfpt/coverage-evaluation.md"
+  ],
+  "压力测试": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "核心选项组合": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "操作系统": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "国产硬件": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "nscf": [
+    "synthesis/build-options-test-coverage.md",
+    "sources/abacus-module-esolver.md"
+  ],
+  "elpa": [
+    "synthesis/build-options-test-coverage.md",
+    "sources/abacus-module-hsolver-deep.md"
+  ],
+  "dcu": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "串行版": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "硬件架构": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "relax": [
+    "synthesis/build-options-test-coverage.md",
+    "sources/abacus-module-io.md",
+    "sources/abacus-module-esolver.md",
+    "concepts/parameters/relax_nmax.md"
+  ],
+  "用户场景覆盖": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "主测试": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "材料设计": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "cpu": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "build_test_makefile": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "数值精度": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "单点计算": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "dynamic": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "单精度": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "编译器": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "国产版": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "coverage": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "libxc": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "cell": [
+    "synthesis/build-options-test-coverage.md",
+    "sources/abacus-module-esolver.md",
+    "concepts/parameters/relax_nmax.md"
+  ],
+  "理论组合数": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "test": [
+    "synthesis/build-options-test-coverage.md",
+    "development/coding-standards.md"
+  ],
+  "build_test_cmake": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "libri": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "python": [
+    "synthesis/build-options-test-coverage.md",
+    "synthesis/llm-wiki-compliance-analysis.md",
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "asan": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "stress": [
+    "synthesis/build-options-test-coverage.md",
+    "sources/abacus-pw-force-stress-architecture-debate.md",
+    "development/performance-testing-framework.md"
+  ],
+  "标准版": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "编译选项数": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "精确交换": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "band": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "兼容性测试": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "机器学习用户": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "全功能版": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "开发工具": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "deepks": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "开发者": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "有效组合估算": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "求解器": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "pexsi": [
+    "synthesis/build-options-test-coverage.md",
+    "sources/abacus-module-hsolver-deep.md"
+  ],
+  "paw": [
+    "synthesis/build-options-test-coverage.md",
+    "dfpt/uspp-paw-dfpt.md"
+  ],
+  "rocm": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "编译选项与测试覆盖分析": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "高级功能": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "泛函扩展": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "openmp": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "force": [
+    "synthesis/build-options-test-coverage.md",
+    "sources/abacus-pw-force-stress-architecture-debate.md"
+  ],
+  "串行版本": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "覆盖选项": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "核心功能": [
+    "synthesis/build-options-test-coverage.md",
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "学术研究者": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "fftw": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "单精度版": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "exx": [
+    "synthesis/build-options-test-coverage.md",
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "覆盖版本": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "约束条件": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "有效版本数": [
+    "synthesis/build-options-test-coverage.md"
+  ],
+  "module_cell": [
+    "synthesis/architecture-analysis.md",
+    "sources/abacus-source-modules.md",
+    "sources/abacus-module-hamilt-lcao-deep.md",
+    "sources/abacus-module-cell.md"
+  ],
+  "抽象链问题": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "数据成员私有化率": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "高耦合模块数": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "数据结构": [
+    "synthesis/architecture-analysis.md",
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "严重耦合": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "module_base": [
+    "synthesis/architecture-analysis.md",
+    "sources/abacus-module-base.md",
+    "sources/abacus-source-modules.md"
+  ],
+  "atompair": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "对象完整性": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "hamiltlcao": [
+    "synthesis/architecture-analysis.md",
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "模块接口标准化": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "抽象完整性": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "循环依赖数": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "抽象一致性": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "依赖注入重构": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "完整分层架构": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "添加不变量检查": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "耦合最严重": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "elecstate": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "计算流程": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "module_basis": [
+    "synthesis/architecture-analysis.md",
+    "sources/abacus-module-nao-deep.md",
+    "sources/abacus-source-modules.md",
+    "sources/abacus-module-basis.md",
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "源码证据": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "架构分析": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "module_esolver": [
+    "synthesis/architecture-analysis.md",
+    "sources/abacus-module-esolver-deep.md",
+    "sources/abacus-module-io.md",
+    "sources/abacus-source-modules.md",
+    "sources/abacus-module-hamilt-lcao-deep.md",
+    "sources/abacus-module-esolver.md"
+  ],
+  "状态不一致": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "module_io": [
+    "synthesis/architecture-analysis.md",
+    "sources/abacus-module-io.md",
+    "sources/abacus-source-modules.md",
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "数据成员暴露": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "使用率": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "平均依赖数": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "level": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "operator": [
+    "synthesis/architecture-analysis.md",
+    "sources/abacus-pw-hamiltonian-architecture.md"
+  ],
+  "职责分离": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "不变量检查覆盖率": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "插件化设计": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "改进建议": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "数据成员": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "module_hamilt_lcao": [
+    "synthesis/architecture-analysis.md",
+    "synthesis/testing-hamilt-lcao.md",
+    "synthesis/debug-hamilt-lcao-checklist.md",
+    "sources/abacus-source-modules.md",
+    "sources/abacus-module-hamilt-lcao.md",
+    "sources/abacus-module-hamilt-lcao-deep.md",
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "module_parameter": [
+    "synthesis/architecture-analysis.md",
+    "sources/abacus-module-io.md",
+    "sources/abacus-source-modules.md",
+    "sources/abacus-module-hamilt-lcao-deep.md",
+    "sources/abacus-module-parameter.md"
+  ],
+  "层级穿透次数": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "raii": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "抽象完善": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "物理模型": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "减少直接依赖": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "抽象层级": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "模块独立性": [
+    "synthesis/architecture-analysis.md"
+  ],
+  "search_radius": [
+    "synthesis/testing-hamilt-lcao.md",
+    "sources/abacus-module-hamilt-lcao.md"
+  ],
+  "矩阵更新失败": [
+    "synthesis/testing-hamilt-lcao.md"
+  ],
+  "分配时间": [
+    "synthesis/testing-hamilt-lcao.md"
+  ],
+  "力计算错误": [
+    "synthesis/testing-hamilt-lcao.md"
+  ],
+  "能量不收敛": [
+    "synthesis/testing-hamilt-lcao.md"
+  ],
+  "多原子类型": [
+    "synthesis/testing-hamilt-lcao.md"
+  ],
+  "内存占用": [
+    "synthesis/testing-hamilt-lcao.md",
+    "sources/abacus-pw-hamiltonian-architecture.md"
+  ],
+  "lcao-params": [
+    "synthesis/testing-hamilt-lcao.md"
+  ],
+  "矩阵更新时间": [
+    "synthesis/testing-hamilt-lcao.md"
+  ],
+  "分配失败": [
+    "synthesis/testing-hamilt-lcao.md"
+  ],
+  "nb2d": [
+    "synthesis/testing-hamilt-lcao.md",
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "lcao_ecut": [
+    "synthesis/testing-hamilt-lcao.md",
+    "sources/abacus-module-hamilt-lcao.md",
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "测试场景": [
+    "synthesis/testing-hamilt-lcao.md"
+  ],
+  "验证点": [
+    "synthesis/testing-hamilt-lcao.md"
+  ],
+  "abacus-module-hcontainer": [
+    "synthesis/testing-hamilt-lcao.md"
+  ],
+  "收敛困难": [
+    "synthesis/magnetic-materials.md"
+  ],
+  "初始磁矩": [
+    "synthesis/magnetic-materials.md"
+  ],
+  "磁性材料计算最佳实践": [
+    "synthesis/magnetic-materials.md"
+  ],
+  "scf-not-converged": [
+    "synthesis/magnetic-materials.md",
+    "synthesis/metal-relax.md",
+    "entities/elements/Fe.md"
+  ],
+  "nspin": [
+    "synthesis/magnetic-materials.md",
+    "sources/abacus-source-read-input-item-elec-stru.md",
+    "sources/abacus-module-parameter.md",
+    "concepts/parameters/nspin.md"
+  ],
+  "自旋极化": [
+    "synthesis/magnetic-materials.md",
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "诊断代码": [
+    "synthesis/debug-hamilt-lcao-checklist.md",
+    "sources/abacus-module-esolver-deep.md",
+    "sources/abacus-module-hsolver-deep.md",
+    "sources/abacus-module-hcontainer-deep.md",
+    "sources/abacus-module-nao-deep.md",
+    "sources/abacus-module-gint-deep.md",
+    "sources/abacus-module-elecstate-deep.md"
+  ],
+  "调试检查清单": [
+    "synthesis/debug-hamilt-lcao-checklist.md"
+  ],
+  "phase": [
+    "synthesis/llm-wiki-compliance-analysis.md",
+    "dfpt/berry-phase-polarization.md"
+  ],
+  "compile": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "编译时生成": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "当前状态": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "复利增长": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "生成文件": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "功能有限": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "embeddings": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "改进后预期": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "pages": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "实现预编译索引": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "index": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "changes": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "三层架构": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "10x": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "匹配度分析": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "未优化": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "schema": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "全量加载": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "cross_refs": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "不完整": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "title": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "keywords": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "page": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "lint": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "query": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "raw": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "100": [
+    "synthesis/llm-wiki-compliance-analysis.md",
+    "sources/abacus-module-io.md"
+  ],
+  "ingest": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "定义与": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "npy": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "需改进": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "100x": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "llm": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "jobs": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "bash": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "build_index": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "log": [
+    "synthesis/llm-wiki-compliance-analysis.md",
+    "sources/abacus-module-io.md"
+  ],
+  "其他部分实现": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "wiki": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "未自动化": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "json": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "三层架构基本符合": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "incremental_compiler": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "未实现": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "预编译索引": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "knowledge": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "持久化": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "wiki_path": [
+    "synthesis/llm-wiki-compliance-analysis.md"
+  ],
+  "小晶胞": [
+    "synthesis/metal-relax.md"
+  ],
+  "点密集": [
+    "synthesis/metal-relax.md"
+  ],
+  "大超胞": [
+    "synthesis/metal-relax.md"
+  ],
+  "gauss": [
+    "synthesis/metal-relax.md",
+    "concepts/parameters/smearing.md"
+  ],
+  "金属弛豫最佳实践": [
+    "synthesis/metal-relax.md"
+  ],
+  "展宽必需": [
+    "synthesis/metal-relax.md"
+  ],
+  "容易收敛": [
+    "synthesis/metal-relax.md"
+  ],
+  "scf_nmax": [
+    "synthesis/optimization-guide.md",
+    "sources/abacus-module-io.md",
+    "sources/abacus-docs-input-main.md",
+    "sources/abacus-module-parameter.md",
+    "sources/abacus-module-esolver.md",
+    "entities/elements/Fe.md",
+    "entities/elements/Cu.md",
+    "entities/elements/Si.md",
+    "concepts/parameters/mixing_beta.md",
+    "concepts/parameters/scf_nmax.md",
+    "concepts/parameters/relax_nmax.md"
+  ],
+  "远离极小": [
+    "synthesis/optimization-guide.md"
+  ],
+  "能量上升": [
+    "synthesis/optimization-guide.md"
+  ],
+  "不下降": [
+    "synthesis/optimization-guide.md"
+  ],
+  "复杂势能面": [
+    "synthesis/optimization-guide.md"
+  ],
+  "5000": [
+    "synthesis/optimization-guide.md",
+    "sources/abacus-module-hsolver-deep.md"
+  ],
+  "结构扭曲": [
+    "synthesis/optimization-guide.md"
+  ],
+  "relax_nmax": [
+    "synthesis/optimization-guide.md",
+    "sources/abacus-module-parameter.md",
+    "sources/abacus-module-relax.md",
+    "failures/force-not-converged.md",
+    "entities/elements/Fe.md",
+    "concepts/parameters/relax_method.md",
+    "concepts/parameters/relax_nmax.md"
+  ],
+  "scf_thr": [
+    "synthesis/optimization-guide.md",
+    "sources/abacus-module-io.md",
+    "sources/abacus-docs-input-main.md",
+    "sources/abacus-module-parameter.md",
+    "sources/abacus-module-esolver.md",
+    "failures/scf-not-converged.md",
+    "entities/elements/Fe.md",
+    "concepts/parameters/scf_nmax.md"
+  ],
+  "500": [
+    "synthesis/optimization-guide.md"
+  ],
+  "drho": [
+    "synthesis/optimization-guide.md"
+  ],
+  "计算优化建议大全": [
+    "synthesis/optimization-guide.md"
+  ],
+  "能量跳变": [
+    "synthesis/optimization-guide.md"
+  ],
+  "mixing_ndim": [
+    "synthesis/optimization-guide.md"
+  ],
+  "接近极小": [
+    "synthesis/optimization-guide.md",
+    "concepts/parameters/relax_method.md"
+  ],
+  "极高精度": [
+    "synthesis/optimization-guide.md"
+  ],
+  "relax_method": [
+    "synthesis/optimization-guide.md",
+    "sources/abacus-module-parameter.md",
+    "sources/abacus-module-relax.md",
+    "concepts/parameters/relax_method.md",
+    "concepts/parameters/relax_nmax.md"
+  ],
+  "标准计算": [
+    "synthesis/optimization-guide.md",
+    "concepts/parameters/lcao-params.md"
+  ],
+  "relax_new": [
+    "synthesis/optimization-guide.md"
+  ],
+  "2000": [
+    "synthesis/optimization-guide.md"
+  ],
+  "force_thr_ev": [
+    "synthesis/optimization-guide.md",
+    "sources/abacus-module-parameter.md",
+    "sources/abacus-module-relax.md",
+    "concepts/parameters/force_thr.md"
+  ],
+  "mixing_type": [
+    "synthesis/optimization-guide.md",
+    "concepts/parameters/mixing_beta.md",
+    "concepts/parameters/scf_nmax.md"
+  ],
+  "完全发散": [
+    "synthesis/optimization-guide.md"
+  ],
+  "能量不对称": [
+    "synthesis/optimization-guide.md"
+  ],
+  "初始化": [
+    "sources/abacus-module-psi.md",
+    "sources/abacus-module-charge-extrap.md",
+    "sources/abacus-pw-operator-velocity.md",
+    "sources/abacus-module-elecstate.md"
+  ],
+  "module_psi": [
+    "sources/abacus-module-psi.md",
+    "sources/abacus-source-modules.md"
+  ],
+  "重要性": [
+    "sources/abacus-module-psi.md",
+    "sources/abacus-module-ri.md",
+    "sources/abacus-module-base.md",
+    "sources/abacus-module-lr.md",
+    "sources/abacus-module-io.md",
+    "sources/abacus-module-basis.md",
+    "sources/abacus-module-charge-extrap.md",
+    "sources/abacus-module-hamilt-lcao.md",
+    "sources/abacus-module-md.md",
+    "sources/abacus-module-hamilt-general.md",
+    "sources/abacus-module-hamilt-pw.md",
+    "sources/abacus-module-parameter.md",
+    "sources/abacus-module-relax.md",
+    "sources/abacus-module-hsolver.md",
+    "sources/abacus-module-cell.md",
+    "sources/abacus-module-esolver.md",
+    "sources/abacus-module-elecstate.md",
+    "dfpt/sternheimer-solver.md",
+    "dfpt/dfpt-theory-basics.md"
+  ],
+  "cpp": [
+    "sources/abacus-module-psi.md",
+    "sources/abacus-module-ri.md",
+    "sources/abacus-module-base.md",
+    "sources/abacus-module-lr.md",
+    "sources/abacus-module-io.md",
+    "sources/abacus-source-modules.md",
+    "sources/abacus-module-hamilt-lcao.md",
+    "sources/abacus-module-md.md",
+    "sources/abacus-module-hamilt-pw.md",
+    "sources/abacus-module-esolver.md"
+  ],
+  "random": [
+    "sources/abacus-module-psi.md"
+  ],
+  "psi_op": [
+    "sources/abacus-module-psi.md"
+  ],
+  "atomic": [
+    "sources/abacus-module-psi.md",
+    "sources/abacus-module-charge-extrap.md"
+  ],
+  "file": [
+    "sources/abacus-module-psi.md"
+  ],
+  "psi": [
+    "sources/abacus-module-psi.md"
+  ],
+  "nullptr": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "波函数归一化": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "reversal": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "数值稳定性": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "tddft": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "abacus-esolver-ks-lcao|esolver_ks_lcao 基础": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "传播子选择": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "电流输出": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "实现要点": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "hk_laststep": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "double": [
+    "sources/abacus-tddft-lcao-implementation.md",
+    "dfpt/magnetic-systems.md",
+    "dfpt/born-charge-dielectric.md",
+    "dfpt/dfpt-engineering.md"
+  ],
+  "能量守恒": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "时间依赖的哈密顿量": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "核心文件": [
+    "sources/abacus-tddft-lcao-implementation.md",
+    "sources/abacus-pw-heterogeneous.md",
+    "sources/abacus-pw-operator-ekinetic.md",
+    "sources/abacus-pw-operator-veff.md",
+    "sources/abacus-pw-operator-nonlocal.md",
+    "sources/abacus-pw-operator-velocity.md"
+  ],
+  "enforced": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "上一步的重叠矩阵": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "htype": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "abacus-pw-operator-velocity|pw velocity 算子详解": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "complex": [
+    "sources/abacus-tddft-lcao-implementation.md",
+    "dfpt/magnetic-systems.md"
+  ],
+  "实现详解": [
+    "sources/abacus-tddft-lcao-implementation.md",
+    "sources/abacus-pw-operator-dftu.md",
+    "sources/abacus-pw-operator-deltaspin.md"
+  ],
+  "std": [
+    "sources/abacus-tddft-lcao-implementation.md",
+    "dfpt/magnetic-systems.md",
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "电流计算": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "速度算符": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "time": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "时间步长": [
+    "sources/abacus-tddft-lcao-implementation.md"
+  ],
+  "异构计算框架详解": [
+    "sources/abacus-pw-heterogeneous.md"
+  ],
+  "abacus-pw-operator-veff|veff 算子详解": [
+    "sources/abacus-pw-heterogeneous.md",
+    "sources/abacus-pw-operator-ekinetic.md",
+    "sources/abacus-pw-operator-nonlocal.md",
+    "sources/abacus-pw-hamiltonian-architecture.md"
+  ],
+  "abacus-pw-hamiltonian-architecture|pw 哈密顿量架构概述": [
+    "sources/abacus-pw-heterogeneous.md",
+    "sources/abacus-pw-operator-ekinetic.md",
+    "sources/abacus-pw-operator-veff.md",
+    "sources/abacus-pw-operator-dftu.md",
+    "sources/abacus-pw-operator-nonlocal.md",
+    "sources/abacus-pw-operator-deltaspin.md"
+  ],
+  "abacus-pw-operator-nonlocal|nonlocal 算子详解": [
+    "sources/abacus-pw-heterogeneous.md",
+    "sources/abacus-pw-operator-veff.md",
+    "sources/abacus-pw-hamiltonian-architecture.md",
+    "sources/abacus-pw-operator-velocity.md"
+  ],
+  "abacus-pw-operator-ekinetic|ekinetic 算子详解": [
+    "sources/abacus-pw-heterogeneous.md",
+    "sources/abacus-pw-operator-veff.md",
+    "sources/abacus-pw-operator-nonlocal.md",
+    "sources/abacus-pw-hamiltonian-architecture.md"
+  ],
+  "密度收敛": [
+    "sources/abacus-module-esolver-deep.md"
+  ],
+  "深度解析": [
+    "sources/abacus-module-esolver-deep.md",
+    "sources/abacus-module-hsolver-deep.md",
+    "sources/abacus-module-hcontainer-deep.md",
+    "sources/abacus-module-nao-deep.md",
+    "sources/abacus-module-gint-deep.md",
+    "sources/abacus-module-elecstate-deep.md",
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "源码逻辑": [
+    "sources/abacus-module-esolver-deep.md",
+    "sources/abacus-module-nao-deep.md",
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "收敛条件": [
+    "sources/abacus-module-esolver-deep.md",
+    "concepts/parameters/scf_nmax.md"
+  ],
+  "求解流程": [
+    "sources/abacus-module-esolver-deep.md"
+  ],
+  "能量收敛": [
+    "sources/abacus-module-esolver-deep.md"
+  ],
+  "pulay": [
+    "sources/abacus-module-esolver-deep.md"
+  ],
+  "判断条件": [
+    "sources/abacus-module-esolver-deep.md"
+  ],
+  "简单混合": [
+    "sources/abacus-module-esolver-deep.md"
+  ],
+  "物理意义": [
+    "sources/abacus-module-esolver-deep.md",
+    "dfpt/phonon-theory.md",
+    "dfpt/phonon-dispersion.md"
+  ],
+  "e_xc": [
+    "sources/abacus-energy-formula.md",
+    "sources/abacus-potential-xc-energy.md",
+    "cases/scf-md-energy-difference.md"
+  ],
+  "当前的": [
+    "sources/abacus-energy-formula.md"
+  ],
+  "symmetry_rho": [
+    "sources/abacus-energy-formula.md",
+    "cases/scf-md-energy-difference.md"
+  ],
+  "处理后的": [
+    "sources/abacus-energy-formula.md"
+  ],
+  "etxc": [
+    "sources/abacus-energy-formula.md",
+    "sources/abacus-potential-xc-energy.md"
+  ],
+  "关键代码": [
+    "sources/abacus-energy-formula.md"
+  ],
+  "rho_final": [
+    "sources/abacus-energy-formula.md",
+    "cases/scf-md-energy-difference.md"
+  ],
+  "能量计算公式详解": [
+    "sources/abacus-energy-formula.md"
+  ],
+  "计算位置": [
+    "sources/abacus-energy-formula.md"
+  ],
+  "输出的": [
+    "sources/abacus-energy-formula.md"
+  ],
+  "实际值": [
+    "sources/abacus-energy-formula.md"
+  ],
+  "输出值": [
+    "sources/abacus-energy-formula.md"
+  ],
+  "代码证据": [
+    "sources/abacus-energy-formula.md",
+    "cases/scf-md-energy-difference.md"
+  ],
+  "计算时机": [
+    "sources/abacus-energy-formula.md"
+  ],
+  "关键点": [
+    "sources/abacus-energy-formula.md"
+  ],
+  "exx_abfs": [
+    "sources/abacus-module-ri.md"
+  ],
+  "module_exx_symmetry": [
+    "sources/abacus-module-ri.md"
+  ],
+  "module_ri": [
+    "sources/abacus-module-ri.md"
+  ],
+  "ri_benchmark": [
+    "sources/abacus-module-ri.md",
+    "sources/abacus-module-lr.md"
+  ],
+  "cholesky": [
+    "sources/abacus-module-hsolver-deep.md"
+  ],
+  "稳定性": [
+    "sources/abacus-module-hsolver-deep.md"
+  ],
+  "cusolver": [
+    "sources/abacus-module-hsolver-deep.md",
+    "sources/abacus-module-hsolver.md"
+  ],
+  "1000": [
+    "sources/abacus-module-hsolver-deep.md"
+  ],
+  "genelpa": [
+    "sources/abacus-module-hsolver-deep.md",
+    "sources/abacus-module-hsolver.md"
+  ],
+  "阈值设置": [
+    "sources/abacus-module-hsolver-deep.md"
+  ],
+  "lapack": [
+    "sources/abacus-module-hsolver-deep.md"
+  ],
+  "直接法": [
+    "sources/abacus-module-hsolver-deep.md"
+  ],
+  "使用迭代法的原因": [
+    "sources/abacus-module-hsolver-deep.md"
+  ],
+  "cusolvermp": [
+    "sources/abacus-module-hsolver-deep.md"
+  ],
+  "迭代法": [
+    "sources/abacus-module-hsolver-deep.md"
+  ],
+  "矩阵规模适中": [
+    "sources/abacus-module-hsolver-deep.md"
+  ],
+  "module_hsolver": [
+    "sources/abacus-module-hsolver-deep.md",
+    "sources/abacus-source-modules.md",
+    "sources/abacus-module-hamilt-lcao-deep.md",
+    "sources/abacus-module-hsolver.md"
+  ],
+  "内存友好": [
+    "sources/abacus-module-hsolver-deep.md"
+  ],
+  "scalapack_gvx": [
+    "sources/abacus-module-hsolver-deep.md"
+  ],
+  "input": [
+    "sources/abacus-source-read-input-item-elec-stru.md",
+    "sources/abacus-module-io.md",
+    "sources/abacus-docs-input-main.md",
+    "development/integration-testing-guide.md"
+  ],
+  "smearing_sigma": [
+    "sources/abacus-source-read-input-item-elec-stru.md",
+    "sources/abacus-module-parameter.md",
+    "concepts/parameters/smearing.md"
+  ],
+  "stru": [
+    "sources/abacus-source-read-input-item-elec-stru.md"
+  ],
+  "smearing_method": [
+    "sources/abacus-source-read-input-item-elec-stru.md",
+    "sources/abacus-module-parameter.md",
+    "concepts/parameters/smearing.md"
+  ],
+  "item": [
+    "sources/abacus-source-read-input-item-elec-stru.md"
+  ],
+  "read": [
+    "sources/abacus-source-read-input-item-elec-stru.md"
+  ],
+  "basis_type": [
+    "sources/abacus-source-read-input-item-elec-stru.md",
+    "sources/abacus-module-parameter.md"
+  ],
+  "elec": [
+    "sources/abacus-source-read-input-item-elec-stru.md"
+  ],
+  "source": [
+    "sources/abacus-source-read-input-item-elec-stru.md",
+    "sources/abacus-module-io.md"
+  ],
+  "libm": [
+    "sources/abacus-module-base.md"
+  ],
+  "parallel_2d": [
+    "sources/abacus-module-base.md"
+  ],
+  "lapack_connector": [
+    "sources/abacus-module-base.md"
+  ],
+  "grid": [
+    "sources/abacus-module-base.md"
+  ],
+  "opt_tn": [
+    "sources/abacus-module-base.md"
+  ],
+  "blas_connector": [
+    "sources/abacus-module-base.md"
+  ],
+  "math_chebyshev": [
+    "sources/abacus-module-base.md"
+  ],
+  "blacs_connector": [
+    "sources/abacus-module-base.md"
+  ],
+  "math_sphbes": [
+    "sources/abacus-module-base.md"
+  ],
+  "global_function": [
+    "sources/abacus-module-base.md"
+  ],
+  "parallel_reduce": [
+    "sources/abacus-module-base.md"
+  ],
+  "global_file": [
+    "sources/abacus-module-base.md"
+  ],
+  "math_ylmreal": [
+    "sources/abacus-module-base.md"
+  ],
+  "matrix": [
+    "sources/abacus-module-base.md"
+  ],
+  "module_container": [
+    "sources/abacus-module-base.md"
+  ],
+  "scalapack_connector": [
+    "sources/abacus-module-base.md"
+  ],
+  "module_device": [
+    "sources/abacus-module-base.md"
+  ],
+  "math_integral": [
+    "sources/abacus-module-base.md"
+  ],
+  "element_elec_config": [
+    "sources/abacus-module-base.md"
+  ],
+  "constants": [
+    "sources/abacus-module-base.md"
+  ],
+  "opt_dcsrch": [
+    "sources/abacus-module-base.md"
+  ],
+  "vector3": [
+    "sources/abacus-module-base.md"
+  ],
+  "ylm": [
+    "sources/abacus-module-base.md"
+  ],
+  "kernels": [
+    "sources/abacus-module-base.md",
+    "sources/abacus-module-hsolver.md"
+  ],
+  "opt_cg": [
+    "sources/abacus-module-base.md"
+  ],
+  "module_mixing": [
+    "sources/abacus-module-base.md"
+  ],
+  "element_covalent_radius": [
+    "sources/abacus-module-base.md"
+  ],
+  "hpp": [
+    "sources/abacus-module-base.md"
+  ],
+  "matrix3": [
+    "sources/abacus-module-base.md"
+  ],
+  "element_name": [
+    "sources/abacus-module-base.md"
+  ],
+  "timer": [
+    "sources/abacus-module-base.md"
+  ],
+  "tool_quit": [
+    "sources/abacus-module-base.md"
+  ],
+  "parallel_global": [
+    "sources/abacus-module-base.md"
+  ],
+  "gamma": [
+    "sources/abacus-module-hcontainer-deep.md",
+    "sources/abacus-module-hamilt-lcao-deep.md",
+    "sources/abacus-module-hamilt-lcao-deep-v2.md",
+    "sources/abacus-module-cell.md"
+  ],
+  "存储优化": [
+    "sources/abacus-module-hcontainer-deep.md"
+  ],
+  "only": [
+    "sources/abacus-module-hcontainer-deep.md",
+    "sources/abacus-module-hamilt-lcao-deep.md",
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "存储结构": [
+    "sources/abacus-module-hcontainer-deep.md"
+  ],
+  "按原子对遍历": [
+    "sources/abacus-module-hcontainer-deep.md"
+  ],
+  "module_hcontainer": [
+    "sources/abacus-module-hcontainer-deep.md",
+    "sources/abacus-module-hamilt-lcao.md"
+  ],
+  "优化效果": [
+    "sources/abacus-module-hcontainer-deep.md"
+  ],
+  "索引遍历": [
+    "sources/abacus-module-hcontainer-deep.md"
+  ],
+  "源码判断": [
+    "sources/abacus-module-nao-deep.md",
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "选择定则": [
+    "sources/abacus-module-nao-deep.md"
+  ],
+  "realgaunttable": [
+    "sources/abacus-module-nao-deep.md"
+  ],
+  "twocentertable": [
+    "sources/abacus-module-nao-deep.md"
+  ],
+  "radialcollection": [
+    "sources/abacus-module-nao-deep.md"
+  ],
+  "分解公式": [
+    "sources/abacus-module-nao-deep.md"
+  ],
+  "轨道截断": [
+    "sources/abacus-module-nao-deep.md"
+  ],
+  "查表插值": [
+    "sources/abacus-module-nao-deep.md"
+  ],
+  "twocenterbundle": [
+    "sources/abacus-module-nao-deep.md"
+  ],
+  "numericalradial": [
+    "sources/abacus-module-nao-deep.md"
+  ],
+  "twocenterintegrator": [
+    "sources/abacus-module-nao-deep.md"
+  ],
+  "分离变量": [
+    "sources/abacus-module-nao-deep.md"
+  ],
+  "module_nao": [
+    "sources/abacus-module-nao-deep.md",
+    "sources/abacus-module-basis.md"
+  ],
+  "存储内容": [
+    "sources/abacus-module-nao-deep.md"
+  ],
+  "预计算": [
+    "sources/abacus-module-nao-deep.md"
+  ],
+  "查表加速": [
+    "sources/abacus-module-nao-deep.md"
+  ],
+  "内存对齐": [
+    "sources/abacus-pw-operator-ekinetic.md"
+  ],
+  "空间复杂度": [
+    "sources/abacus-pw-operator-ekinetic.md"
+  ],
+  "线程束效率": [
+    "sources/abacus-pw-operator-ekinetic.md"
+  ],
+  "npw": [
+    "sources/abacus-pw-operator-ekinetic.md"
+  ],
+  "时间复杂度": [
+    "sources/abacus-pw-operator-ekinetic.md"
+  ],
+  "ekinetic": [
+    "sources/abacus-pw-operator-ekinetic.md"
+  ],
+  "gk2": [
+    "sources/abacus-pw-operator-ekinetic.md"
+  ],
+  "abacus-pw-heterogeneous|异构计算框架": [
+    "sources/abacus-pw-operator-ekinetic.md",
+    "sources/abacus-pw-operator-dftu.md",
+    "sources/abacus-pw-operator-nonlocal.md",
+    "sources/abacus-pw-hamiltonian-architecture.md",
+    "sources/abacus-pw-operator-deltaspin.md"
+  ],
+  "算子详解": [
+    "sources/abacus-pw-operator-ekinetic.md",
+    "sources/abacus-pw-operator-veff.md",
+    "sources/abacus-pw-operator-nonlocal.md",
+    "sources/abacus-pw-operator-velocity.md"
+  ],
+  "计算类型": [
+    "sources/abacus-pw-operator-ekinetic.md",
+    "sources/abacus-pw-operator-veff.md",
+    "sources/abacus-pw-operator-dftu.md",
+    "sources/abacus-pw-operator-nonlocal.md",
+    "sources/abacus-pw-operator-deltaspin.md"
+  ],
+  "内存合并": [
+    "sources/abacus-pw-operator-ekinetic.md"
+  ],
+  "tpiba2": [
+    "sources/abacus-pw-operator-ekinetic.md"
+  ],
+  "避免分歧": [
+    "sources/abacus-pw-operator-ekinetic.md"
+  ],
+  "xc_kernel": [
+    "sources/abacus-module-lr.md"
+  ],
+  "nvirt": [
+    "sources/abacus-module-lr.md"
+  ],
+  "lr_nstates": [
+    "sources/abacus-module-lr.md"
+  ],
+  "lr_spectrum": [
+    "sources/abacus-module-lr.md"
+  ],
+  "operator_casida": [
+    "sources/abacus-module-lr.md"
+  ],
+  "dm_trans": [
+    "sources/abacus-module-lr.md"
+  ],
+  "lr_thr": [
+    "sources/abacus-module-lr.md"
+  ],
+  "excitation_energies": [
+    "sources/abacus-module-lr.md"
+  ],
+  "module_lr": [
+    "sources/abacus-module-lr.md"
+  ],
+  "utils": [
+    "sources/abacus-module-lr.md"
+  ],
+  "oscillator_strengths": [
+    "sources/abacus-module-lr.md"
+  ],
+  "lr_solver": [
+    "sources/abacus-module-lr.md"
+  ],
+  "eigenvector": [
+    "sources/abacus-module-lr.md"
+  ],
+  "absorption_spectrum": [
+    "sources/abacus-module-lr.md"
+  ],
+  "nocc": [
+    "sources/abacus-module-lr.md"
+  ],
+  "potentials": [
+    "sources/abacus-module-lr.md",
+    "sources/abacus-module-elecstate.md"
+  ],
+  "lr_hamilt": [
+    "sources/abacus-module-lr.md"
+  ],
+  "错误处理": [
+    "sources/abacus-module-io.md",
+    "development/documentation-standards.md"
+  ],
+  "groupname": [
+    "sources/abacus-module-io.md"
+  ],
+  "cif_io": [
+    "sources/abacus-module-io.md"
+  ],
+  "文件格式": [
+    "sources/abacus-module-io.md"
+  ],
+  "cal_dos": [
+    "sources/abacus-module-io.md"
+  ],
+  "参数转换逻辑": [
+    "sources/abacus-module-io.md"
+  ],
+  "parameters": [
+    "sources/abacus-module-io.md"
+  ],
+  "当参数不合法时": [
+    "sources/abacus-module-io.md"
+  ],
+  "abacus-module-parameter": [
+    "sources/abacus-module-io.md",
+    "sources/abacus-source-modules.md",
+    "concepts/parameters/smearing.md"
+  ],
+  "running_relax": [
+    "sources/abacus-module-io.md"
+  ],
+  "输出错误信息": [
+    "sources/abacus-module-io.md"
+  ],
+  "value": [
+    "sources/abacus-module-io.md"
+  ],
+  "每行一个参数": [
+    "sources/abacus-module-io.md"
+  ],
+  "提供参数": [
+    "sources/abacus-module-io.md"
+  ],
+  "参数分组用": [
+    "sources/abacus-module-io.md"
+  ],
+  "binstream": [
+    "sources/abacus-module-io.md"
+  ],
+  "存储参数": [
+    "sources/abacus-module-io.md"
+  ],
+  "input_parameters": [
+    "sources/abacus-module-io.md"
+  ],
+  "running_scf": [
+    "sources/abacus-module-io.md"
+  ],
+  "warning": [
+    "sources/abacus-module-io.md"
+  ],
+  "执行计算": [
+    "sources/abacus-module-io.md"
+  ],
+  "ecutwfc": [
+    "sources/abacus-module-io.md",
+    "sources/abacus-docs-input-main.md",
+    "sources/abacus-module-parameter.md",
+    "validation/numerical-validation-framework.md",
+    "failures/scf-not-converged.md",
+    "entities/elements/O.md",
+    "entities/elements/Fe.md",
+    "entities/elements/Cu.md",
+    "entities/elements/Si.md",
+    "concepts/parameters/mixing_beta.md",
+    "concepts/parameters/ecutwfc.md"
+  ],
+  "calculation": [
+    "sources/abacus-module-io.md",
+    "sources/abacus-module-parameter.md"
+  ],
+  "input_conv": [
+    "sources/abacus-module-io.md",
+    "sources/abacus-source-modules.md"
+  ],
+  "must": [
+    "sources/abacus-module-io.md"
+  ],
+  "iteration": [
+    "sources/abacus-module-io.md",
+    "sources/abacus-docs-input-main.md"
+  ],
+  "abacus-docs-input-main": [
+    "sources/abacus-module-io.md",
+    "failures/scf-not-converged.md",
+    "entities/elements/O.md",
+    "entities/elements/Fe.md",
+    "entities/elements/Cu.md",
+    "entities/elements/Si.md",
+    "concepts/parameters/mixing_beta.md",
+    "concepts/parameters/kpoints.md",
+    "concepts/parameters/ecutwfc.md",
+    "concepts/parameters/scf_nmax.md",
+    "concepts/parameters/smearing.md"
+  ],
+  "nscf_band": [
+    "sources/abacus-module-io.md"
+  ],
+  "能带数据": [
+    "sources/abacus-module-io.md"
+  ],
+  "输出结果": [
+    "sources/abacus-module-io.md"
+  ],
+  "general": [
+    "sources/abacus-module-io.md",
+    "sources/abacus-docs-input-main.md"
+  ],
+  "out": [
+    "sources/abacus-module-io.md"
+  ],
+  "key": [
+    "sources/abacus-module-io.md"
+  ],
+  "自旋电荷密度": [
+    "sources/abacus-module-io.md"
+  ],
+  "与其他模块的关系": [
+    "sources/abacus-module-io.md"
+  ],
+  "写入输出": [
+    "sources/abacus-module-io.md"
+  ],
+  "positive": [
+    "sources/abacus-module-io.md"
+  ],
+  "fe2o3": [
+    "sources/abacus-module-io.md"
+  ],
+  "suffix": [
+    "sources/abacus-module-io.md",
+    "sources/abacus-module-parameter.md"
+  ],
+  "开头为注释": [
+    "sources/abacus-module-io.md"
+  ],
+  "parameter": [
+    "sources/abacus-source-modules.md",
+    "sources/abacus-module-parameter.md"
+  ],
+  "module_md": [
+    "sources/abacus-source-modules.md",
+    "sources/abacus-module-md.md"
+  ],
+  "源码目录": [
+    "sources/abacus-source-modules.md"
+  ],
+  "module_relax": [
+    "sources/abacus-source-modules.md",
+    "sources/abacus-module-relax.md"
+  ],
+  "output": [
+    "sources/abacus-source-modules.md"
+  ],
+  "abacus-module-io": [
+    "sources/abacus-source-modules.md",
+    "sources/abacus-module-parameter.md"
+  ],
+  "driver": [
+    "sources/abacus-source-modules.md"
+  ],
+  "abacus-module-esolver": [
+    "sources/abacus-source-modules.md"
+  ],
+  "relaxation": [
+    "sources/abacus-source-modules.md"
+  ],
+  "system": [
+    "sources/abacus-source-modules.md"
+  ],
+  "abacus-module-relax": [
+    "sources/abacus-source-modules.md",
+    "failures/force-not-converged.md"
+  ],
+  "abacus-module-cell": [
+    "sources/abacus-source-modules.md",
+    "concepts/parameters/kpoints.md"
+  ],
+  "input_parameter": [
+    "sources/abacus-source-modules.md",
+    "sources/abacus-module-parameter.md"
+  ],
+  "electronic": [
+    "sources/abacus-source-modules.md"
+  ],
+  "module_hamilt_pw": [
+    "sources/abacus-source-modules.md",
+    "sources/abacus-module-hamilt-pw.md"
+  ],
+  "module_elecstate": [
+    "sources/abacus-source-modules.md",
+    "sources/abacus-module-hamilt-lcao-deep.md",
+    "sources/abacus-module-elecstate-deep.md",
+    "sources/abacus-module-elecstate.md"
+  ],
+  "关键参数": [
+    "sources/abacus-module-basis.md",
+    "sources/abacus-module-elecstate.md"
+  ],
+  "module_pw": [
+    "sources/abacus-module-basis.md"
+  ],
+  "module_ao": [
+    "sources/abacus-module-basis.md"
+  ],
+  "外推后": [
+    "sources/abacus-module-charge-extrap.md"
+  ],
+  "重置为": [
+    "sources/abacus-module-charge-extrap.md"
+  ],
+  "module_charge_extrap": [
+    "sources/abacus-module-charge-extrap.md"
+  ],
+  "false": [
+    "sources/abacus-module-charge-extrap.md"
+  ],
+  "none": [
+    "sources/abacus-module-charge-extrap.md"
+  ],
+  "外推前": [
+    "sources/abacus-module-charge-extrap.md"
+  ],
+  "的位置": [
+    "sources/abacus-module-charge-extrap.md"
+  ],
+  "禁用外推": [
+    "sources/abacus-module-charge-extrap.md"
+  ],
+  "first": [
+    "sources/abacus-module-charge-extrap.md"
+  ],
+  "启用外推": [
+    "sources/abacus-module-charge-extrap.md"
+  ],
+  "这导致": [
+    "sources/abacus-module-charge-extrap.md"
+  ],
+  "设置为": [
+    "sources/abacus-module-charge-extrap.md"
+  ],
+  "关键发现": [
+    "sources/abacus-module-charge-extrap.md",
+    "sources/abacus-module-parameter.md",
+    "cases/scf-md-energy-difference.md"
+  ],
+  "需要在实空间进行点乘": [
+    "sources/abacus-pw-operator-veff.md"
+  ],
+  "关键方法": [
+    "sources/abacus-pw-operator-veff.md"
+  ],
+  "自旋索引": [
+    "sources/abacus-pw-operator-veff.md"
+  ],
+  "正确性": [
+    "sources/abacus-pw-operator-veff.md"
+  ],
+  "实空间格点数": [
+    "sources/abacus-pw-operator-veff.md"
+  ],
+  "nrxx": [
+    "sources/abacus-pw-operator-veff.md"
+  ],
+  "fft": [
+    "sources/abacus-pw-operator-veff.md",
+    "dfpt/dfpt-engineering.md"
+  ],
+  "veff": [
+    "sources/abacus-pw-operator-veff.md",
+    "sources/abacus-module-hamilt-pw.md"
+  ],
+  "hubbard_u": [
+    "sources/abacus-pw-operator-dftu.md"
+  ],
+  "dft": [
+    "sources/abacus-pw-operator-dftu.md",
+    "sources/abacus-module-hamilt-lcao-deep.md",
+    "sources/abacus-module-hamilt-lcao-deep-v2.md",
+    "sources/abacus-module-hamilt-general.md"
+  ],
+  "适用范围": [
+    "sources/abacus-pw-operator-dftu.md"
+  ],
+  "abacus-pw-operator-deltaspin|deltaspin pw 实现详解": [
+    "sources/abacus-pw-operator-dftu.md"
+  ],
+  "onsite_radius": [
+    "sources/abacus-pw-operator-dftu.md"
+  ],
+  "orbital_corr": [
+    "sources/abacus-pw-operator-dftu.md"
+  ],
+  "强度矩阵": [
+    "sources/abacus-pw-operator-dftu.md"
+  ],
+  "投影函数": [
+    "sources/abacus-pw-operator-dftu.md",
+    "sources/abacus-pw-operator-velocity.md"
+  ],
+  "v_u": [
+    "sources/abacus-pw-operator-dftu.md"
+  ],
+  "vnl": [
+    "sources/abacus-module-hamilt-lcao.md"
+  ],
+  "hamilt_lcao": [
+    "sources/abacus-module-hamilt-lcao.md"
+  ],
+  "module_dftu": [
+    "sources/abacus-module-hamilt-lcao.md"
+  ],
+  "lcao_rmax": [
+    "sources/abacus-module-hamilt-lcao.md",
+    "concepts/parameters/lcao-params.md"
+  ],
+  "module_tddft": [
+    "sources/abacus-module-hamilt-lcao.md"
+  ],
+  "module_deltaspin": [
+    "sources/abacus-module-hamilt-lcao.md"
+  ],
+  "module_gint": [
+    "sources/abacus-module-hamilt-lcao.md",
+    "sources/abacus-module-gint-deep.md"
+  ],
+  "lcao_dk": [
+    "sources/abacus-module-hamilt-lcao.md",
+    "concepts/parameters/lcao-params.md"
+  ],
+  "module_deepks": [
+    "sources/abacus-module-hamilt-lcao.md"
+  ],
+  "search_pbc": [
+    "sources/abacus-module-hamilt-lcao.md"
+  ],
+  "lcao_dr": [
+    "sources/abacus-module-hamilt-lcao.md",
+    "concepts/parameters/lcao-params.md"
+  ],
+  "dm_2d": [
+    "sources/abacus-module-hamilt-lcao.md"
+  ],
+  "hamilt_lcaodft": [
+    "sources/abacus-module-hamilt-lcao.md"
+  ],
+  "operator_lcao": [
+    "sources/abacus-module-hamilt-lcao.md"
+  ],
+  "basis": [
+    "sources/abacus-docs-input-main.md"
+  ],
+  "magnetism": [
+    "sources/abacus-docs-input-main.md"
+  ],
+  "参数文档": [
+    "sources/abacus-docs-input-main.md"
+  ],
+  "权威性": [
+    "sources/abacus-docs-input-main.md"
+  ],
+  "smearing": [
+    "sources/abacus-docs-input-main.md",
+    "entities/elements/O.md",
+    "entities/elements/Cu.md",
+    "entities/elements/Si.md"
+  ],
+  "完整性": [
+    "sources/abacus-docs-input-main.md"
+  ],
+  "准确性": [
+    "sources/abacus-docs-input-main.md"
+  ],
+  "mixing": [
+    "sources/abacus-docs-input-main.md",
+    "concepts/parameters/ecutwfc.md",
+    "concepts/parameters/scf_nmax.md"
+  ],
+  "代码实现": [
+    "sources/abacus-module-gint-deep.md",
+    "sources/abacus-module-elecstate-deep.md"
+  ],
+  "dmr": [
+    "sources/abacus-module-gint-deep.md"
+  ],
+  "源码默认值": [
+    "sources/abacus-module-gint-deep.md"
+  ],
+  "展开到实空间": [
+    "sources/abacus-module-gint-deep.md"
+  ],
+  "局域势对力的贡献": [
+    "sources/abacus-module-gint-deep.md"
+  ],
+  "hrgint": [
+    "sources/abacus-module-gint-deep.md"
+  ],
+  "波函数类型": [
+    "sources/abacus-module-gint-deep.md"
+  ],
+  "数据流": [
+    "sources/abacus-module-gint-deep.md"
+  ],
+  "从密度矩阵到电荷密度": [
+    "sources/abacus-module-gint-deep.md"
+  ],
+  "局域势对哈密顿量的贡献": [
+    "sources/abacus-module-gint-deep.md"
+  ],
+  "需要计算轨道导数": [
+    "sources/abacus-module-gint-deep.md"
+  ],
+  "条件判断": [
+    "sources/abacus-module-gint-deep.md"
+  ],
+  "适用场景": [
+    "sources/abacus-module-gint-deep.md",
+    "development/algorithm-design-patterns.md"
+  ],
+  "nonlocal": [
+    "sources/abacus-pw-operator-nonlocal.md",
+    "sources/abacus-module-elecstate.md"
+  ],
+  "有效性": [
+    "sources/abacus-pw-operator-nonlocal.md"
+  ],
+  "总复杂度": [
+    "sources/abacus-pw-operator-nonlocal.md",
+    "sources/abacus-pw-operator-velocity.md"
+  ],
+  "spsi": [
+    "sources/abacus-pw-operator-nonlocal.md"
+  ],
+  "nkb": [
+    "sources/abacus-pw-operator-nonlocal.md"
+  ],
+  "计算分三步": [
+    "sources/abacus-pw-operator-nonlocal.md"
+  ],
+  "deeq": [
+    "sources/abacus-pw-operator-nonlocal.md"
+  ],
+  "vkb": [
+    "sources/abacus-pw-operator-nonlocal.md"
+  ],
+  "内存分配": [
+    "sources/abacus-pw-operator-nonlocal.md"
+  ],
+  "anderson": [
+    "sources/abacus-module-md.md"
+  ],
+  "hoover": [
+    "sources/abacus-module-md.md"
+  ],
+  "md_base": [
+    "sources/abacus-module-md.md"
+  ],
+  "nvt": [
+    "sources/abacus-module-md.md"
+  ],
+  "md_tchain": [
+    "sources/abacus-module-md.md"
+  ],
+  "fire": [
+    "sources/abacus-module-md.md"
+  ],
+  "原子速度": [
+    "sources/abacus-module-md.md"
+  ],
+  "nve": [
+    "sources/abacus-module-md.md"
+  ],
+  "langevin": [
+    "sources/abacus-module-md.md"
+  ],
+  "md_type": [
+    "sources/abacus-module-md.md"
+  ],
+  "md_plast": [
+    "sources/abacus-module-md.md"
+  ],
+  "md_func": [
+    "sources/abacus-module-md.md"
+  ],
+  "md_pcouple": [
+    "sources/abacus-module-md.md"
+  ],
+  "原子位置": [
+    "sources/abacus-module-md.md",
+    "sources/abacus-module-cell.md"
+  ],
+  "md_tlast": [
+    "sources/abacus-module-md.md"
+  ],
+  "md_dump": [
+    "sources/abacus-module-md.md"
+  ],
+  "npt": [
+    "sources/abacus-module-md.md"
+  ],
+  "md_thermostat": [
+    "sources/abacus-module-md.md"
+  ],
+  "md_pfirst": [
+    "sources/abacus-module-md.md"
+  ],
+  "md_pmode": [
+    "sources/abacus-module-md.md"
+  ],
+  "nose": [
+    "sources/abacus-module-md.md"
+  ],
+  "md_tfreq": [
+    "sources/abacus-module-md.md"
+  ],
+  "md_tfirst": [
+    "sources/abacus-module-md.md"
+  ],
+  "msst": [
+    "sources/abacus-module-md.md"
+  ],
+  "md_nstep": [
+    "sources/abacus-module-md.md"
+  ],
+  "md_dt": [
+    "sources/abacus-module-md.md"
+  ],
+  "架构设计分析": [
+    "sources/abacus-pw-force-stress-architecture-debate.md"
+  ],
+  "与赝势投影的类比": [
+    "sources/abacus-pw-force-stress-architecture-debate.md"
+  ],
+  "联合计算": [
+    "sources/abacus-pw-force-stress-architecture-debate.md"
+  ],
+  "对称性": [
+    "sources/abacus-pw-force-stress-architecture-debate.md",
+    "sources/abacus-module-cell.md",
+    "dfpt/piezoelectric-tensor.md"
+  ],
+  "代码位置": [
+    "sources/abacus-pw-force-stress-architecture-debate.md"
+  ],
+  "潜在风险": [
+    "sources/abacus-pw-force-stress-architecture-debate.md"
+  ],
+  "共享计算逻辑": [
+    "sources/abacus-pw-force-stress-architecture-debate.md"
+  ],
+  "数学基础": [
+    "sources/abacus-pw-force-stress-architecture-debate.md"
+  ],
+  "命名改进": [
+    "sources/abacus-pw-force-stress-architecture-debate.md"
+  ],
+  "设计模式": [
+    "sources/abacus-pw-force-stress-architecture-debate.md",
+    "sources/abacus-pw-hamiltonian-architecture.md"
+  ],
+  "需要改进的地方": [
+    "sources/abacus-pw-force-stress-architecture-debate.md"
+  ],
+  "设计合理性": [
+    "sources/abacus-pw-force-stress-architecture-debate.md"
+  ],
+  "潜在优化": [
+    "sources/abacus-pw-force-stress-architecture-debate.md"
+  ],
+  "共享原因": [
+    "sources/abacus-pw-force-stress-architecture-debate.md"
+  ],
+  "抽象投影接口": [
+    "sources/abacus-pw-force-stress-architecture-debate.md"
+  ],
+  "提取共享计算": [
+    "sources/abacus-pw-force-stress-architecture-debate.md"
+  ],
+  "文档补充": [
+    "sources/abacus-pw-force-stress-architecture-debate.md"
+  ],
+  "合理的设计决策": [
+    "sources/abacus-pw-force-stress-architecture-debate.md"
+  ],
+  "ρ_mix": [
+    "sources/abacus-potential-xc-energy.md"
+  ],
+  "potential": [
+    "sources/abacus-potential-xc-energy.md"
+  ],
+  "这解释了为什么": [
+    "sources/abacus-potential-xc-energy.md"
+  ],
+  "能量计算": [
+    "sources/abacus-potential-xc-energy.md"
+  ],
+  "update_pot": [
+    "sources/abacus-potential-xc-energy.md"
+  ],
+  "在第二个电子步可能不同": [
+    "sources/abacus-potential-xc-energy.md"
+  ],
+  "初始电荷": [
+    "sources/abacus-potential-xc-energy.md"
+  ],
+  "使用的是": [
+    "sources/abacus-potential-xc-energy.md"
+  ],
+  "电荷混合": [
+    "sources/abacus-potential-xc-energy.md"
+  ],
+  "电荷外推": [
+    "sources/abacus-potential-xc-energy.md"
+  ],
+  "构造函数": [
+    "sources/abacus-pw-hamiltonian-architecture.md"
+  ],
+  "数据表示": [
+    "sources/abacus-pw-hamiltonian-architecture.md"
+  ],
+  "哈密顿量架构概述": [
+    "sources/abacus-pw-hamiltonian-architecture.md"
+  ],
+  "算子链": [
+    "sources/abacus-pw-hamiltonian-architecture.md"
+  ],
+  "链表构建": [
+    "sources/abacus-pw-hamiltonian-architecture.md"
+  ],
+  "核心类": [
+    "sources/abacus-pw-hamiltonian-architecture.md"
+  ],
+  "源码实现": [
+    "sources/abacus-pw-hamiltonian-architecture.md",
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "链表结构": [
+    "sources/abacus-pw-hamiltonian-architecture.md"
+  ],
+  "hamiltpw": [
+    "sources/abacus-pw-hamiltonian-architecture.md"
+  ],
+  "检查基组初始化": [
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "初始化方式": [
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "核心接口": [
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "模板参数": [
+    "sources/abacus-module-hamilt-lcao-deep.md",
+    "development/coding-standards.md"
+  ],
+  "multi": [
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "网格参数": [
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "核心数据成员": [
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "检查网格积分": [
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "调用关系": [
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "两个版本": [
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "测试文件": [
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "自动设置": [
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "核心方法": [
+    "sources/abacus-module-hamilt-lcao-deep.md"
+  ],
+  "abacus-tddft-lcao-implementation|rt-tddft 实现详解": [
+    "sources/abacus-pw-operator-velocity.md"
+  ],
+  "输出维度": [
+    "sources/abacus-pw-operator-velocity.md"
+  ],
+  "gradvkb": [
+    "sources/abacus-pw-operator-velocity.md"
+  ],
+  "tpiba": [
+    "sources/abacus-pw-operator-velocity.md"
+  ],
+  "三步计算": [
+    "sources/abacus-pw-operator-velocity.md"
+  ],
+  "动能部分": [
+    "sources/abacus-pw-operator-velocity.md"
+  ],
+  "非局域势部分": [
+    "sources/abacus-pw-operator-velocity.md"
+  ],
+  "velocity": [
+    "sources/abacus-pw-operator-velocity.md"
+  ],
+  "矩阵乘法": [
+    "sources/abacus-pw-operator-velocity.md"
+  ],
+  "从波函数构造": [
+    "sources/abacus-module-elecstate-deep.md"
+  ],
+  "电子数约束": [
+    "sources/abacus-module-elecstate-deep.md"
+  ],
+  "能带能量": [
+    "sources/abacus-module-elecstate-deep.md"
+  ],
+  "费米分布": [
+    "sources/abacus-module-elecstate-deep.md"
+  ],
+  "常见问题": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md",
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "动能矩阵元": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "在关键位置添加": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "信号传递": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "cal_type": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "重算的情况": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "检查点": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "固定势能": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "operatorlcao": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "关键测试场景": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "诊断步骤": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "验证累加": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "结构弛豫": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "contributehr": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "验证公式": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "构造函数中添加到链": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "总哈密顿量": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "非局域势": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "距离截断条件": [
+    "sources/abacus-module-hamilt-lcao-deep-v2.md"
+  ],
+  "module_xc": [
+    "sources/abacus-module-hamilt-general.md"
+  ],
+  "module_ewald": [
+    "sources/abacus-module-hamilt-general.md"
+  ],
+  "hybrid": [
+    "sources/abacus-module-hamilt-general.md"
+  ],
+  "lda": [
+    "sources/abacus-module-hamilt-general.md"
+  ],
+  "module_surchem": [
+    "sources/abacus-module-hamilt-general.md"
+  ],
+  "meta": [
+    "sources/abacus-module-hamilt-general.md"
+  ],
+  "module_vdw": [
+    "sources/abacus-module-hamilt-general.md"
+  ],
+  "类液体模型": [
+    "sources/abacus-module-hamilt-general.md"
+  ],
+  "gga": [
+    "sources/abacus-module-hamilt-general.md",
+    "dfpt/scf-linear-response.md"
+  ],
+  "介电连续模型": [
+    "sources/abacus-module-hamilt-general.md"
+  ],
+  "module_hamilt_general": [
+    "sources/abacus-module-hamilt-general.md"
+  ],
+  "alpha_trial": [
+    "sources/abacus-pw-operator-deltaspin.md"
+  ],
+  "abacus-pw-operator-dftu|dft+u pw 实现详解": [
+    "sources/abacus-pw-operator-deltaspin.md"
+  ],
+  "收敛行为": [
+    "sources/abacus-pw-operator-deltaspin.md"
+  ],
+  "constrain": [
+    "sources/abacus-pw-operator-deltaspin.md"
+  ],
+  "初始值": [
+    "sources/abacus-pw-operator-deltaspin.md"
+  ],
+  "deltaspin": [
+    "sources/abacus-pw-operator-deltaspin.md"
+  ],
+  "v_ext": [
+    "sources/abacus-module-hamilt-pw.md"
+  ],
+  "operator_pw": [
+    "sources/abacus-module-hamilt-pw.md"
+  ],
+  "hamilt_ofdft": [
+    "sources/abacus-module-hamilt-pw.md"
+  ],
+  "v_xc": [
+    "sources/abacus-module-hamilt-pw.md"
+  ],
+  "v_hartree": [
+    "sources/abacus-module-hamilt-pw.md"
+  ],
+  "hamilt_stodft": [
+    "sources/abacus-module-hamilt-pw.md"
+  ],
+  "hamilt_pwdft": [
+    "sources/abacus-module-hamilt-pw.md"
+  ],
+  "hamilt_pw": [
+    "sources/abacus-module-hamilt-pw.md"
+  ],
+  "nbands": [
+    "sources/abacus-module-parameter.md"
+  ],
+  "ecutrho": [
+    "sources/abacus-module-parameter.md",
+    "concepts/parameters/ecutwfc.md"
+  ],
+  "参数类": [
+    "sources/abacus-module-parameter.md"
+  ],
+  "kpar": [
+    "sources/abacus-module-parameter.md"
+  ],
+  "force_thr": [
+    "sources/abacus-module-parameter.md",
+    "sources/abacus-module-relax.md",
+    "failures/force-not-converged.md",
+    "entities/elements/Cu.md",
+    "entities/elements/Si.md",
+    "concepts/parameters/force_thr.md",
+    "concepts/parameters/relax_nmax.md"
+  ],
+  "版本追踪": [
+    "sources/abacus-module-parameter.md"
+  ],
+  "参数读取": [
+    "sources/abacus-module-parameter.md"
+  ],
+  "参数关系": [
+    "sources/abacus-module-parameter.md"
+  ],
+  "stress_thr": [
+    "sources/abacus-module-parameter.md",
+    "sources/abacus-module-relax.md"
+  ],
+  "ntype": [
+    "sources/abacus-module-parameter.md"
+  ],
+  "md_parameter": [
+    "sources/abacus-module-parameter.md"
+  ],
+  "cal_stress": [
+    "sources/abacus-module-parameter.md"
+  ],
+  "mixing_mode": [
+    "sources/abacus-module-parameter.md",
+    "sources/abacus-module-esolver.md"
+  ],
+  "cal_force": [
+    "sources/abacus-module-parameter.md"
+  ],
+  "system_parameter": [
+    "sources/abacus-module-parameter.md"
+  ],
+  "参数完整性": [
+    "sources/abacus-module-parameter.md"
+  ],
+  "relax_cg_thr": [
+    "sources/abacus-module-relax.md",
+    "concepts/parameters/relax_method.md"
+  ],
+  "bfgs": [
+    "sources/abacus-module-relax.md",
+    "concepts/parameters/relax_method.md"
+  ],
+  "relax_bfgs_rmax": [
+    "sources/abacus-module-relax.md"
+  ],
+  "relax_bfgs_rmin": [
+    "sources/abacus-module-relax.md"
+  ],
+  "relax_bfgs_w1": [
+    "sources/abacus-module-relax.md"
+  ],
+  "relax_bfgs_w2": [
+    "sources/abacus-module-relax.md"
+  ],
+  "常用力阈值": [
+    "sources/abacus-module-relax.md"
+  ],
+  "relax_bfgs_init": [
+    "sources/abacus-module-relax.md"
+  ],
+  "diago_elpa": [
+    "sources/abacus-module-hsolver.md"
+  ],
+  "diago_cg": [
+    "sources/abacus-module-hsolver.md"
+  ],
+  "diago_dav_subspace": [
+    "sources/abacus-module-hsolver.md"
+  ],
+  "diago_lapack": [
+    "sources/abacus-module-hsolver.md"
+  ],
+  "diago_cg_prec": [
+    "sources/abacus-module-hsolver.md"
+  ],
+  "dav_subspace": [
+    "sources/abacus-module-hsolver.md"
+  ],
+  "dav": [
+    "sources/abacus-module-hsolver.md"
+  ],
+  "module_pexsi": [
+    "sources/abacus-module-hsolver.md"
+  ],
+  "diago_scalapack": [
+    "sources/abacus-module-hsolver.md"
+  ],
+  "diago_cusolver": [
+    "sources/abacus-module-hsolver.md"
+  ],
+  "diago_david": [
+    "sources/abacus-module-hsolver.md"
+  ],
+  "scalapack": [
+    "sources/abacus-module-hsolver.md"
+  ],
+  "diago_bpcg": [
+    "sources/abacus-module-hsolver.md"
+  ],
+  "bpcg": [
+    "sources/abacus-module-hsolver.md"
+  ],
+  "pw_diag_nmax": [
+    "sources/abacus-module-hsolver.md"
+  ],
+  "pw_diag_thr": [
+    "sources/abacus-module-hsolver.md"
+  ],
+  "pw_diag_ndim": [
+    "sources/abacus-module-hsolver.md"
+  ],
+  "单元胞": [
+    "sources/abacus-module-cell.md"
+  ],
+  "latname": [
+    "sources/abacus-module-cell.md"
+  ],
+  "lattice_vector": [
+    "sources/abacus-module-cell.md"
+  ],
+  "lattice_constant": [
+    "sources/abacus-module-cell.md"
+  ],
+  "esolver_of": [
+    "sources/abacus-module-esolver.md"
+  ],
+  "esolver_lj": [
+    "sources/abacus-module-esolver.md"
+  ],
+  "esolver_ks": [
+    "sources/abacus-module-esolver.md"
+  ],
+  "esolver_sdft": [
+    "sources/abacus-module-esolver.md"
+  ],
+  "esolver_dp": [
+    "sources/abacus-module-esolver.md"
+  ],
+  "hartree": [
+    "sources/abacus-module-elecstate.md"
+  ],
+  "module_dm": [
+    "sources/abacus-module-elecstate.md"
+  ],
+  "module_charge": [
+    "sources/abacus-module-elecstate.md"
+  ],
+  "local": [
+    "sources/abacus-module-elecstate.md"
+  ],
+  "对称化": [
+    "sources/abacus-module-elecstate.md"
+  ],
+  "数值正确性验证方案": [
+    "validation/numerical-validation-framework.md"
+  ],
+  "收敛测试": [
+    "validation/numerical-validation-framework.md",
+    "failures/scf-not-converged.md"
+  ],
+  "监控日志": [
+    "failures/scf-not-converged.md"
+  ],
+  "初始磁矩不合理": [
+    "failures/scf-not-converged.md"
+  ],
+  "预期效果": [
+    "failures/scf-not-converged.md",
+    "concepts/parameters/ecutwfc.md"
+  ],
+  "适用条件": [
+    "failures/scf-not-converged.md"
+  ],
+  "case-cu-scf-fail-001": [
+    "failures/scf-not-converged.md"
+  ],
+  "kpoints": [
+    "failures/scf-not-converged.md",
+    "entities/elements/O.md",
+    "entities/elements/Fe.md",
+    "entities/elements/Cu.md",
+    "entities/elements/Si.md",
+    "concepts/parameters/kpoints.md",
+    "concepts/parameters/ecutwfc.md"
+  ],
+  "结构不合理": [
+    "failures/scf-not-converged.md",
+    "failures/force-not-converged.md"
+  ],
+  "首次计算": [
+    "failures/scf-not-converged.md"
+  ],
+  "力过大": [
+    "failures/force-not-converged.md"
+  ],
+  "依赖倒置": [
+    "development/coding-standards.md"
+  ],
+  "fix": [
+    "development/coding-standards.md"
+  ],
+  "需要修改": [
+    "development/coding-standards.md"
+  ],
+  "只读大对象": [
+    "development/coding-standards.md"
+  ],
+  "可选参数": [
+    "development/coding-standards.md"
+  ],
+  "使用方法": [
+    "development/coding-standards.md"
+  ],
+  "docs": [
+    "development/coding-standards.md"
+  ],
+  "命名空间": [
+    "development/coding-standards.md"
+  ],
+  "chore": [
+    "development/coding-standards.md"
+  ],
+  "feat": [
+    "development/coding-standards.md"
+  ],
+  "最小惊讶原则": [
+    "development/coding-standards.md"
+  ],
+  "成员变量": [
+    "development/coding-standards.md"
+  ],
+  "单一职责": [
+    "development/coding-standards.md"
+  ],
+  "描述模板": [
+    "development/coding-standards.md"
+  ],
+  "错误处理示例": [
+    "development/coding-standards.md"
+  ],
+  "变量名": [
+    "development/coding-standards.md"
+  ],
+  "format": [
+    "development/coding-standards.md"
+  ],
+  "所有权转移": [
+    "development/coding-standards.md"
+  ],
+  "函数名": [
+    "development/coding-standards.md"
+  ],
+  "错误类型": [
+    "development/coding-standards.md"
+  ],
+  "只读小对象": [
+    "development/coding-standards.md"
+  ],
+  "clang": [
+    "development/coding-standards.md"
+  ],
+  "refactor": [
+    "development/coding-standards.md"
+  ],
+  "style": [
+    "development/coding-standards.md"
+  ],
+  "perf": [
+    "development/coding-standards.md",
+    "development/performance-testing-framework.md"
+  ],
+  "集成测试设计指南": [
+    "development/integration-testing-guide.md"
+  ],
+  "最小化原则": [
+    "development/integration-testing-guide.md"
+  ],
+  "目录结构": [
+    "development/integration-testing-guide.md"
+  ],
+  "文件模板": [
+    "development/integration-testing-guide.md"
+  ],
+  "覆盖计算类型": [
+    "development/integration-testing-guide.md"
+  ],
+  "覆盖边界条件": [
+    "development/integration-testing-guide.md"
+  ],
+  "result": [
+    "development/integration-testing-guide.md"
+  ],
+  " -z \"$case\" ": [
+    "development/integration-testing-guide.md"
+  ],
+  " \"$case\" =~ ^#.*$ ": [
+    "development/integration-testing-guide.md"
+  ],
+  "ref": [
+    "development/integration-testing-guide.md"
+  ],
+  "核心模块": [
+    "development/unit-testing-guide.md"
+  ],
+  "工具模块": [
+    "development/unit-testing-guide.md"
+  ],
+  "单元测试指南": [
+    "development/unit-testing-guide.md"
+  ],
+  "测试范围": [
+    "development/unit-testing-guide.md"
+  ],
+  "示例运行": [
+    "development/documentation-standards.md"
+  ],
+  "段落长度": [
+    "development/documentation-standards.md"
+  ],
+  "截断能": [
+    "development/documentation-standards.md"
+  ],
+  "代码示例": [
+    "development/documentation-standards.md"
+  ],
+  "局域原子轨道": [
+    "development/documentation-standards.md"
+  ],
+  "参数默认值": [
+    "development/documentation-standards.md"
+  ],
+  "链接有效性": [
+    "development/documentation-standards.md"
+  ],
+  "平面波": [
+    "development/documentation-standards.md"
+  ],
+  "密度泛函理论": [
+    "development/documentation-standards.md"
+  ],
+  "标题层级": [
+    "development/documentation-standards.md"
+  ],
+  "换算函数": [
+    "development/documentation-standards.md"
+  ],
+  "markdown": [
+    "development/documentation-standards.md"
+  ],
+  "文档规范与教程模板": [
+    "development/documentation-standards.md"
+  ],
+  "前置条件": [
+    "development/documentation-standards.md"
+  ],
+  "自洽场": [
+    "development/documentation-standards.md"
+  ],
+  "参数说明": [
+    "development/documentation-standards.md"
+  ],
+  "命令格式": [
+    "development/documentation-standards.md"
+  ],
+  "large": [
+    "development/performance-testing-framework.md"
+  ],
+  "small": [
+    "development/performance-testing-framework.md"
+  ],
+  "输出解读": [
+    "development/performance-testing-framework.md"
+  ],
+  "medium": [
+    "development/performance-testing-framework.md"
+  ],
+  "性能测试框架": [
+    "development/performance-testing-framework.md"
+  ],
+  "大稀疏矩阵": [
+    "development/algorithm-design-patterns.md"
+  ],
+  "长计算日志": [
+    "development/algorithm-design-patterns.md"
+  ],
+  "频繁内存分配": [
+    "development/algorithm-design-patterns.md"
+  ],
+  "算法设计模式": [
+    "development/algorithm-design-patterns.md"
+  ],
+  "参数选择": [
+    "development/algorithm-design-patterns.md",
+    "dfpt/scf-linear-response.md"
+  ],
+  "多求解器支持": [
+    "development/algorithm-design-patterns.md"
+  ],
+  "e_hartree": [
+    "cases/scf-md-energy-difference.md"
+  ],
+  "不执行": [
+    "cases/scf-md-energy-difference.md"
+  ],
+  "参数默认值不同": [
+    "cases/scf-md-energy-difference.md"
+  ],
+  "第一个电子步能量差异": [
+    "cases/scf-md-energy-difference.md"
+  ],
+  "sternheimer-solver|sternheimer求解": [
+    "dfpt/dfpt-debugging.md"
+  ],
+  "dfpt": [
+    "dfpt/dfpt-debugging.md",
+    "dfpt/uspp-paw-dfpt.md",
+    "dfpt/magnetic-systems.md",
+    "dfpt/scf-linear-response.md",
+    "dfpt/berry-phase-polarization.md",
+    "dfpt/dfpt-theory-basics.md",
+    "dfpt/coverage-evaluation.md",
+    "dfpt/metallic-systems.md",
+    "dfpt/dfpt-engineering.md"
+  ],
+  "调试问题指南": [
+    "dfpt/dfpt-debugging.md"
+  ],
+  "phonon-theory|声子理论": [
+    "dfpt/dfpt-debugging.md",
+    "dfpt/dynamical-matrix.md",
+    "dfpt/born-charge-dielectric.md",
+    "dfpt/phonon-dos.md",
+    "dfpt/phonon-dispersion.md",
+    "dfpt/metallic-systems.md"
+  ],
+  "scf-linear-response|自洽场响应": [
+    "dfpt/dfpt-debugging.md"
+  ],
+  "检查清单": [
+    "dfpt/dfpt-debugging.md"
+  ],
+  "sternheimer-solver|sternheimer 方程求解": [
+    "dfpt/phonon-theory.md",
+    "dfpt/response-charge-density.md",
+    "dfpt/scf-linear-response.md",
+    "dfpt/metallic-systems.md"
+  ],
+  "低温极限": [
+    "dfpt/phonon-theory.md"
+  ],
+  "声学模处理": [
+    "dfpt/phonon-theory.md"
+  ],
+  "dfpt-theory-basics|dfpt 基础理论": [
+    "dfpt/phonon-theory.md",
+    "dfpt/sternheimer-solver.md",
+    "dfpt/scf-linear-response.md"
+  ],
+  "高温极限": [
+    "dfpt/phonon-theory.md"
+  ],
+  "典型色散": [
+    "dfpt/phonon-theory.md"
+  ],
+  "monkhorst": [
+    "dfpt/phonon-theory.md"
+  ],
+  "四面体方法": [
+    "dfpt/phonon-theory.md"
+  ],
+  "方法二": [
+    "dfpt/phonon-theory.md",
+    "dfpt/low-dimensional-systems.md",
+    "dfpt/metallic-systems.md"
+  ],
+  "纵向光学模": [
+    "dfpt/phonon-theory.md"
+  ],
+  "方法一": [
+    "dfpt/phonon-theory.md",
+    "dfpt/low-dimensional-systems.md",
+    "dfpt/metallic-systems.md"
+  ],
+  "方向依赖性": [
+    "dfpt/phonon-theory.md"
+  ],
+  "非解析项": [
+    "dfpt/phonon-theory.md"
+  ],
+  "横向光学模": [
+    "dfpt/phonon-theory.md"
+  ],
+  "分裂原因": [
+    "dfpt/phonon-theory.md"
+  ],
+  "born-charge-dielectric|born 有效电荷与介电张量": [
+    "dfpt/phonon-theory.md",
+    "dfpt/dynamical-matrix.md"
+  ],
+  "本征方程": [
+    "dfpt/phonon-theory.md",
+    "dfpt/magnetic-systems.md"
+  ],
+  "声子理论与计算": [
+    "dfpt/phonon-theory.md"
+  ],
+  "pack": [
+    "dfpt/phonon-theory.md"
+  ],
+  "高斯展宽": [
+    "dfpt/phonon-theory.md"
+  ],
+  "实现方法": [
+    "dfpt/phonon-theory.md"
+  ],
+  "采样密度选择": [
+    "dfpt/phonon-theory.md"
+  ],
+  "费米面处理": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "适用于非厄米系统": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "预条件后的方程": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "非局域势响应": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "投影函数导数": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "初始猜测": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "abacus-cg-solver|共轭梯度求解器": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "前置知识": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "sternheimer": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "响应势包含": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "预条件子选择": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "外推法": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "响应波函数展开": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "公式修正": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "解决方法": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "矩阵元计算": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "方程求解": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "算法流程": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "abacus-dfpt-phonon|声子计算实现": [
+    "dfpt/sternheimer-solver.md",
+    "dfpt/dfpt-theory-basics.md"
+  ],
+  "多重网格": [
+    "dfpt/sternheimer-solver.md"
+  ],
+  "dynamical-matrix|动力学矩阵计算": [
+    "dfpt/uspp-paw-dfpt.md",
+    "dfpt/magnetic-systems.md",
+    "dfpt/born-charge-dielectric.md",
+    "dfpt/nonlocal-response.md",
+    "dfpt/response-charge-density.md"
+  ],
+  "uspp": [
+    "dfpt/uspp-paw-dfpt.md"
+  ],
+  "nonlocal-response|非局域势响应处理": [
+    "dfpt/uspp-paw-dfpt.md"
+  ],
+  "ewald": [
+    "dfpt/dynamical-matrix.md"
+  ],
+  "点独立计算": [
+    "dfpt/dynamical-matrix.md"
+  ],
+  "并行计算": [
+    "dfpt/dynamical-matrix.md"
+  ],
+  "本征矢归一化": [
+    "dfpt/dynamical-matrix.md"
+  ],
+  "电子部分": [
+    "dfpt/dynamical-matrix.md",
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "质量加权": [
+    "dfpt/dynamical-matrix.md"
+  ],
+  "声学求和规则": [
+    "dfpt/dynamical-matrix.md",
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "evec": [
+    "dfpt/dynamical-matrix.md"
+  ],
+  "局域势微扰": [
+    "dfpt/dynamical-matrix.md"
+  ],
+  "能量二阶导数": [
+    "dfpt/dynamical-matrix.md"
+  ],
+  "三个零频模式": [
+    "dfpt/dynamical-matrix.md"
+  ],
+  "动力学矩阵计算": [
+    "dfpt/dynamical-matrix.md"
+  ],
+  "非局域势微扰": [
+    "dfpt/dynamical-matrix.md"
+  ],
+  "response-charge-density|响应电荷密度计算": [
+    "dfpt/dynamical-matrix.md",
+    "dfpt/nonlocal-response.md",
+    "dfpt/scf-linear-response.md"
+  ],
+  "渐近部分": [
+    "dfpt/dynamical-matrix.md"
+  ],
+  "易于并行化": [
+    "dfpt/dynamical-matrix.md"
+  ],
+  "磁弹性耦合": [
+    "dfpt/magnetic-systems.md"
+  ],
+  "固定自旋": [
+    "dfpt/magnetic-systems.md"
+  ],
+  "自旋配置": [
+    "dfpt/magnetic-systems.md"
+  ],
+  "磁性体系声子计算": [
+    "dfpt/magnetic-systems.md"
+  ],
+  "弛豫自旋": [
+    "dfpt/magnetic-systems.md"
+  ],
+  "d_fixed": [
+    "dfpt/magnetic-systems.md"
+  ],
+  "metallic-systems|金属体系dfpt": [
+    "dfpt/magnetic-systems.md"
+  ],
+  "介电张量": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "增加截断能和k点": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "第一定义": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "对称性破缺": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "强制对称化": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "nat": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "极化率": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "数值误差导致对称性破缺": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "for": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "电荷中性": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "求和规则不满足": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "iat": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "rule": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "完整表达式": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "第二定义": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "离子部分": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "电场微扰计算需要高精度": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "sum": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "born": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "scf-linear-response|自洽场线性响应": [
+    "dfpt/born-charge-dielectric.md",
+    "dfpt/response-charge-density.md",
+    "dfpt/metallic-systems.md"
+  ],
+  "int": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "计算误差": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "cout": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "endl": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "有效电荷与介电张量计算": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "zstar": [
+    "dfpt/born-charge-dielectric.md",
+    "dfpt/dfpt-engineering.md"
+  ],
+  "收敛问题": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "check": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "should": [
+    "dfpt/born-charge-dielectric.md"
+  ],
+  "uspp-paw-dfpt|uspp/paw dfpt 处理": [
+    "dfpt/nonlocal-response.md"
+  ],
+  "非局域势响应处理": [
+    "dfpt/nonlocal-response.md"
+  ],
+  "响应电荷密度计算": [
+    "dfpt/response-charge-density.md"
+  ],
+  "推荐值": [
+    "dfpt/response-charge-density.md"
+  ],
+  "自旋分辨响应": [
+    "dfpt/response-charge-density.md"
+  ],
+  "倒空间": [
+    "dfpt/response-charge-density.md"
+  ],
+  "响应波函数截断": [
+    "dfpt/response-charge-density.md",
+    "dfpt/scf-linear-response.md"
+  ],
+  "迭代求解": [
+    "dfpt/response-charge-density.md"
+  ],
+  "相对残差": [
+    "dfpt/response-charge-density.md"
+  ],
+  "测试方法": [
+    "dfpt/response-charge-density.md"
+  ],
+  "n_layers": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "vacuum_size": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "generate_q_line": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "振动模式": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "对称模式": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "计算声子": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "表面应力": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "return": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "direction": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "directions": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "沿线方向周期性": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "沿轴伸缩": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "低维体系声子计算": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "改变表面声子": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "波特征明显": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "其他方向真空": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "构建纳米线超胞": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "边界反射": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "表面原子位置调整": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "纳米线声子计算": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "表面局域振动": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "绕轴旋转": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "排除真空主导模式": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "构建超胞": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "film_modes": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "rayleigh波": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "再计算声子": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "垂直方向": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "compute_thin_film_phonon": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "compute_phonon": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "add_vacuum": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "表面重构": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "薄膜振动": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "build_nanowire_supercell": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "omega_grid": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "调整收敛参数": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "垂直于轴弯曲": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "build_film_supercell": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "exp": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "structure": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "nanowire": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "模式类型": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "厚薄膜": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "size": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "增加真空层大小": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "length": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "phonon": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "imode": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "表面吸附": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "纳米线声子": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "反对称模式": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "足够大": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "q_points": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "surface_modes": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "添加真空": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "thickness": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "valid_modes": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "薄膜声子计算": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "纳米线几何": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "gaussian": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "phonon-dos|声子态密度": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "真空层声子": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "threshold": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "计算吸附态声子": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "weight": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "先弛豫表面": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "薄膜中的弹性波": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "真空层": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "边界效应": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "phonon-dispersion|声子色散": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "识别薄膜模式": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "低维热导": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "处理方法": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "薄膜厚度效应": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "identify_film_modes": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "真空层出现虚假声子": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "接近体声子": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "超胞设计": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "包含吸附原子": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "仅沿线方向": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "lamb": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "薄薄膜": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "def": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "compute_nanowire_phonon": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "append": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "数值噪声": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "vacuum_weight": [
+    "dfpt/low-dimensional-systems.md"
+  ],
+  "不可约": [
+    "dfpt/scf-linear-response.md"
+  ],
+  "直接反演迭代子空间": [
+    "dfpt/scf-linear-response.md"
+  ],
+  "响应势与响应密度的关系": [
+    "dfpt/scf-linear-response.md"
+  ],
+  "自洽场线性响应": [
+    "dfpt/scf-linear-response.md"
+  ],
+  "收敛难度": [
+    "dfpt/scf-linear-response.md"
+  ],
+  "brillouin": [
+    "dfpt/scf-linear-response.md"
+  ],
+  "未知量": [
+    "dfpt/scf-linear-response.md"
+  ],
+  "二阶方法": [
+    "dfpt/scf-linear-response.md"
+  ],
+  "倒空间计算": [
+    "dfpt/scf-linear-response.md"
+  ],
+  "预处理": [
+    "dfpt/scf-linear-response.md"
+  ],
+  "响应电荷密度": [
+    "dfpt/scf-linear-response.md"
+  ],
+  "独立应变分量": [
+    "dfpt/piezoelectric-tensor.md"
+  ],
+  "内应变": [
+    "dfpt/piezoelectric-tensor.md"
+  ],
+  "逆压电效应": [
+    "dfpt/piezoelectric-tensor.md"
+  ],
+  "实验测量": [
+    "dfpt/piezoelectric-tensor.md"
+  ],
+  "born-charge-dielectric|born有效电荷与介电张量": [
+    "dfpt/piezoelectric-tensor.md",
+    "dfpt/berry-phase-polarization.md",
+    "dfpt/phonon-dispersion.md"
+  ],
+  "微扰势": [
+    "dfpt/piezoelectric-tensor.md"
+  ],
+  "压电张量计算": [
+    "dfpt/piezoelectric-tensor.md"
+  ],
+  "正压电效应": [
+    "dfpt/piezoelectric-tensor.md"
+  ],
+  "dynamical-matrix|动力学矩阵": [
+    "dfpt/piezoelectric-tensor.md",
+    "dfpt/phonon-dispersion.md",
+    "dfpt/dfpt-engineering.md"
+  ],
+  "应变张量": [
+    "dfpt/piezoelectric-tensor.md"
+  ],
+  "必要条件": [
+    "dfpt/piezoelectric-tensor.md",
+    "dfpt/berry-phase-polarization.md"
+  ],
+  "声学模": [
+    "dfpt/phonon-dos.md"
+  ],
+  "phonon-dispersion|声子色散曲线": [
+    "dfpt/phonon-dos.md"
+  ],
+  "声子态密度计算": [
+    "dfpt/phonon-dos.md"
+  ],
+  "thermo": [
+    "dfpt/phonon-dos.md"
+  ],
+  "dat": [
+    "dfpt/phonon-dos.md",
+    "dfpt/phonon-dispersion.md"
+  ],
+  "周期性": [
+    "dfpt/berry-phase-polarization.md"
+  ],
+  "极化量子": [
+    "dfpt/berry-phase-polarization.md"
+  ],
+  "足够密集": [
+    "dfpt/berry-phase-polarization.md"
+  ],
+  "电子极化": [
+    "dfpt/berry-phase-polarization.md"
+  ],
+  "等价形式": [
+    "dfpt/berry-phase-polarization.md"
+  ],
+  "piezoelectric-tensor|压电张量计算": [
+    "dfpt/berry-phase-polarization.md"
+  ],
+  "极化计算": [
+    "dfpt/berry-phase-polarization.md"
+  ],
+  "关键论文": [
+    "dfpt/berry-phase-polarization.md"
+  ],
+  "核心思想": [
+    "dfpt/berry-phase-polarization.md",
+    "dfpt/dfpt-theory-basics.md"
+  ],
+  "声子色散曲线计算": [
+    "dfpt/phonon-dispersion.md"
+  ],
+  "path": [
+    "dfpt/phonon-dispersion.md"
+  ],
+  "matplotlib": [
+    "dfpt/phonon-dispersion.md"
+  ],
+  "freq": [
+    "dfpt/phonon-dispersion.md"
+  ],
+  "常见路径": [
+    "dfpt/phonon-dispersion.md"
+  ],
+  "seek": [
+    "dfpt/phonon-dispersion.md"
+  ],
+  "标准形式": [
+    "dfpt/dfpt-theory-basics.md"
+  ],
+  "基础理论": [
+    "dfpt/dfpt-theory-basics.md"
+  ],
+  "小频率": [
+    "dfpt/dfpt-theory-basics.md"
+  ],
+  "适用性": [
+    "dfpt/dfpt-theory-basics.md"
+  ],
+  "abacus-dfpt-dielectric|介电性质计算": [
+    "dfpt/dfpt-theory-basics.md"
+  ],
+  "半导体": [
+    "dfpt/dfpt-theory-basics.md",
+    "concepts/parameters/mixing_beta.md",
+    "concepts/parameters/kpoints.md",
+    "concepts/parameters/ecutwfc.md",
+    "concepts/parameters/nspin.md",
+    "concepts/parameters/scf_nmax.md",
+    "concepts/parameters/smearing.md"
+  ],
+  "绝缘体": [
+    "dfpt/dfpt-theory-basics.md",
+    "dfpt/metallic-systems.md",
+    "concepts/parameters/kpoints.md",
+    "concepts/parameters/smearing.md"
+  ],
+  "定理陈述": [
+    "dfpt/dfpt-theory-basics.md"
+  ],
+  "具体应用": [
+    "dfpt/dfpt-theory-basics.md"
+  ],
+  "计算量": [
+    "dfpt/dfpt-theory-basics.md"
+  ],
+  "abacus-dfpt-sternheimer|sternheimer 方程求解": [
+    "dfpt/dfpt-theory-basics.md"
+  ],
+  "最终版": [
+    "dfpt/coverage-evaluation.md"
+  ],
+  "完整覆盖": [
+    "dfpt/coverage-evaluation.md"
+  ],
+  "部分覆盖": [
+    "dfpt/coverage-evaluation.md"
+  ],
+  "知识库": [
+    "dfpt/coverage-evaluation.md"
+  ],
+  "未覆盖": [
+    "dfpt/coverage-evaluation.md"
+  ],
+  "覆盖度评估": [
+    "dfpt/coverage-evaluation.md"
+  ],
+  "总问题数": [
+    "dfpt/coverage-evaluation.md"
+  ],
+  "太小的展宽": [
+    "dfpt/metallic-systems.md"
+  ],
+  "引入展宽函数": [
+    "dfpt/metallic-systems.md"
+  ],
+  "太大的展宽": [
+    "dfpt/metallic-systems.md"
+  ],
+  "需要保存": [
+    "dfpt/dfpt-engineering.md"
+  ],
+  "工程实现概述": [
+    "dfpt/dfpt-engineering.md"
+  ],
+  "典型大小": [
+    "dfpt/dfpt-engineering.md"
+  ],
+  "内层并行": [
+    "dfpt/dfpt-engineering.md"
+  ],
+  "关键操作": [
+    "dfpt/dfpt-engineering.md"
+  ],
+  "动力学矩阵": [
+    "dfpt/dfpt-engineering.md"
+  ],
+  "sternheimer-solver|sternheimer方程求解": [
+    "dfpt/dfpt-engineering.md"
+  ],
+  "最外层并行": [
+    "dfpt/dfpt-engineering.md"
+  ],
+  "sio₂": [
+    "entities/elements/O.md"
+  ],
+  "upf": [
+    "entities/elements/O.md",
+    "entities/elements/Fe.md",
+    "entities/elements/Cu.md",
+    "entities/elements/Si.md"
+  ],
+  "fe₂o₃": [
+    "entities/elements/O.md"
+  ],
+  "原子序数": [
+    "entities/elements/O.md",
+    "entities/elements/Fe.md",
+    "entities/elements/Cu.md",
+    "entities/elements/Si.md"
+  ],
+  "cuo": [
+    "entities/elements/O.md"
+  ],
+  "al₂o₃": [
+    "entities/elements/O.md"
+  ],
+  "pbe": [
+    "entities/elements/O.md",
+    "entities/elements/Fe.md",
+    "entities/elements/Cu.md",
+    "entities/elements/Si.md"
+  ],
+  "cu₂o": [
+    "entities/elements/O.md"
+  ],
+  "常见价态": [
+    "entities/elements/O.md",
+    "entities/elements/Fe.md"
+  ],
+  "fe₃o₄": [
+    "entities/elements/O.md"
+  ],
+  "晶格常数": [
+    "entities/elements/Fe.md",
+    "entities/elements/Cu.md",
+    "entities/elements/Si.md"
+  ],
+  "magnetic-moment-unstable": [
+    "entities/elements/Fe.md"
+  ],
+  "force_threshold": [
+    "entities/elements/Fe.md"
+  ],
+  "晶格结构": [
+    "entities/elements/Fe.md",
+    "entities/elements/Cu.md",
+    "entities/elements/Si.md"
+  ],
+  "体模量": [
+    "entities/elements/Fe.md",
+    "entities/elements/Cu.md",
+    "entities/elements/Si.md"
+  ],
+  "case-fe2o3-relax-001": [
+    "entities/elements/Fe.md",
+    "concepts/parameters/mixing_beta.md",
+    "concepts/parameters/ecutwfc.md",
+    "concepts/parameters/scf_nmax.md"
+  ],
+  "金属特性": [
+    "entities/elements/Fe.md"
+  ],
+  "pw91": [
+    "entities/elements/Fe.md",
+    "entities/elements/Si.md"
+  ],
+  "磁矩说明": [
+    "entities/elements/Fe.md"
+  ],
+  "导电性": [
+    "entities/elements/Cu.md"
+  ],
+  "内聚能": [
+    "entities/elements/Cu.md"
+  ],
+  "简单金属": [
+    "concepts/parameters/mixing_beta.md",
+    "concepts/parameters/scf_nmax.md"
+  ],
+  "复杂体系": [
+    "concepts/parameters/mixing_beta.md",
+    "concepts/parameters/scf_nmax.md",
+    "concepts/parameters/relax_nmax.md"
+  ],
+  "kspacing": [
+    "concepts/parameters/kpoints.md"
+  ],
+  "离子导体": [
+    "concepts/parameters/ecutwfc.md"
+  ],
+  "mixing-beta": [
+    "concepts/parameters/ecutwfc.md",
+    "concepts/parameters/scf_nmax.md"
+  ],
+  "beta": [
+    "concepts/parameters/ecutwfc.md",
+    "concepts/parameters/scf_nmax.md"
+  ],
+  "重要说明": [
+    "concepts/parameters/ecutwfc.md"
+  ],
+  "轻元素": [
+    "concepts/parameters/ecutwfc.md"
+  ],
+  "scf-niter": [
+    "concepts/parameters/ecutwfc.md"
+  ],
+  "niter": [
+    "concepts/parameters/ecutwfc.md"
+  ],
+  "过渡金属": [
+    "concepts/parameters/ecutwfc.md"
+  ],
+  "稀疏体系": [
+    "concepts/parameters/lcao-params.md"
+  ],
+  "#lcao_rmax": [
+    "concepts/parameters/lcao-params.md"
+  ],
+  "#lcao_ecut": [
+    "concepts/parameters/lcao-params.md"
+  ],
+  "#lcao_dr": [
+    "concepts/parameters/lcao-params.md"
+  ],
+  "#search_radius": [
+    "concepts/parameters/lcao-params.md"
+  ],
+  "abacus-source-read-input-item-elec-stru": [
+    "concepts/parameters/lcao-params.md",
+    "concepts/parameters/nspin.md"
+  ],
+  "abacus-source-lcao-init-basis": [
+    "concepts/parameters/lcao-params.md"
+  ],
+  "#nb2d": [
+    "concepts/parameters/lcao-params.md"
+  ],
+  "#search_pbc": [
+    "concepts/parameters/lcao-params.md"
+  ],
+  "#lmaxmax": [
+    "concepts/parameters/lcao-params.md"
+  ],
+  "#lcao_dk": [
+    "concepts/parameters/lcao-params.md"
+  ],
+  "致密体系": [
+    "concepts/parameters/lcao-params.md"
+  ],
+  "参数组": [
+    "concepts/parameters/lcao-params.md"
+  ],
+  "超高精度": [
+    "concepts/parameters/force_thr.md"
+  ],
+  "abacus-source-read-input-item-relax": [
+    "concepts/parameters/force_thr.md",
+    "concepts/parameters/relax_method.md",
+    "concepts/parameters/relax_nmax.md"
+  ],
+  "小体系": [
+    "concepts/parameters/relax_method.md"
+  ],
+  "bfgs_trad": [
+    "concepts/parameters/relax_method.md"
+  ],
+  "cg_bfgs": [
+    "concepts/parameters/relax_method.md"
+  ],
+  "铁磁材料": [
+    "concepts/parameters/nspin.md"
+  ],
+  "自旋螺旋": [
+    "concepts/parameters/nspin.md"
+  ],
+  "非磁性金属": [
+    "concepts/parameters/nspin.md"
+  ],
+  "abacus-source-input-parameter-h": [
+    "concepts/parameters/nspin.md"
+  ],
+  "soc": [
+    "concepts/parameters/nspin.md"
+  ],
+  "反铁磁材料": [
+    "concepts/parameters/nspin.md"
+  ],
+  "简单体系": [
+    "concepts/parameters/relax_nmax.md"
+  ]
+}

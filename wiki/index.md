@@ -108,10 +108,22 @@
 
 ## 最佳实践索引
 
-| 主题 | 说明 |
-|------|------|
-| [[metal-relax]] | 金属体系结构优化 |
-| [[magnetic-materials]] | 磁性材料计算 |
+| 主题 | 说明 | 置信度 |
+|------|------|--------|
+| [[ci-workflow-compile-overview]] | **CI 编译配置概览（开发前必读）** | P0 |
+| [[compile-branch-mpi]] | MPI 编译分支详情 | P1 |
+| [[compile-branch-gpu]] | GPU 编译分支详情 | P1 |
+| [[compile-branch-domestic]] | 国产硬件编译分支详情 | P1 |
+| [[compile-branch-libxc]] | LibXC 编译分支详情 | P1 |
+| [[compile-branch-libri]] | LibRI 编译分支详情 | P1 |
+| [[code-check-mpi]] | MPI 代码检查清单 | P2 |
+| [[code-check-gpu]] | GPU 代码检查清单 | P2 |
+| [[code-check-libxc]] | LibXC 代码检查清单 | P2 |
+| [[code-check-libri]] | LibRI 代码检查清单 | P2 |
+| [[code-style-guide]] | **代码规范与范例（统一风格）** | P2 |
+| [[build-options-test-coverage]] | 编译选项与测试覆盖分析 | P1 参考 |
+| [[metal-relax]] | 金属体系结构优化 | P1 |
+| [[magnetic-materials]] | 磁性材料计算 | P1 |
 
 ---
 

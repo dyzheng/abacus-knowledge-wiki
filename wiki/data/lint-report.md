@@ -1,12 +1,12 @@
 # Wiki Lint Report
-检查文件数: 110
-问题总数: 65
+检查文件数: 112
+问题总数: 136
 
 ## 按严重程度
-- INFO: 65
+- INFO: 136
 
 ## 按规则
-- rho-state-unannotated: 65
+- rho-state-unannotated: 136
 
 ## 详细问题
 
@@ -112,6 +112,396 @@
 - **问题**: rho_symm 引用未标注置信度
 - **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
 
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:16
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_mix 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_mix (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:22
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:28
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_mix 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_mix (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:34
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_mix 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_mix (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:40
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:46
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:52
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:58
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:64
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_in 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_in (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:70
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:76
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:82
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_mix 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_mix (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:88
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:94
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:100
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:106
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:112
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:118
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_in 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_in (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:124
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:130
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:136
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:142
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_mix 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_mix (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:148
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:154
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:160
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:166
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_in 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_in (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:172
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_in 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_in (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:178
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:184
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:190
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_in 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_in (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:196
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_in 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_in (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:202
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:208
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:214
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:220
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:226
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:232
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:238
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:244
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_in 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_in (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:250
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:256
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_in 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_in (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:262
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:268
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_in 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_in (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:274
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:280
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_mix 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_mix (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:286
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_mix 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_mix (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:292
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_in 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_in (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:298
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:304
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_mix 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_mix (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:310
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:316
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:322
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_mix 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_mix (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:328
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:334
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:340
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:346
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_in 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_in (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:352
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:358
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_mix 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_mix (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:364
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:370
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_in 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_in (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:376
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:382
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:388
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:394
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_in 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_in (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/data/lint-report.md:400
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
 ### /root/projects/abacus-knowledge-wiki/wiki/sources/abacus-energy-formula.md:141
 - **严重程度**: INFO
 - **规则**: rho-state-unannotated
@@ -165,6 +555,42 @@
 - **规则**: rho-state-unannotated
 - **问题**: rho_in 引用未标注置信度
 - **建议**: 建议添加置信度标注：rho_in (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/development/physical-quantity-polymorphism-implementation.md:13
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_in 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_in (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/development/physical-quantity-polymorphism-implementation.md:13
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/development/physical-quantity-polymorphism-implementation.md:13
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_mix 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_mix (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/development/physical-quantity-polymorphism-implementation.md:13
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_symm 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_symm (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/development/physical-quantity-polymorphism-implementation.md:155
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_in 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_in (EXTRACTED/INFERRED)
+
+### /root/projects/abacus-knowledge-wiki/wiki/development/physical-quantity-polymorphism-implementation.md:155
+- **严重程度**: INFO
+- **规则**: rho-state-unannotated
+- **问题**: rho_out 引用未标注置信度
+- **建议**: 建议添加置信度标注：rho_out (EXTRACTED/INFERRED)
 
 ### /root/projects/abacus-knowledge-wiki/wiki/development/algorithm-design-patterns.md:245
 - **严重程度**: INFO

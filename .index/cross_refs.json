@@ -1,0 +1,333 @@
+{
+  "knowledge-map": [
+    "abacus-module-hamilt-lcao-deep-v2",
+    "abacus-module-nao-deep",
+    "abacus-module-esolver-deep",
+    "abacus-module-hsolver-deep",
+    "abacus-module-elecstate-deep",
+    "abacus-module-gint-deep",
+    "abacus-module-hcontainer-deep",
+    "abacus-module-hamilt-lcao-deep",
+    "debug-hamilt-lcao-checklist",
+    "testing-hamilt-lcao"
+  ],
+  "development-workflow-coverage-analysis": [],
+  "debugging/gpu-debugging": [],
+  "debugging/mpi-debugging": [],
+  "parameters/auto-set-parameters-complete": [],
+  "parameters/symmetry": [],
+  "synthesis/physical-properties-io-guide": [],
+  "synthesis/code-level-optimization": [],
+  "synthesis/build-options-test-coverage": [],
+  "synthesis/architecture-analysis": [],
+  "synthesis/testing-hamilt-lcao": [
+    "abacus-module-hamilt-lcao-deep",
+    "lcao-params",
+    "abacus-module-hcontainer"
+  ],
+  "synthesis/magnetic-materials": [
+    "Fe",
+    "nspin",
+    "scf-not-converged"
+  ],
+  "synthesis/debug-hamilt-lcao-checklist": [],
+  "synthesis/llm-wiki-compliance-analysis": [
+    "链接"
+  ],
+  "synthesis/metal-relax": [
+    "Cu",
+    "scf-not-converged"
+  ],
+  "synthesis/optimization-guide": [],
+  "sources/abacus-module-psi": [],
+  "sources/abacus-tddft-lcao-implementation": [
+    "abacus-pw-operator-velocity|PW Velocity 算子详解",
+    "abacus-esolver-ks-lcao|ESolver_KS_LCAO 基础"
+  ],
+  "sources/abacus-pw-heterogeneous": [
+    "abacus-pw-hamiltonian-architecture|PW 哈密顿量架构概述",
+    "abacus-pw-operator-ekinetic|Ekinetic 算子详解",
+    "abacus-pw-operator-veff|Veff 算子详解",
+    "abacus-pw-operator-nonlocal|Nonlocal 算子详解"
+  ],
+  "sources/abacus-module-esolver-deep": [],
+  "sources/abacus-energy-formula": [],
+  "sources/abacus-module-ri": [],
+  "sources/abacus-module-hsolver-deep": [],
+  "sources/abacus-source-read-input-item-elec-stru": [
+    "nspin",
+    "mixing_beta",
+    "smearing_method",
+    "smearing_sigma",
+    "ks_solver",
+    "basis_type"
+  ],
+  "sources/abacus-module-base": [],
+  "sources/abacus-module-hcontainer-deep": [],
+  "sources/abacus-module-nao-deep": [],
+  "sources/abacus-pw-operator-ekinetic": [
+    "abacus-pw-hamiltonian-architecture|PW 哈密顿量架构概述",
+    "abacus-pw-operator-veff|Veff 算子详解",
+    "abacus-pw-heterogeneous|异构计算框架"
+  ],
+  "sources/abacus-module-lr": [],
+  "sources/abacus-module-io": [
+    "abacus-module-parameter",
+    "abacus-docs-input-main"
+  ],
+  "sources/abacus-source-modules": [
+    "abacus-module-parameter",
+    "abacus-module-io",
+    "abacus-module-cell",
+    "abacus-module-esolver",
+    "abacus-module-relax"
+  ],
+  "sources/abacus-module-basis": [],
+  "sources/abacus-module-charge-extrap": [],
+  "sources/abacus-pw-operator-veff": [
+    "abacus-pw-hamiltonian-architecture|PW 哈密顿量架构概述",
+    "abacus-pw-operator-ekinetic|Ekinetic 算子详解",
+    "abacus-pw-operator-nonlocal|Nonlocal 算子详解"
+  ],
+  "sources/abacus-pw-operator-dftu": [
+    "abacus-pw-hamiltonian-architecture|PW 哈密顿量架构概述",
+    "abacus-pw-operator-deltaspin|DeltaSpin PW 实现详解",
+    "abacus-pw-heterogeneous|异构计算框架"
+  ],
+  "sources/abacus-module-hamilt-lcao": [],
+  "sources/abacus-docs-input-main": [
+    "ecutwfc",
+    "scf_nmax",
+    "mixing_beta"
+  ],
+  "sources/abacus-module-gint-deep": [],
+  "sources/abacus-pw-operator-nonlocal": [
+    "abacus-pw-hamiltonian-architecture|PW 哈密顿量架构概述",
+    "abacus-pw-operator-ekinetic|Ekinetic 算子详解",
+    "abacus-pw-operator-veff|Veff 算子详解",
+    "abacus-pw-heterogeneous|异构计算框架"
+  ],
+  "sources/abacus-module-md": [],
+  "sources/abacus-pw-force-stress-architecture-debate": [],
+  "sources/abacus-potential-xc-energy": [],
+  "sources/abacus-pw-hamiltonian-architecture": [
+    "abacus-pw-operator-ekinetic|Ekinetic 算子详解",
+    "abacus-pw-operator-veff|Veff 算子详解",
+    "abacus-pw-operator-nonlocal|Nonlocal 算子详解",
+    "abacus-pw-heterogeneous|异构计算框架"
+  ],
+  "sources/abacus-module-hamilt-lcao-deep": [
+    "module_parameter",
+    "module_io",
+    "module_basis",
+    "module_cell",
+    "module_elecstate",
+    "module_hsolver",
+    "module_esolver"
+  ],
+  "sources/abacus-pw-operator-velocity": [
+    "abacus-pw-operator-nonlocal|Nonlocal 算子详解",
+    "abacus-tddft-lcao-implementation|rt-TDDFT 实现详解"
+  ],
+  "sources/abacus-module-elecstate-deep": [],
+  "sources/abacus-module-hamilt-lcao-deep-v2": [],
+  "sources/abacus-module-hamilt-general": [],
+  "sources/abacus-pw-operator-deltaspin": [
+    "abacus-pw-hamiltonian-architecture|PW 哈密顿量架构概述",
+    "abacus-pw-operator-dftu|DFT+U PW 实现详解",
+    "abacus-pw-heterogeneous|异构计算框架"
+  ],
+  "sources/abacus-module-hamilt-pw": [],
+  "sources/abacus-module-parameter": [
+    "ecutwfc",
+    "scf_nmax",
+    "mixing_beta",
+    "nspin",
+    "abacus-module-io"
+  ],
+  "sources/abacus-module-relax": [],
+  "sources/abacus-module-hsolver": [],
+  "sources/abacus-module-cell": [],
+  "sources/abacus-module-esolver": [],
+  "sources/abacus-module-elecstate": [],
+  "validation/numerical-validation-framework": [],
+  "failures/scf-not-converged": [
+    "case-Cu-scf-fail-001",
+    "abacus-docs-input-main"
+  ],
+  "failures/force-not-converged": [
+    "abacus-module-relax"
+  ],
+  "development/coding-standards": [],
+  "development/integration-testing-guide": [
+    " \"$case\" =~ ^#.*$ ",
+    " -z \"$case\" "
+  ],
+  "development/unit-testing-guide": [],
+  "development/documentation-standards": [],
+  "development/performance-testing-framework": [],
+  "development/algorithm-design-patterns": [],
+  "cases/scf-md-energy-difference": [],
+  "dfpt/dfpt-debugging": [
+    "scf-linear-response|自洽场响应",
+    "sternheimer-solver|Sternheimer求解",
+    "phonon-theory|声子理论"
+  ],
+  "dfpt/phonon-theory": [
+    "dfpt-theory-basics|DFPT 基础理论",
+    "sternheimer-solver|Sternheimer 方程求解",
+    "born-charge-dielectric|Born 有效电荷与介电张量"
+  ],
+  "dfpt/sternheimer-solver": [
+    "dfpt-theory-basics|DFPT 基础理论",
+    "abacus-cg-solver|共轭梯度求解器",
+    "abacus-dfpt-phonon|声子计算实现"
+  ],
+  "dfpt/uspp-paw-dfpt": [
+    "nonlocal-response|非局域势响应处理",
+    "dynamical-matrix|动力学矩阵计算"
+  ],
+  "dfpt/dynamical-matrix": [
+    "response-charge-density|响应电荷密度计算",
+    "born-charge-dielectric|Born 有效电荷与介电张量",
+    "phonon-theory|声子理论"
+  ],
+  "dfpt/magnetic-systems": [
+    "metallic-systems|金属体系DFPT",
+    "dynamical-matrix|动力学矩阵计算"
+  ],
+  "dfpt/born-charge-dielectric": [
+    "dynamical-matrix|动力学矩阵计算",
+    "phonon-theory|声子理论",
+    "scf-linear-response|自洽场线性响应"
+  ],
+  "dfpt/nonlocal-response": [
+    "dynamical-matrix|动力学矩阵计算",
+    "response-charge-density|响应电荷密度计算",
+    "uspp-paw-dfpt|USPP/PAW DFPT 处理"
+  ],
+  "dfpt/response-charge-density": [
+    "scf-linear-response|自洽场线性响应",
+    "dynamical-matrix|动力学矩阵计算",
+    "sternheimer-solver|Sternheimer 方程求解"
+  ],
+  "dfpt/low-dimensional-systems": [
+    "phonon-dispersion|声子色散",
+    "phonon-dos|声子态密度"
+  ],
+  "dfpt/scf-linear-response": [
+    "dfpt-theory-basics|DFPT 基础理论",
+    "sternheimer-solver|Sternheimer 方程求解",
+    "response-charge-density|响应电荷密度计算"
+  ],
+  "dfpt/piezoelectric-tensor": [
+    "born-charge-dielectric|Born有效电荷与介电张量",
+    "dynamical-matrix|动力学矩阵"
+  ],
+  "dfpt/phonon-dos": [
+    "phonon-dispersion|声子色散曲线",
+    "phonon-theory|声子理论"
+  ],
+  "dfpt/berry-phase-polarization": [
+    "born-charge-dielectric|Born有效电荷与介电张量",
+    "piezoelectric-tensor|压电张量计算"
+  ],
+  "dfpt/phonon-dispersion": [
+    "phonon-theory|声子理论",
+    "dynamical-matrix|动力学矩阵",
+    "born-charge-dielectric|Born有效电荷与介电张量"
+  ],
+  "dfpt/dfpt-theory-basics": [
+    "abacus-dfpt-sternheimer|Sternheimer 方程求解",
+    "abacus-dfpt-phonon|声子计算实现",
+    "abacus-dfpt-dielectric|介电性质计算"
+  ],
+  "dfpt/coverage-evaluation": [],
+  "dfpt/metallic-systems": [
+    "scf-linear-response|自洽场线性响应",
+    "sternheimer-solver|Sternheimer 方程求解",
+    "phonon-theory|声子理论"
+  ],
+  "dfpt/dfpt-engineering": [
+    "sternheimer-solver|Sternheimer方程求解",
+    "dynamical-matrix|动力学矩阵"
+  ],
+  "entities/elements/O": [
+    "abacus-docs-input-main",
+    "Fe"
+  ],
+  "entities/elements/Fe": [
+    "scf-not-converged",
+    "magnetic-moment-unstable",
+    "case-Fe2O3-relax-001",
+    "abacus-docs-input-main",
+    "case-Fe2O3-relax-001"
+  ],
+  "entities/elements/Cu": [
+    "abacus-docs-input-main"
+  ],
+  "entities/elements/Si": [
+    "abacus-docs-input-main"
+  ],
+  "concepts/parameters/mixing_beta": [
+    "mixing_type",
+    "scf_nmax",
+    "ecutwfc",
+    "abacus-docs-input-main",
+    "case-Fe2O3-relax-001"
+  ],
+  "concepts/parameters/kpoints": [
+    "abacus-module-cell",
+    "abacus-docs-input-main"
+  ],
+  "concepts/parameters/ecutwfc": [
+    "ecutrho",
+    "kpoints",
+    "scf-niter",
+    "mixing-beta",
+    "abacus-docs-input-main",
+    "case-Fe2O3-relax-001"
+  ],
+  "concepts/parameters/lcao-params": [
+    "#lcao_ecut",
+    "#lcao_dk",
+    "#lcao_dr",
+    "#lcao_rmax",
+    "#search_radius",
+    "#search_pbc",
+    "#nb2d",
+    "#lmaxmax",
+    "abacus-source-read-input-item-elec-stru",
+    "abacus-source-LCAO-init-basis",
+    "abacus-module-hamilt-lcao-deep"
+  ],
+  "concepts/parameters/force_thr": [
+    "abacus-source-read-input-item-relax"
+  ],
+  "concepts/parameters/relax_method": [
+    "relax_cg_thr",
+    "relax_nmax",
+    "abacus-source-read-input-item-relax"
+  ],
+  "concepts/parameters/nspin": [
+    "abacus-source-input-parameter-h",
+    "abacus-source-read-input-item-elec-stru"
+  ],
+  "concepts/parameters/scf_nmax": [
+    "scf_thr",
+    "mixing-beta",
+    "mixing_type",
+    "abacus-docs-input-main",
+    "case-Fe2O3-relax-001"
+  ],
+  "concepts/parameters/relax_nmax": [
+    "scf_nmax",
+    "force_thr",
+    "relax_method",
+    "abacus-source-read-input-item-relax"
+  ],
+  "concepts/parameters/smearing": [
+    "abacus-module-parameter",
+    "abacus-docs-input-main"
+  ]
+}
