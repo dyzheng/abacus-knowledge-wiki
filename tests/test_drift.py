@@ -8,6 +8,7 @@ import pytest
 from pathlib import Path
 import json
 import hashlib
+from datetime import datetime, timedelta
 from tests.protocols import TestLayer, TestContext, TestResult, execute_layer
 from tests.helpers.git_utils import GitUtils
 
@@ -15,6 +16,10 @@ from tests.helpers.git_utils import GitUtils
 @pytest.mark.l3
 class DriftTests(TestLayer):
     name = "L3"
+    
+    STALE_COMPILE_THRESHOLD_DAYS = 7
+    MIN_PARAMS_COVERAGE = 10
+    MIN_ELEMENTS_COVERAGE = 4
 
     def run(self, context: TestContext) -> TestResult:
         result = TestResult(layer="L3", passed=True)
@@ -26,6 +31,9 @@ class DriftTests(TestLayer):
         self._test_file_hash_check(project_root, result)
         self._test_compile_state_sync(project_root, result)
         self._test_stale_page_detection(project_root, wiki_root, result)
+        self._test_compile_state_completeness(project_root, wiki_root, result)
+        self._test_abacus_source_tracking(project_root, raw_root, result)
+        self._test_last_compile_freshness(project_root, result)
         
         return result
 
@@ -122,6 +130,104 @@ class DriftTests(TestLayer):
             result.add_warning(f"Potentially stale page: {page}")
         if len(stale_pages) > 10:
             result.add_info(f"... and {len(stale_pages) - 10} more stale pages")
+
+    def _test_compile_state_completeness(self, project_root: Path, wiki_root: Path,
+                                          result: TestResult):
+        state_path = project_root / ".compile_state.json"
+        if not state_path.exists():
+            result.add_error(".compile_state.json missing - cannot track drift")
+            return
+        
+        state = json.loads(state_path.read_text())
+        
+        required_fields = {
+            "last_compile": "timestamp of last compilation",
+            "abacus_source_head": "git commit hash of abacus-source",
+            "file_hashes": "hashes of tracked raw files",
+            "pages_by_file": "mapping from raw files to wiki pages",
+            "stats": "knowledge statistics summary"
+        }
+        
+        missing_fields = []
+        empty_fields = []
+        
+        for field, desc in required_fields.items():
+            if field not in state:
+                missing_fields.append(field)
+            elif not state[field]:
+                empty_fields.append(field)
+        
+        for field in missing_fields:
+            result.add_warning(f".compile_state.json missing field: {field} ({required_fields[field]})")
+        
+        for field in empty_fields:
+            result.add_warning(f".compile_state.json field {field} is empty")
+        
+        if missing_fields or empty_fields:
+            result.add_info("Drift detection may be incomplete without proper state tracking")
+
+    def _test_abacus_source_tracking(self, project_root: Path, raw_root: Path,
+                                      result: TestResult):
+        abacus_source = raw_root / "abacus-source"
+        if not abacus_source.exists():
+            result.add_warning("raw/abacus-source submodule not initialized")
+            return
+        
+        state_path = project_root / ".compile_state.json"
+        if not state_path.exists():
+            return
+        
+        state = json.loads(state_path.read_text())
+        recorded_head = state.get("abacus_source_head", "")
+        
+        git_utils = GitUtils(abacus_source)
+        current_head = git_utils.run_git(["rev-parse", "HEAD"])
+        
+        if not recorded_head:
+            result.add_warning("abacus_source_head not recorded in compile state")
+            result.add_info(f"Current abacus-source HEAD: {current_head[:8]}")
+        
+        if recorded_head and current_head and current_head != recorded_head:
+            result.add_warning(
+                f"abacus-source has drifted: "
+                f"recorded={recorded_head[:8]}, current={current_head[:8]}"
+            )
+            
+            commits_diff = git_utils.run_git([
+                "rev-list", "--count", f"{recorded_head}..{current_head}"
+            ])
+            if commits_diff:
+                result.add_info(f"  {commits_diff} new commits in abacus-source")
+        
+        result.add_info(f"abacus-source tracking: {current_head[:8]}")
+
+    def _test_last_compile_freshness(self, project_root: Path, result: TestResult):
+        state_path = project_root / ".compile_state.json"
+        if not state_path.exists():
+            return
+        
+        state = json.loads(state_path.read_text())
+        last_compile_str = state.get("last_compile", "")
+        
+        if not last_compile_str:
+            result.add_warning("last_compile timestamp not recorded")
+            return
+        
+        try:
+            last_compile = datetime.fromisoformat(last_compile_str.replace("Z", "+00:00"))
+            now = datetime.now(last_compile.tzinfo) if last_compile.tzinfo else datetime.now()
+            
+            days_since_compile = (now - last_compile).days
+            
+            if days_since_compile > self.STALE_COMPILE_THRESHOLD_DAYS:
+                result.add_warning(
+                    f"Last compile was {days_since_compile} days ago "
+                    f"(threshold: {self.STALE_COMPILE_THRESHOLD_DAYS})"
+                )
+            
+            result.add_info(f"Last compile: {days_since_compile} days ago")
+        except ValueError:
+            result.add_warning(f"Invalid last_compile timestamp format: {last_compile_str}")
 
 
 class TestL3Drift:
