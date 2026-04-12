@@ -1,0 +1,113 @@
+name: Wiki CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'wiki/**'
+      - 'raw/**'
+      - 'tests/**'
+  pull_request:
+    paths:
+      - 'wiki/**'
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+jobs:
+  l1-structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run L1 Structure Tests
+        run: python3 -m pytest tests/test_structure.py -v --tb=short
+
+  l2-consistency:
+    runs-on: ubuntu-latest
+    needs: l1-structure
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run L2 Consistency Tests
+        run: python3 -m pytest tests/test_consistency.py -v --tb=short
+
+  l3-drift:
+    runs-on: ubuntu-latest
+    needs: l1-structure
+    if: github.event_name == 'schedule' || contains(github.event.head_commit.message, 'raw update')
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run L3 Drift Tests
+        run: python3 -m pytest tests/test_drift.py -v --tb=short
+
+  l4-traceability:
+    runs-on: ubuntu-latest
+    needs: l1-structure
+    if: github.event_name == 'schedule'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run L4 Traceability Tests
+        run: python3 -m pytest tests/test_traceability.py -v --tb=short
+
+  l5-quality:
+    runs-on: ubuntu-latest
+    needs: l1-structure
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install pytest
+        run: pip install pytest
+      - name: Run L5 Quality Tests
+        run: python3 -m pytest tests/test_quality.py -v --tb=short
+
+  full-test:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install pytest
+        run: pip install pytest pytest-cov
+      - name: Run All Tests
+        run: python3 -m pytest tests/ -v --tb=short --cov=tests
+      - name: Generate Report
+        run: |
+          echo "## Test Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          python3 -m pytest tests/ --collect-only -q >> $GITHUB_STEP_SUMMARY
