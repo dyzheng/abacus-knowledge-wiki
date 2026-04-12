@@ -1,0 +1,142 @@
+[
+  {
+    "question": "Fe 的 ecutwfc 推荐值是多少？",
+    "expected_answer": "推荐 80-100 Ry",
+    "category": "parameter",
+    "source_file": "wiki/entities/elements/Fe.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "Si 的 ecutwfc 推荐值是多少？",
+    "expected_answer": "推荐 60-80 Ry",
+    "category": "parameter",
+    "source_file": "wiki/entities/elements/Si.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "计算出现 'convergence not achieved' 错误怎么办？",
+    "expected_answer": "尝试增加 scf_nmax 或调整 mixing_beta",
+    "category": "failure",
+    "source_file": "wiki/troubleshooting/scf-issues.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "如何设置 k 点网格？",
+    "expected_answer": "使用 KPT 文件定义，常见格式有 Gamma, MP, Line",
+    "category": "parameter",
+    "source_file": "wiki/guides/kpoints.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "Cu 的 pseudopotential 推荐使用哪个？",
+    "expected_answer": "推荐使用 SG15 或 DOJO 系列",
+    "category": "parameter",
+    "source_file": "wiki/entities/elements/Cu.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "结构优化时能量不收敛怎么办？",
+    "expected_answer": "检查力收敛标准、减小步长、或使用更 robust 的优化算法",
+    "category": "failure",
+    "source_file": "wiki/troubleshooting/relaxation.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "如何进行能带计算？",
+    "expected_answer": "先完成自洽计算，然后设置 out_band=1 并定义 k 点路径",
+    "category": "best-practice",
+    "source_file": "wiki/guides/band-structure.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "ABACUS 支持哪些交换关联泛函？",
+    "expected_answer": "支持 PBE, LDA, HSE, PBE0 等多种泛函",
+    "category": "parameter",
+    "source_file": "wiki/references/functionals.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "计算内存不足怎么办？",
+    "expected_answer": "减少 pw 或者减少 k 点并行度，或使用 low_k_parallel",
+    "category": "failure",
+    "source_file": "wiki/troubleshooting/memory.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "如何设置自旋极化计算？",
+    "expected_answer": "设置 nspin=2 并定义初始磁矩",
+    "category": "parameter",
+    "source_file": "wiki/guides/spin-polarized.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "Al 的晶格常数计算推荐参数是什么？",
+    "expected_answer": "ecutwfc 60 Ry, k-mesh 12x12x12",
+    "category": "parameter",
+    "source_file": "wiki/entities/elements/Al.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "DOS 计算需要什么设置？",
+    "expected_answer": "设置 out_dos=1 并使用更密集的 k 点网格",
+    "category": "best-practice",
+    "source_file": "wiki/guides/dos.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "出现 'segmentation fault' 如何排查？",
+    "expected_answer": "检查输入文件格式、内存设置，或使用 debug 模式重新编译",
+    "category": "failure",
+    "source_file": "wiki/troubleshooting/crashes.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "HSE 计算如何设置？",
+    "expected_answer": "设置 dft_functional=HSE 并调整 exx_hybrid_alpha",
+    "category": "parameter",
+    "source_file": "wiki/guides/hybrid.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "如何加速 SCF 收敛？",
+    "expected_answer": "调整 mixing_beta、使用 kerker 屏蔽、或从波函数文件重启",
+    "category": "best-practice",
+    "source_file": "wiki/guides/scf-convergence.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "O 的 pseudopotential 有什么注意事项？",
+    "expected_answer": "注意 hard pseudo 可能需要更高的 ecutwfc",
+    "category": "parameter",
+    "source_file": "wiki/entities/elements/O.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "分子动力学计算如何设置温度？",
+    "expected_answer": "使用 md_type 和 md_temp 参数控制",
+    "category": "parameter",
+    "source_file": "wiki/guides/md.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "输出文件太大怎么办？",
+    "expected_answer": "关闭不必要的输出如 out_chg, out_wfc，或使用 binary 格式",
+    "category": "failure",
+    "source_file": "wiki/troubleshooting/output-size.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "如何计算 Hubbard U 参数？",
+    "expected_answer": "设置 dft_plus_u=1 并定义 U 值和投影轨道",
+    "category": "parameter",
+    "source_file": "wiki/guides/dft+u.md",
+    "confidence": "EXTRACTED"
+  },
+  {
+    "question": "并行计算如何设置 k 点并行？",
+    "expected_answer": "使用 bftd_kpar 参数设置 k 点并行度",
+    "category": "best-practice",
+    "source_file": "wiki/guides/parallelization.md",
+    "confidence": "EXTRACTED"
+  }
+]
