@@ -1,6 +1,9 @@
 # Git worktrees
 .worktrees/
 
+# Test reports (不加入 git，用于检查结果和指导更新)
+.test_reports/
+
 # Python
 __pycache__/
 *.py[cod]

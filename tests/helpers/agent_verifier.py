@@ -96,6 +96,72 @@ class VerificationReport:
     passed_items: List[BatchResult]
     timestamp: str
 
+    def save_to_file(self, output_dir: Path, filename: str = None) -> Path:
+        """保存报告到临时文件夹
+
+        Args:
+            output_dir: 输出目录（建议使用 .test_reports/）
+            filename: 文件名（默认: verification_report_{timestamp}.md）
+
+        Returns:
+            保存的文件路径
+        """
+        output_dir.mkdir(parents=True, exist_ok=True)
+
+        if filename is None:
+            ts = self.timestamp.replace(":", "-").replace(".", "-")
+            filename = f"verification_report_{ts}.md"
+
+        output_path = output_dir / filename
+
+        verifier = AgentKnowledgeVerifier(
+            wiki_root=Path("wiki"),
+            raw_root=Path("raw"),
+            llm_call=lambda x: "",
+        )
+
+        report_content = verifier.generate_report_markdown(self)
+        output_path.write_text(report_content, encoding="utf-8")
+
+        return output_path
+
+    def save_json(self, output_dir: Path, filename: str = None) -> Path:
+        """保存 JSON 格式报告（便于程序化处理）"""
+        output_dir.mkdir(parents=True, exist_ok=True)
+
+        if filename is None:
+            ts = self.timestamp.replace(":", "-").replace(".", "-")
+            filename = f"verification_report_{ts}.json"
+
+        output_path = output_dir / filename
+
+        data = {
+            "timestamp": self.timestamp,
+            "total_sampled": self.total_sampled,
+            "passed_count": self.passed_count,
+            "failed_count": self.failed_count,
+            "pass_rate": self.pass_rate,
+            "avg_score": self.avg_score,
+            "failed_items": [
+                {
+                    "page": str(item.claim.source_page),
+                    "claim": item.claim.text,
+                    "confidence": item.claim.confidence,
+                    "score": item.final_score,
+                    "threshold": item.threshold,
+                    "passed": item.passed,
+                    "differences": item.differences,
+                    "reason": item.possible_reason,
+                    "suggestion": item.fix_suggestion,
+                }
+                for item in self.failed_items
+            ],
+        }
+
+        output_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+        return output_path
+
 
 class AgentKnowledgeVerifier:
     """Agent 知识一致性验证器
@@ -556,12 +622,12 @@ def create_agent_verifier(
         AgentKnowledgeVerifier 实例
 
     Example:
-        verifier = create_agent_verifier(
-            llm_call=my_agent_llm,
-            extracted_threshold=9,
-        )
+        verifier = create_agent_verifier(llm_call=my_agent_llm)
         report = verifier.verify()
-        print(verifier.generate_report_markdown(report))
+
+        # 保存报告到临时文件夹
+        report.save_to_file(Path(".test_reports"))
+        report.save_json(Path(".test_reports"))
     """
     thresholds = ThresholdConfig(
         extracted_min=extracted_threshold,
@@ -575,3 +641,72 @@ def create_agent_verifier(
         thresholds=thresholds,
         sample_size=sample_size,
     )
+
+
+TEST_REPORTS_DIR = Path(".test_reports")
+
+
+def get_test_reports_dir(project_root: Path = None) -> Path:
+    """获取测试报告输出目录
+
+    Args:
+        project_root: 项目根目录（默认当前目录）
+
+    Returns:
+        .test_reports 目录路径
+
+    Note:
+        此目录不加入 git（已在 .gitignore 中配置）
+    """
+    if project_root is None:
+        project_root = Path.cwd()
+    return project_root / ".test_reports"
+
+
+def run_and_save_report(
+    llm_call: Callable[[str], str],
+    wiki_root: str = "wiki",
+    raw_root: str = "raw",
+    output_dir: Path = None,
+    extracted_threshold: int = 9,
+    inferred_threshold: int = 7,
+    sample_size: int = 15,
+) -> Tuple[VerificationReport, Path, Path]:
+    """运行验证并保存报告
+
+    Args:
+        llm_call: Agent 的 LLM 调用函数
+        wiki_root: Wiki 目录
+        raw_root: Raw 目录
+        output_dir: 报告输出目录（默认 .test_reports/）
+        extracted_threshold: EXTRACTED 阈值
+        inferred_threshold: INFERRED 阈值
+        sample_size: 抽样数量
+
+    Returns:
+        (report, md_path, json_path)
+
+    Example:
+        report, md_path, json_path = run_and_save_report(
+            llm_call=my_agent_llm
+        )
+        print(f"报告已保存: {md_path}")
+    """
+    verifier = create_agent_verifier(
+        wiki_root=wiki_root,
+        raw_root=raw_root,
+        llm_call=llm_call,
+        extracted_threshold=extracted_threshold,
+        inferred_threshold=inferred_threshold,
+        sample_size=sample_size,
+    )
+
+    report = verifier.verify()
+
+    if output_dir is None:
+        output_dir = get_test_reports_dir()
+
+    md_path = report.save_to_file(output_dir)
+    json_path = report.save_json(output_dir)
+
+    return report, md_path, json_path

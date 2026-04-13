@@ -26,6 +26,8 @@ from tests.helpers.agent_verifier import (
     create_agent_verifier,
     AgentKnowledgeVerifier,
     VerificationReport,
+    run_and_save_report,
+    get_test_reports_dir,
 )
 
 
@@ -115,9 +117,51 @@ class QualityTests(TestLayer):
         verifier = create_agent_verifier(
             wiki_root="wiki",
             raw_root="raw",
-            llm_call=lambda x: "",  # dummy for report generation
+            llm_call=lambda x: "",
         )
         return verifier.generate_report_markdown(report)
+
+    def run_and_save_verification(
+        self,
+        llm_call: Callable[[str], str],
+        wiki_root: str = "wiki",
+        raw_root: str = "raw",
+        project_root: str = None,
+    ):
+        """运行验证并保存报告到临时文件夹
+
+        Args:
+            llm_call: Agent 的 LLM 调用函数
+            wiki_root: Wiki 目录
+            raw_root: Raw 目录
+            project_root: 项目根目录（默认当前目录）
+
+        Returns:
+            (report, md_path, json_path)
+
+        Example:
+            from tests.test_quality import QualityTests
+
+            layer = QualityTests()
+            report, md_path, json_path = layer.run_and_save_verification(
+                llm_call=my_agent_llm
+            )
+
+            print(f"通过率: {report.pass_rate:.1%}")
+            print(f"报告已保存到: {md_path}")
+            print("请检查报告并指导知识库更新")
+        """
+        output_dir = get_test_reports_dir(Path(project_root) if project_root else None)
+
+        return run_and_save_report(
+            llm_call=llm_call,
+            wiki_root=wiki_root,
+            raw_root=raw_root,
+            output_dir=output_dir,
+            extracted_threshold=self.EXTRACTED_THRESHOLD,
+            inferred_threshold=self.INFERRED_THRESHOLD,
+            sample_size=self.SAMPLE_SIZE,
+        )
 
     def _test_completeness_check(self, wiki_root: Path, result: TestResult):
         for category, config in self.EXPECTED_CATEGORIES.items():
