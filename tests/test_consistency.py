@@ -9,6 +9,7 @@ import re
 from pathlib import Path
 from tests.protocols import TestLayer, TestContext, TestResult, execute_layer
 from tests.helpers.wiki_link_parser import WikiLinkParser
+from tests.helpers.coupling_checker import CouplingChecker
 
 
 @pytest.mark.l2
@@ -20,11 +21,13 @@ class ConsistencyTests(TestLayer):
     def run(self, context: TestContext) -> TestResult:
         result = TestResult(layer="L2", passed=True)
         wiki_root = Path(context.wiki_root)
+        project_root = Path(context.project_root)
         
         self._test_index_completeness(wiki_root, result)
         self._test_confidence_labels(wiki_root, result)
         self._test_cross_ref_validity(wiki_root, result)
         self._test_no_circular_refs(wiki_root, result)
+        self._test_knowledge_coupling(wiki_root, project_root, result)
         
         return result
 
@@ -120,6 +123,27 @@ class ConsistencyTests(TestLayer):
             cycle = find_cycle(page, set(), [])
             if cycle:
                 result.add_info(f"Circular reference chain: {' -> '.join(cycle)}")
+
+    def _test_knowledge_coupling(self, wiki_root: Path, project_root: Path,
+                                 result: TestResult):
+        """检查知识点耦合关系"""
+        graphify_out = project_root / "graphify-out"
+        
+        checker = CouplingChecker(wiki_root, graphify_out)
+        issues, stats = checker.run_all_checks()
+        
+        for issue in issues:
+            if issue.severity == "ERROR":
+                result.add_error(f"[{issue.type}] {issue.message}")
+            elif issue.severity == "WARNING":
+                result.add_warning(f"[{issue.type}] {issue.message}")
+            else:
+                result.add_info(f"[{issue.type}] {issue.message}")
+        
+        result.add_info(
+            f"Coupling check: {stats['errors']} errors, "
+            f"{stats['warnings']} warnings, {stats['info']} info"
+        )
 
 
 class TestL2Consistency:
