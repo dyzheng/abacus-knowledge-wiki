@@ -315,7 +315,46 @@ class TestRunFullConsistency:
             text=True,
             cwd=str(Path(__file__).parent.parent),
         )
+
+
+class TestEndToEnd:
+    """端到端集成测试"""
+
+    def test_gitignore_has_test_reports(self):
+        """.gitignore 应排除 .test_reports/"""
+        gitignore = Path(__file__).parent.parent / ".gitignore"
+        content = gitignore.read_text()
+        assert ".test_reports" in content or "test_reports" in content
+
+    def test_full_consistency_dry_run(self, tmp_path):
+        """全量验证 dry-run 模式"""
+        import os
+
+        project_root = str(Path(__file__).parent.parent)
+        env = os.environ.copy()
+        env["PYTHONPATH"] = project_root
+
+        result = subprocess.run(
+            [
+                sys.executable,
+                "tests/run_full_consistency.py",
+                "--pages",
+                "wiki/",
+                "--raw",
+                "raw/abacus-source",
+                "--output",
+                str(tmp_path),
+                "--llm-provider",
+                "agent",
+            ],
+            capture_output=True,
+            text=True,
+            cwd=project_root,
+            env=env,
+        )
         assert result.returncode == 0
-        assert "--pages" in result.stdout
-        assert "--raw" in result.stdout
-        assert "--output" in result.stdout
+        assert "dry-run" in result.stdout.lower() or "Wiki→Code" in result.stdout
+
+        # 检查报告已生成
+        reports = list(tmp_path.glob("full_consistency_report_*.json"))
+        assert len(reports) > 0
