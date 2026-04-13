@@ -1,6 +1,9 @@
 import pytest
+import json
 from pathlib import Path
+from datetime import datetime
 from tests.helpers.wiki_source_matcher import WikiSourceMatcher
+from tests.helpers.consistency_report import ConsistencyReport, IssueDetail
 
 
 class TestWikiSourceMatcher:
@@ -145,3 +148,85 @@ class TestWikiSourceMatcher:
 
         result = matcher.match_wiki_to_source(fake_page, raw_root)
         assert len(result) <= matcher.MAX_MODULE_FILES * 2
+
+
+class TestConsistencyReport:
+    """一致性报告测试"""
+
+    def test_from_results_creates_report(self):
+        """从验证结果创建报告"""
+        results = [
+            {
+                "page": "wiki/page1.md",
+                "consistency_score": 8,
+                "confidence": "EXTRACTED",
+                "issues": [],
+            },
+            {
+                "page": "wiki/page2.md",
+                "consistency_score": 5,
+                "confidence": "INFERRED",
+                "issues": ["参数默认值不一致"],
+            },
+            {
+                "page": "wiki/page3.md",
+                "consistency_score": 0,
+                "confidence": "GUIDE",
+                "issues": [],
+            },
+        ]
+
+        report = ConsistencyReport.from_results(results)
+
+        assert report.summary["total"] == 3
+        assert report.summary["consistent"] == 1  # score >= 7
+        assert report.summary["inconsistent"] == 1  # score < 7
+        assert report.summary["unverifiable"] == 1  # score == 0
+        assert abs(report.summary["avg_score"] - 4.3) < 0.01
+        assert (
+            len(report.issues) == 2
+        )  # score < 7 的（包括 inconsistent 和 unverifiable）
+        assert report.issues[0].page == "wiki/page2.md"
+
+    def test_save_to_file_creates_markdown(self, tmp_path):
+        """保存 Markdown 报告"""
+        results = [
+            {
+                "page": "wiki/page1.md",
+                "consistency_score": 5,
+                "confidence": "EXTRACTED",
+                "issues": ["默认值错误"],
+            },
+        ]
+        report = ConsistencyReport.from_results(results)
+        report.raw_commit = "abc123"
+
+        md_path = report.save_to_file(tmp_path)
+
+        assert md_path.exists()
+        assert md_path.suffix == ".md"
+        content = md_path.read_text()
+        assert "Wiki→Code 全量一致性验证报告" in content
+        assert "abc123" in content
+        assert "默认值错误" in content
+
+    def test_save_json_creates_valid_json(self, tmp_path):
+        """保存 JSON 报告"""
+        results = [
+            {
+                "page": "wiki/page1.md",
+                "consistency_score": 5,
+                "confidence": "EXTRACTED",
+                "issues": ["默认值错误"],
+            },
+        ]
+        report = ConsistencyReport.from_results(results)
+
+        json_path = report.save_json(tmp_path)
+
+        assert json_path.exists()
+        assert json_path.suffix == ".json"
+        data = json.loads(json_path.read_text())
+        assert data["summary"]["total"] == 1
+        assert len(data["issues"]) == 1
+        assert data["issues"][0]["page"] == "wiki/page1.md"
