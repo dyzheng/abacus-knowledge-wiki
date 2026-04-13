@@ -20,7 +20,7 @@
 
 ## 相关文档
 
-- [[abacus-module-esolver]] - 电子求解器
+- [[extracted/modules/abacus-module-esolver]]] - 电子求解器
 - [[abacus-module-relax]] - 结构优化模块
 - [[abacus-module-md]] - 分子动力学模块
 

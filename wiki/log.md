@@ -106,9 +106,9 @@
 - `source/module_io/read_input_item_elec_stru.cpp` - nspin, mixing_beta, smearing
 
 **更新内容**:
-- [[mixing_beta]]: 添加源码级别的默认值规则（nspin=1→0.8, nspin=2/4→0.4）
+- [[extracted/parameters/mixing_beta]]]: 添加源码级别的默认值规则（nspin=1→0.8, nspin=2/4→0.4）
 - [[smearing]]: 添加完整可选值列表（gauss, gaussian, fd, fermi-dirac, fixed, mp, mp2, mp3, mv, cold）
-- [[nspin]]: 新建页面，包含自动设置规则和源码检查逻辑
+- [[extracted/parameters/nspin]]]: 新建页面，包含自动设置规则和源码检查逻辑
 
 **状态**: ✅ 完成
 
@@ -122,9 +122,9 @@
 - `source/module_io/read_input_item_relax.cpp` - 弛豫参数
 
 **新建页面**:
-- [[force_thr]]: 力收敛阈值（默认 0.0257 eV/Å）
-- [[relax_method]]: 结构优化方法（cg, bfgs, sd, cg_bfgs, bfgs_trad）
-- [[relax_nmax]]: 最大离子弛豫步数（默认 50）
+- [[extracted/parameters/force_thr]]]: 力收敛阈值（默认 0.0257 eV/Å）
+- [[extracted/parameters/relax_method]]]: 结构优化方法（cg, bfgs, sd, cg_bfgs, bfgs_trad）
+- [[extracted/parameters/relax_nmax]]]: 最大离子弛豫步数（默认 50）
 - [[abacus-source-read-input-item-elec-stru]]: 源码摘要
 
 **状态**: ✅ 完成
@@ -2156,3 +2156,35 @@ python3 tools/index_builder.py /root/projects/abacus-knowledge-wiki --verbose
 - **总Wiki页面**: 18页
 - **总大小**: 53.2KB
 - **章节覆盖**: 66/66 (100%)
+
+---
+
+## [2026-04-13 15:25] ingest | 新闻稿全文提取
+
+**操作**: 从126条新闻稿链接中提取全文内容
+**目标目录**: `raw/docs/news/`
+
+### 提取结果
+- **成功**: 112篇 (88.6%)
+- **失败**: 14篇 (11.4%) - 微信文章反爬/链接错误
+- **总大小**: 899.6KB (0.88MB)
+- **时间跨度**: 2021/09 至 2026/02
+
+### 内容分类
+| 类型 | 数量 |
+|------|------|
+| 版本更新 | ~40篇 |
+| 还能干这个（应用案例）| ~30篇 |
+| 安装教程 | 5篇 |
+| 会议/活动 | ~10篇 |
+| 研究进展/合作 | ~20篇 |
+| 其他 | ~7篇 |
+
+### 最大文件
+1. ABACUS 安装教程- Toolchain (2-Intel) - 35.5KB
+2. ABACUS 安装教程- Toolchain (5) - GPU (1) - 32.0KB
+3. 张林峰：重构世界，从原子开始 - 28.0KB
+4. ABACUS 安装教程- Toolchain (1-GNU) - 25.0KB
+5. ABACUS 还能干这个？为数百万度高温物质的DP 势提供训练数据 - 18.5KB
+
+**状态**: ✅ 完成 (112篇, 899.6KB)

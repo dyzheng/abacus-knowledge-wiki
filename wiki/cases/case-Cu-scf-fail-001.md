@@ -21,10 +21,18 @@
 ## 相关文档
 
 - [[Cu]] - 铜参数推荐
-- [[scf-not-converged]] - SCF 不收敛问题
+- [[cases/failures/scf-not-converged]]] - SCF 不收敛问题
 - [[smearing]] - 展宽参数
 
 ---
+
+## 来源
+
+> **置信度**: GUIDE
+> **分类**: 通用
+
+---
+
 
 *Created: 2026-04-13*
 *Status: placeholder*

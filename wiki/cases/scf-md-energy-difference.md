@@ -170,6 +170,13 @@ pelec->f_en.deband = pelec->cal_delta_eband(ucell);
 
 ---
 
+## 来源
+
+> **置信度**: INFERRED (0.8)
+
+---
+
+
 *Created: 2026-04-08*
 *Updated: 2026-04-08 14:09 - 补充 deband 与 rho_final 的关系*
 *Status: Final correct analysis*

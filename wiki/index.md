@@ -1,43 +1,69 @@
 # ABACUS 知识库索引
 
-> 知识库导航中心
+> 知识库导航中心 - 按可信度分层组织
 
 ---
 
-## 快速导航
+## 目录结构（按可信度）
 
-### 按类别浏览
-
-| 类别 | 路径 | 说明 | 数量 |
-|------|------|------|------|
-| **参数定义** | [[concepts/parameters/]] | INPUT 参数规则 | 11 |
-| **收敛标准** | [[concepts/convergence/]] | SCF/力收敛标准 | 0 |
-| **物理量状态** | [[concepts/physical-quantities/]] | 电荷密度等物理量的多态表示 | 1 |
-| **元素特性** | [[entities/elements/]] | 各元素参数推荐 | 4 |
-| **赝势** | [[entities/pseudopotentials/]] | 赝势选择指南 | 0 |
-| **计算类型** | [[entities/calculation-types/]] | SCF/relax/band 等 | 0 |
-| **最佳实践** | [[synthesis/]] | 材料计算最佳实践 | 23 |
-| **失败模式** | [[failures/]] | 常见失败及解决方案 | 2 |
-| **调试指南** | [[debugging/]] | MPI/GPU/段错误调试 | 2 |
-| **验证方案** | [[validation/]] | 数值正确性验证 | 1 |
-| **开发规范** | [[development/]] | 代码风格/测试/性能/P0实施 | 8 |
-| **LLM Wiki 合规** | [[synthesis/]] | LLM Wiki 架构分析 | 1 |
-| **源码模块** | [[sources/]] | 源码/论文摘要 | 28 |
-| **数据文件** | [[data/]] | 结构化数据（含 AST 提取） | 3 |
-| **Schema** | [[schema/]] | AGENTS.md + 模板 | 4 |
-| **Tools** | [[tools/]] | 编译/索引/Lint | 3 |
-| **案例/教程** | [[cases/]] | 表面计算/测试算例 | 8 |
+| 层级 | 目录 | 置信度 | 说明 | 数量 |
+|------|------|--------|------|------|
+| **EXTRACTED** | [[extracted/]] | 1.0 | AST 提取、源码确定 | 28 |
+| └── 模块 | [[extracted/modules/]] | 1.0 | 模块结构（module_cell 等） | 7 |
+| └── 参数 | [[extracted/parameters/]] | 1.0 | 参数定义（AST 提取） | 13 |
+| └── 源码引用 | [[extracted/source-refs/]] | 1.0 | 源码位置标注 | 8 |
+| **INFERRED** | [[inferred/]] | 0.7-0.9 | 推断分析、理论推导 | 59 |
+| └── DFPT 理论 | [[inferred/dfpt/]] | 0.8 | DFPT 理论推导 | 23 |
+| └── 公式推导 | [[inferred/formulas/]] | 0.9 | 能量公式等 | 1 |
+| └── 参数推断 | [[inferred/parameters/]] | 0.7 | 无 AST 的参数说明 | 3 |
+| └ 未验证 | [[inferred/unverified/]] | - | 待标注置信度 | 30 |
+| **GUIDES** | [[guides/]] | - | 用户指南、最佳实践 | 49 |
+| └── 用户指南 | [[guides/user/]] | - | 计算/建模/MD 指南 | 15 |
+| └── 开发指南 | [[guides/dev/]] | - | 编译/代码/测试规范 | 19 |
+| └── 分析指南 | [[guides/analysis/]] | - | 架构分析/FAQ | 12 |
+| └── 问题排查 | [[guides/troubleshooting/]] | - | SCF/力/MPI 调试 | 3 |
+| **CASES** | [[cases/]] | - | 计算案例、失败分析 | 13 |
+| └── 失败案例 | [[cases/failures/]] | - | SCF/力不收敛 | 3 |
+| **ENTITIES** | [[entities/]] | - | 实体数据 | 6 |
+| └── 元素 | [[entities/elements/]] | - | Fe/Cu/Si/O 参数推荐 | 4 |
+| **META** | [[meta/]] | - | 元数据 | 5 |
+| └── 数据 | [[meta/data/]] | - | AST 统计、依赖关系 | 3 |
 
 ---
 
-## 开发者手册 V0.2 提取
+## 核心参数（EXTRACTED）
 
-> 来源: `_ABACUS_Developer_V0p2.pdf` (435页, 北京大学, 2026年2月)
-> 提取日期: 2026-04-13
+| 参数 | 默认值 | 说明 |
+|------|--------|------|
+| [[extracted/parameters/ecutwfc]] | 50 Ry | 截断能 |
+| [[extracted/parameters/scf_nmax]] | 100 | SCF 最大迭代 |
+| [[extracted/parameters/mixing_beta]] | 0.7 | 混合参数 |
+| [[extracted/parameters/nspin]] | 1 | 自旋 |
+| [[extracted/parameters/kpoints]] | - | K 点网格 |
 
-### 概览
-| 页面 | 内容 |
+---
+
+## 核心模块（EXTRACTED）
+
+| 模块 | 说明 |
 |------|------|
+| [[extracted/modules/abacus-module-cell]] | 晶胞处理 |
+| [[extracted/modules/abacus-module-esolver]] | 电子求解器 |
+| [[extracted/modules/abacus-module-hamilt-lcao]] | LCAO 哈密顿量 |
+
+---
+
+## 常见问题（GUIDES）
+
+| 问题 | 解决方案 |
+|------|----------|
+| SCF 不收敛 | [[cases/failures/scf-not-converged]] |
+| 力不收敛 | [[cases/failures/force-not-converged]] |
+| MPI 调试 | [[guides/troubleshooting/mpi-debugging]] |
+
+---
+
+*Updated: 2026-04-13 - 目录重构：按可信度分层*
 | [[abacus-developer-guide-v02-overview]] | 文档概览、单位换算、基组选择、常见问题速查 |
 
 ### 编译指南
@@ -85,14 +111,14 @@
 |------|------|------|
 | **module_parameter** | 参数定义 | [[abacus-module-parameter]] |
 | **module_io** | 输入输出 | [[abacus-module-io]] |
-| **module_base** | 基础工具 | [[abacus-module-base]] |
-| **module_basis** | 基组 | [[abacus-module-basis]] |
-| **module_cell** | 晶胞处理 | [[abacus-module-cell]] |
-| **module_elecstate** | 电子态 | [[abacus-module-elecstate]] |
-| **module_esolver** | 电子求解器 | [[abacus-module-esolver]] |
-| **module_hamilt_general** | 通用哈密顿量 | [[abacus-module-hamilt-general]] |
+| **module_base** | 基础工具 | [[extracted/modules/abacus-module-base]]] |
+| **module_basis** | 基组 | [[extracted/modules/abacus-module-basis]]] |
+| **module_cell** | 晶胞处理 | [[extracted/modules/abacus-module-cell]]] |
+| **module_elecstate** | 电子态 | [[extracted/modules/abacus-module-elecstate]]] |
+| **module_esolver** | 电子求解器 | [[extracted/modules/abacus-module-esolver]]] |
+| **module_hamilt_general** | 通用哈密顿量 | [[extracted/modules/abacus-module-hamilt-general]]] |
 | **module_hamilt_pw** | PW 哈密顿量 | [[abacus-module-hamilt-pw]] |
-| **module_hamilt_lcao** | LCAO 哈密顿量 | [[abacus-module-hamilt-lcao]] |
+| **module_hamilt_lcao** | LCAO 哈密顿量 | [[extracted/modules/abacus-module-hamilt-lcao]]] |
 | **module_hsolver** | 哈密顿求解器 | [[abacus-module-hsolver]] |
 | **module_relax** | 结构优化 | [[abacus-module-relax]] |
 | **module_md** | 分子动力学 | [[abacus-module-md]] |
@@ -130,16 +156,16 @@
 
 | 参数 | 类型 | 范围 | 默认值 | 模块来源 |
 |------|------|------|--------|---------|
-| [[ecutwfc]] | Real | > 0 | 50(PW)/100(LCAO) | module_parameter |
-| [[scf_nmax]] | Integer | 1-1000+ | 100 | module_parameter |
-| [[mixing_beta]] | Real | 0-1 | 自动(见页面) | module_parameter |
-| [[nspin]] | Integer | 1,2,4 | 1 | module_parameter |
+| [[extracted/parameters/ecutwfc]]] | Real | > 0 | 50(PW)/100(LCAO) | module_parameter |
+| [[extracted/parameters/scf_nmax]]] | Integer | 1-1000+ | 100 | module_parameter |
+| [[extracted/parameters/mixing_beta]]] | Real | 0-1 | 自动(见页面) | module_parameter |
+| [[extracted/parameters/nspin]]] | Integer | 1,2,4 | 1 | module_parameter |
 | [[smearing_method]] | String | gauss/mp/mv/fd | gauss | module_parameter |
 | [[smearing_sigma]] | Real | 0.001-0.1 | 0.015 | module_parameter |
-| [[kpoints]] | Grid | - | 自动 | module_cell |
-| [[force_thr]] | Real | > 0 | 0.0257 eV/Å | module_parameter |
-| [[relax_method]] | String | cg/bfgs/sd | cg | module_parameter |
-| [[relax_nmax]] | Integer | > 0 | 50 | module_parameter |
+| [[extracted/parameters/kpoints]]] | Grid | - | 自动 | module_cell |
+| [[extracted/parameters/force_thr]]] | Real | > 0 | 0.0257 eV/Å | module_parameter |
+| [[extracted/parameters/relax_method]]] | String | cg/bfgs/sd | cg | module_parameter |
+| [[extracted/parameters/relax_nmax]]] | Integer | > 0 | 50 | module_parameter |
 
 ---
 
@@ -179,8 +205,8 @@
 
 | 失败模式 | 症状 | 常见原因 |
 |---------|------|---------|
-| [[scf-not-converged]] | SCF 迭代未收敛 | ecutwfc太低/mixing_beta太大 |
-| [[force-not-converged]] | 力未达收敛标准 | 结构不合理/阈值太严 |
+| [[cases/failures/scf-not-converged]]] | SCF 迭代未收敛 | ecutwfc太低/mixing_beta太大 |
+| [[cases/failures/force-not-converged]]] | 力未达收敛标准 | 结构不合理/阈值太严 |
 
 ---
 

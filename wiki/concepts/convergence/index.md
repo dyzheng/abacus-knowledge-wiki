@@ -6,18 +6,18 @@
 
 ## 相关参数
 
-- [[ecutwfc]] - 截断能
-- [[scf_nmax]] - SCF 最大迭代次数
-- [[mixing_beta]] - 混合参数
+- [[extracted/parameters/ecutwfc]]] - 截断能
+- [[extracted/parameters/scf_nmax]]] - SCF 最大迭代次数
+- [[extracted/parameters/mixing_beta]]] - 混合参数
 - [[smearing]] - 屜展方法
-- [[kpoints]] - K 点网格
+- [[extracted/parameters/kpoints]]] - K 点网格
 
 ---
 
 ## 收敛问题
 
-- [[scf-not-converged]] - SCF 不收敛
-- [[force-not-converged]] - 力不收敛
+- [[cases/failures/scf-not-converged]]] - SCF 不收敛
+- [[cases/failures/force-not-converged]]] - 力不收敛
 
 ---
 

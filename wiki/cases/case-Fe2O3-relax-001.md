@@ -24,9 +24,17 @@
 - [[Fe]] - 铁参数推荐
 - [[O]] - 氧参数推荐
 - [[metal-relax]] - 金属弛豫指南
-- [[scf-not-converged]] - SCF 不收敛问题
+- [[cases/failures/scf-not-converged]]] - SCF 不收敛问题
 
 ---
+
+## 来源
+
+> **置信度**: GUIDE
+> **分类**: 通用
+
+---
+
 
 *Created: 2026-04-13*
 *Status: placeholder*

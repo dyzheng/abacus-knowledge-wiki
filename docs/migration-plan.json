@@ -1,0 +1,950 @@
+[
+  {
+    "old": "cases/case-Cu-scf-fail-001.md",
+    "new": "cases/case-Cu-scf-fail-001.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "cases/case-Fe2O3-relax-001.md",
+    "new": "cases/case-Fe2O3-relax-001.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "cases/cell-orientation-developer-v02.md",
+    "new": "cases/cell-orientation-developer-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "failures/force-not-converged.md",
+    "new": "cases/failures/force-not-converged.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "failures/magnetic-moment-unstable.md",
+    "new": "cases/failures/magnetic-moment-unstable.md",
+    "confidence": "INFERRED",
+    "type": "other"
+  },
+  {
+    "old": "failures/scf-not-converged.md",
+    "new": "cases/failures/scf-not-converged.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "cases/force-anomaly-gaas-supercell-fft-grid.md",
+    "new": "cases/force-anomaly-gaas-supercell-fft-grid.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "cases/scf-md-energy-difference.md",
+    "new": "cases/scf-md-energy-difference.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "cases/surface-calculation-detail-developer-v02.md",
+    "new": "cases/surface-calculation-detail-developer-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "cases/surface-calculation-guide-developer-v02.md",
+    "new": "cases/surface-calculation-guide-developer-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "cases/test-examples-detail-developer-v02.md",
+    "new": "cases/test-examples-detail-developer-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "cases/test-examples-pw-developer-v02.md",
+    "new": "cases/test-examples-pw-developer-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "entities/elements/Cu.md",
+    "new": "entities/elements/Cu.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "entities/elements/Fe.md",
+    "new": "entities/elements/Fe.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "entities/elements/O.md",
+    "new": "entities/elements/O.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "entities/elements/Si.md",
+    "new": "entities/elements/Si.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-module-base.md",
+    "new": "extracted/modules/abacus-module-base.md",
+    "confidence": "EXTRACTED",
+    "type": "module"
+  },
+  {
+    "old": "sources/abacus-module-basis.md",
+    "new": "extracted/modules/abacus-module-basis.md",
+    "confidence": "EXTRACTED",
+    "type": "module"
+  },
+  {
+    "old": "sources/abacus-module-cell.md",
+    "new": "extracted/modules/abacus-module-cell.md",
+    "confidence": "EXTRACTED",
+    "type": "module"
+  },
+  {
+    "old": "sources/abacus-module-elecstate.md",
+    "new": "extracted/modules/abacus-module-elecstate.md",
+    "confidence": "EXTRACTED",
+    "type": "module"
+  },
+  {
+    "old": "sources/abacus-module-esolver.md",
+    "new": "extracted/modules/abacus-module-esolver.md",
+    "confidence": "EXTRACTED",
+    "type": "module"
+  },
+  {
+    "old": "sources/abacus-module-hamilt-general.md",
+    "new": "extracted/modules/abacus-module-hamilt-general.md",
+    "confidence": "EXTRACTED",
+    "type": "module"
+  },
+  {
+    "old": "sources/abacus-module-hamilt-lcao.md",
+    "new": "extracted/modules/abacus-module-hamilt-lcao.md",
+    "confidence": "EXTRACTED",
+    "type": "module"
+  },
+  {
+    "old": "parameters/auto-set-parameters-complete.md",
+    "new": "extracted/parameters/auto-set-parameters-complete.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "concepts/parameters/basis_type.md",
+    "new": "extracted/parameters/basis_type.md",
+    "confidence": "EXTRACTED",
+    "type": "other"
+  },
+  {
+    "old": "concepts/parameters/ecutrho.md",
+    "new": "extracted/parameters/ecutrho.md",
+    "confidence": "EXTRACTED",
+    "type": "other"
+  },
+  {
+    "old": "concepts/parameters/ecutwfc.md",
+    "new": "extracted/parameters/ecutwfc.md",
+    "confidence": "EXTRACTED",
+    "type": "other"
+  },
+  {
+    "old": "concepts/parameters/force_thr.md",
+    "new": "extracted/parameters/force_thr.md",
+    "confidence": "EXTRACTED",
+    "type": "formula"
+  },
+  {
+    "old": "concepts/parameters/kpoints.md",
+    "new": "extracted/parameters/kpoints.md",
+    "confidence": "EXTRACTED",
+    "type": "other"
+  },
+  {
+    "old": "concepts/parameters/ks_solver.md",
+    "new": "extracted/parameters/ks_solver.md",
+    "confidence": "EXTRACTED",
+    "type": "other"
+  },
+  {
+    "old": "concepts/parameters/mixing_beta.md",
+    "new": "extracted/parameters/mixing_beta.md",
+    "confidence": "EXTRACTED",
+    "type": "other"
+  },
+  {
+    "old": "concepts/parameters/nspin.md",
+    "new": "extracted/parameters/nspin.md",
+    "confidence": "EXTRACTED",
+    "type": "other"
+  },
+  {
+    "old": "concepts/parameters/relax_method.md",
+    "new": "extracted/parameters/relax_method.md",
+    "confidence": "EXTRACTED",
+    "type": "other"
+  },
+  {
+    "old": "concepts/parameters/relax_nmax.md",
+    "new": "extracted/parameters/relax_nmax.md",
+    "confidence": "EXTRACTED",
+    "type": "other"
+  },
+  {
+    "old": "concepts/parameters/scf_nmax.md",
+    "new": "extracted/parameters/scf_nmax.md",
+    "confidence": "EXTRACTED",
+    "type": "other"
+  },
+  {
+    "old": "parameters/symmetry.md",
+    "new": "extracted/parameters/symmetry.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-module-charge-extrap.md",
+    "new": "extracted/source-refs/abacus-module-charge-extrap.md",
+    "confidence": "EXTRACTED",
+    "type": "formula"
+  },
+  {
+    "old": "sources/abacus-module-elecstate-deep.md",
+    "new": "extracted/source-refs/abacus-module-elecstate-deep.md",
+    "confidence": "EXTRACTED",
+    "type": "deep-analysis"
+  },
+  {
+    "old": "sources/abacus-module-esolver-deep.md",
+    "new": "extracted/source-refs/abacus-module-esolver-deep.md",
+    "confidence": "EXTRACTED",
+    "type": "deep-analysis"
+  },
+  {
+    "old": "sources/abacus-module-gint-deep.md",
+    "new": "extracted/source-refs/abacus-module-gint-deep.md",
+    "confidence": "EXTRACTED",
+    "type": "deep-analysis"
+  },
+  {
+    "old": "sources/abacus-module-hamilt-lcao-deep-v2.md",
+    "new": "extracted/source-refs/abacus-module-hamilt-lcao-deep-v2.md",
+    "confidence": "EXTRACTED",
+    "type": "deep-analysis"
+  },
+  {
+    "old": "sources/abacus-module-hamilt-lcao-deep.md",
+    "new": "extracted/source-refs/abacus-module-hamilt-lcao-deep.md",
+    "confidence": "EXTRACTED",
+    "type": "deep-analysis"
+  },
+  {
+    "old": "sources/abacus-source-input-parameter-h.md",
+    "new": "extracted/source-refs/abacus-source-input-parameter-h.md",
+    "confidence": "EXTRACTED",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-source-read-input-item-relax.md",
+    "new": "extracted/source-refs/abacus-source-read-input-item-relax.md",
+    "confidence": "EXTRACTED",
+    "type": "other"
+  },
+  {
+    "old": "synthesis/architecture-analysis.md",
+    "new": "guides/analysis/architecture-analysis.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "synthesis/build-options-test-coverage.md",
+    "new": "guides/analysis/build-options-test-coverage.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "synthesis/ci-workflow-compile-overview.md",
+    "new": "guides/analysis/ci-workflow-compile-overview.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "synthesis/compile-branch-domestic.md",
+    "new": "guides/analysis/compile-branch-domestic.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "synthesis/compile-branch-gpu.md",
+    "new": "guides/analysis/compile-branch-gpu.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "synthesis/compile-branch-libri.md",
+    "new": "guides/analysis/compile-branch-libri.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "synthesis/compile-branch-libxc.md",
+    "new": "guides/analysis/compile-branch-libxc.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "synthesis/compile-branch-mpi.md",
+    "new": "guides/analysis/compile-branch-mpi.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "synthesis/compile-details-developer-v02.md",
+    "new": "guides/analysis/compile-details-developer-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "synthesis/development-standards-developer-v02.md",
+    "new": "guides/analysis/development-standards-developer-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "synthesis/dftu-faq.md",
+    "new": "guides/analysis/dftu-faq.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "synthesis/llm-wiki-compliance-analysis.md",
+    "new": "guides/analysis/llm-wiki-compliance-analysis.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "synthesis/module-guide-developer-v02.md",
+    "new": "guides/analysis/module-guide-developer-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "module"
+  },
+  {
+    "old": "synthesis/optimization-guide.md",
+    "new": "guides/analysis/optimization-guide.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "synthesis/physical-properties-io-guide.md",
+    "new": "guides/analysis/physical-properties-io-guide.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "synthesis/ai-assisted-guide-developer-v02.md",
+    "new": "guides/dev/ai-assisted-guide-developer-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "development/algorithm-design-patterns.md",
+    "new": "guides/dev/algorithm-design-patterns.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "synthesis/code-check-gpu.md",
+    "new": "guides/dev/checklists/code-check-gpu.md",
+    "confidence": "UNKNOWN",
+    "type": "checklist"
+  },
+  {
+    "old": "synthesis/code-check-libri.md",
+    "new": "guides/dev/checklists/code-check-libri.md",
+    "confidence": "UNKNOWN",
+    "type": "checklist"
+  },
+  {
+    "old": "synthesis/code-check-libxc.md",
+    "new": "guides/dev/checklists/code-check-libxc.md",
+    "confidence": "UNKNOWN",
+    "type": "checklist"
+  },
+  {
+    "old": "synthesis/code-check-mpi.md",
+    "new": "guides/dev/checklists/code-check-mpi.md",
+    "confidence": "UNKNOWN",
+    "type": "checklist"
+  },
+  {
+    "old": "synthesis/debug-hamilt-lcao-checklist.md",
+    "new": "guides/dev/checklists/debug-hamilt-lcao-checklist.md",
+    "confidence": "UNKNOWN",
+    "type": "checklist"
+  },
+  {
+    "old": "synthesis/code-level-optimization.md",
+    "new": "guides/dev/code-level-optimization.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "synthesis/code-style-guide.md",
+    "new": "guides/dev/code-style-guide.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "development/coding-standards.md",
+    "new": "guides/dev/coding-standards.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "synthesis/compile-dcu-amd-developer-v02.md",
+    "new": "guides/dev/compile-dcu-amd-developer-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "synthesis/compile-guide-developer-v02.md",
+    "new": "guides/dev/compile-guide-developer-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "synthesis/dft-calculation-guide-developer-v02.md",
+    "new": "guides/dev/dft-calculation-guide-developer-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "development/documentation-standards.md",
+    "new": "guides/dev/documentation-standards.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "development/integration-testing-guide.md",
+    "new": "guides/dev/integration-testing-guide.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "synthesis/modeling-guide-developer-v02.md",
+    "new": "guides/dev/modeling-guide-developer-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "synthesis/molecular-dynamics-guide-developer-v02.md",
+    "new": "guides/dev/molecular-dynamics-guide-developer-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "development/p0-graphify-implementation.md",
+    "new": "guides/dev/p0-graphify-implementation.md",
+    "confidence": "EXTRACTED",
+    "type": "other"
+  },
+  {
+    "old": "development/p1-ast-integration.md",
+    "new": "guides/dev/p1-ast-integration.md",
+    "confidence": "EXTRACTED",
+    "type": "other"
+  },
+  {
+    "old": "development/performance-testing-framework.md",
+    "new": "guides/dev/performance-testing-framework.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "development/physical-quantity-polymorphism-implementation.md",
+    "new": "guides/dev/physical-quantity-polymorphism-implementation.md",
+    "confidence": "EXTRACTED",
+    "type": "other"
+  },
+  {
+    "old": "synthesis/post-processing-detail-developer-v02.md",
+    "new": "guides/dev/post-processing-detail-developer-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "synthesis/post-processing-guide-developer-v02.md",
+    "new": "guides/dev/post-processing-guide-developer-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "synthesis/special-features-guide-developer-v02.md",
+    "new": "guides/dev/special-features-guide-developer-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "development/unit-testing-guide.md",
+    "new": "guides/dev/unit-testing-guide.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "validation/numerical-validation-framework.md",
+    "new": "guides/dev/validation/numerical-validation-framework.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "dfpt/dfpt-debugging.md",
+    "new": "guides/troubleshooting/dfpt/dfpt-debugging.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "debugging/gpu-debugging.md",
+    "new": "guides/troubleshooting/gpu-debugging.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "debugging/mpi-debugging.md",
+    "new": "guides/troubleshooting/mpi-debugging.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "synthesis/magnetic-materials.md",
+    "new": "guides/user/magnetic-materials.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "synthesis/metal-relax.md",
+    "new": "guides/user/metal-relax.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "synthesis/testing-hamilt-lcao.md",
+    "new": "guides/user/testing-hamilt-lcao.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "dfpt/abacus-dfpt-code-reuse.md",
+    "new": "inferred/dfpt/abacus-dfpt-code-reuse.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "dfpt/berry-phase-polarization.md",
+    "new": "inferred/dfpt/berry-phase-polarization.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "dfpt/born-charge-dielectric.md",
+    "new": "inferred/dfpt/born-charge-dielectric.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "dfpt/coverage-evaluation.md",
+    "new": "inferred/dfpt/coverage-evaluation.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "dfpt/dfpt-engineering.md",
+    "new": "inferred/dfpt/dfpt-engineering.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "dfpt/dfpt-testing-plan.md",
+    "new": "inferred/dfpt/dfpt-testing-plan.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "dfpt/dfpt-theory-basics.md",
+    "new": "inferred/dfpt/dfpt-theory-basics.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "dfpt/dynamical-matrix.md",
+    "new": "inferred/dfpt/dynamical-matrix.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "dfpt/hcontainer-complex-type-issue.md",
+    "new": "inferred/dfpt/hcontainer-complex-type-issue.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "dfpt/hcontainer-hamilt-refactoring-debate.md",
+    "new": "inferred/dfpt/hcontainer-hamilt-refactoring-debate.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "dfpt/low-dimensional-systems.md",
+    "new": "inferred/dfpt/low-dimensional-systems.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "dfpt/magnetic-systems.md",
+    "new": "inferred/dfpt/magnetic-systems.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "dfpt/metallic-systems.md",
+    "new": "inferred/dfpt/metallic-systems.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "dfpt/nonlocal-response.md",
+    "new": "inferred/dfpt/nonlocal-response.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "dfpt/phonon-dispersion.md",
+    "new": "inferred/dfpt/phonon-dispersion.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "dfpt/phonon-dos.md",
+    "new": "inferred/dfpt/phonon-dos.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "dfpt/phonon-theory.md",
+    "new": "inferred/dfpt/phonon-theory.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "dfpt/piezoelectric-tensor.md",
+    "new": "inferred/dfpt/piezoelectric-tensor.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "dfpt/response-charge-density.md",
+    "new": "inferred/dfpt/response-charge-density.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "dfpt/scf-linear-response.md",
+    "new": "inferred/dfpt/scf-linear-response.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "dfpt/sternheimer-solver.md",
+    "new": "inferred/dfpt/sternheimer-solver.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "dfpt/tr-complex-feasibility-analysis.md",
+    "new": "inferred/dfpt/tr-complex-feasibility-analysis.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "dfpt/uspp-paw-dfpt.md",
+    "new": "inferred/dfpt/uspp-paw-dfpt.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "sources/abacus-energy-formula.md",
+    "new": "inferred/formulas/abacus-energy-formula.md",
+    "confidence": "INFERRED",
+    "type": "formula"
+  },
+  {
+    "old": "concepts/parameters/lcao-params.md",
+    "new": "inferred/parameters/lcao-params.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "concepts/parameters/relax_cg_thr.md",
+    "new": "inferred/parameters/relax_cg_thr.md",
+    "confidence": "INFERRED",
+    "type": "other"
+  },
+  {
+    "old": "concepts/parameters/smearing.md",
+    "new": "inferred/parameters/smearing.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-cg-solver.md",
+    "new": "inferred/source-analysis/abacus-cg-solver.md",
+    "confidence": "INFERRED",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-source-LCAO-init-basis.md",
+    "new": "inferred/source-analysis/abacus-source-LCAO-init-basis.md",
+    "confidence": "INFERRED",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-developer-guide-v02-overview.md",
+    "new": "inferred/unverified/abacus-developer-guide-v02-overview.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "sources/abacus-dfpt-dielectric.md",
+    "new": "inferred/unverified/abacus-dfpt-dielectric.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-dfpt-phonon.md",
+    "new": "inferred/unverified/abacus-dfpt-phonon.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-dfpt-sternheimer.md",
+    "new": "inferred/unverified/abacus-dfpt-sternheimer.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-docs-input-main.md",
+    "new": "inferred/unverified/abacus-docs-input-main.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-esolver-ks-lcao.md",
+    "new": "inferred/unverified/abacus-esolver-ks-lcao.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-module-hamilt-pw.md",
+    "new": "inferred/unverified/abacus-module-hamilt-pw.md",
+    "confidence": "UNKNOWN",
+    "type": "module"
+  },
+  {
+    "old": "sources/abacus-module-hcontainer-deep.md",
+    "new": "inferred/unverified/abacus-module-hcontainer-deep.md",
+    "confidence": "UNKNOWN",
+    "type": "deep-analysis"
+  },
+  {
+    "old": "sources/abacus-module-hsolver-deep.md",
+    "new": "inferred/unverified/abacus-module-hsolver-deep.md",
+    "confidence": "UNKNOWN",
+    "type": "deep-analysis"
+  },
+  {
+    "old": "sources/abacus-module-hsolver.md",
+    "new": "inferred/unverified/abacus-module-hsolver.md",
+    "confidence": "UNKNOWN",
+    "type": "module"
+  },
+  {
+    "old": "sources/abacus-module-io.md",
+    "new": "inferred/unverified/abacus-module-io.md",
+    "confidence": "UNKNOWN",
+    "type": "module"
+  },
+  {
+    "old": "sources/abacus-module-lr.md",
+    "new": "inferred/unverified/abacus-module-lr.md",
+    "confidence": "UNKNOWN",
+    "type": "module"
+  },
+  {
+    "old": "sources/abacus-module-md.md",
+    "new": "inferred/unverified/abacus-module-md.md",
+    "confidence": "UNKNOWN",
+    "type": "module"
+  },
+  {
+    "old": "sources/abacus-module-nao-deep.md",
+    "new": "inferred/unverified/abacus-module-nao-deep.md",
+    "confidence": "UNKNOWN",
+    "type": "deep-analysis"
+  },
+  {
+    "old": "sources/abacus-module-parameter.md",
+    "new": "inferred/unverified/abacus-module-parameter.md",
+    "confidence": "UNKNOWN",
+    "type": "module"
+  },
+  {
+    "old": "sources/abacus-module-psi.md",
+    "new": "inferred/unverified/abacus-module-psi.md",
+    "confidence": "UNKNOWN",
+    "type": "module"
+  },
+  {
+    "old": "sources/abacus-module-relax.md",
+    "new": "inferred/unverified/abacus-module-relax.md",
+    "confidence": "UNKNOWN",
+    "type": "module"
+  },
+  {
+    "old": "sources/abacus-module-ri.md",
+    "new": "inferred/unverified/abacus-module-ri.md",
+    "confidence": "UNKNOWN",
+    "type": "module"
+  },
+  {
+    "old": "sources/abacus-news-releases-v02.md",
+    "new": "inferred/unverified/abacus-news-releases-v02.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-potential-xc-energy.md",
+    "new": "inferred/unverified/abacus-potential-xc-energy.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "sources/abacus-pw-force-stress-architecture-debate.md",
+    "new": "inferred/unverified/abacus-pw-force-stress-architecture-debate.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "sources/abacus-pw-hamiltonian-architecture.md",
+    "new": "inferred/unverified/abacus-pw-hamiltonian-architecture.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-pw-heterogeneous.md",
+    "new": "inferred/unverified/abacus-pw-heterogeneous.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-pw-operator-deltaspin.md",
+    "new": "inferred/unverified/abacus-pw-operator-deltaspin.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-pw-operator-dftu.md",
+    "new": "inferred/unverified/abacus-pw-operator-dftu.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-pw-operator-ekinetic.md",
+    "new": "inferred/unverified/abacus-pw-operator-ekinetic.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "sources/abacus-pw-operator-nonlocal.md",
+    "new": "inferred/unverified/abacus-pw-operator-nonlocal.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "sources/abacus-pw-operator-veff.md",
+    "new": "inferred/unverified/abacus-pw-operator-veff.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "sources/abacus-pw-operator-velocity.md",
+    "new": "inferred/unverified/abacus-pw-operator-velocity.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-source-modules.md",
+    "new": "inferred/unverified/abacus-source-modules.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-source-read-input-item-elec-stru.md",
+    "new": "inferred/unverified/abacus-source-read-input-item-elec-stru.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "sources/abacus-tddft-lcao-implementation.md",
+    "new": "inferred/unverified/abacus-tddft-lcao-implementation.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "development-workflow-coverage-analysis.md",
+    "new": "meta/analysis/development-workflow.md",
+    "confidence": "UNKNOWN",
+    "type": "guide"
+  },
+  {
+    "old": "data/ast-extraction-summary.md",
+    "new": "meta/data/ast-extraction-summary.md",
+    "confidence": "EXTRACTED",
+    "type": "other"
+  },
+  {
+    "old": "data/layered-documents-plan.md",
+    "new": "meta/data/layered-documents-plan.md",
+    "confidence": "UNKNOWN",
+    "type": "other"
+  },
+  {
+    "old": "data/parameter-module-dependency.md",
+    "new": "meta/data/parameter-module-dependency.md",
+    "confidence": "EXTRACTED",
+    "type": "module"
+  },
+  {
+    "old": "knowledge-map.md",
+    "new": "meta/knowledge-map.md",
+    "confidence": "UNKNOWN",
+    "type": "formula"
+  },
+  {
+    "old": "concepts/physical-quantities/charge-density-states.md",
+    "new": "unclassified/charge-density-states.md",
+    "confidence": "EXTRACTED",
+    "type": "other"
+  }
+]

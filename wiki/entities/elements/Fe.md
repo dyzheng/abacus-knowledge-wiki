@@ -95,7 +95,7 @@ ecutwfc          100
 
 ## 常见失败模式
 
-- [[scf-not-converged]]: 磁性体系收敛困难
+- [[cases/failures/scf-not-converged]]]: 磁性体系收敛困难
 - [[magnetic-moment-unstable]]: 磁矩不稳定
 
 ---
@@ -135,6 +135,14 @@ ecutwfc          100
 - 实际计算经验
 
 ---
+
+## 来源
+
+> **置信度**: GUIDE
+> **分类**: 通用
+
+---
+
 
 *Created: 2026-04-06*
 *Sources: 3*

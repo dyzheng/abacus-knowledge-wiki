@@ -212,6 +212,13 @@ print(is_symmetry_friendly(243))  # {2: False, 4: False, 3: True} ← 问题！
 
 ---
 
+## 来源
+
+> **置信度**: EXTRACTED (1.0)
+
+---
+
+
 *Created: 2026-04-09*
 *Case ID: force-anomaly-gaas-supercell-5x5x5*
 *Root Cause: FFT grid incompatible with point group symmetry*
