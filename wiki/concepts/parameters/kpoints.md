@@ -103,6 +103,13 @@ gamma_only = true
 
 ## 来源
 
+### AST 源码追溯（EXTRACTED, 1.0）
+
+- **参数定义**: `module_parameter/input_parameter.h`（AST 提取）
+- **参数使用**: `module_cell/klist.cpp`（AST 提取）
+
+### 文档来源
+
 - [[abacus-module-cell]] - K 点模块
 - [[abacus-docs-input-main]] - 官方文档
 

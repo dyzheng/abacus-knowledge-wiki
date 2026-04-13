@@ -105,5 +105,22 @@ K 点网格 = 2π / (kspacing × 晶格常数)
 
 ---
 
+## 来源
+
+### 源码位置
+
+- 主目录: `source/module_cell/`
+- 关键文件:
+  - `unitcell.h/cpp` - 晶胞定义
+  - `atom_arrange.h/cpp` - 原子排列
+  - `symmetry.h/cpp` - 对称性分析
+  - `klist.h/cpp` - K 点列表
+
+### AST 数据
+
+- `graphify-out/module_cell_ast.json` (EXTRACTED)
+
+---
+
 *Created: 2026-04-06*
 *Source: abacus-develop/source/module_cell/*

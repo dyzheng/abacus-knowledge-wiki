@@ -124,4 +124,21 @@ module_hamilt_pw / module_hamilt_lcao
 
 ---
 
+## 来源
+
+### 源码位置
+
+> **注意**: Wiki 中 `module_hamilt_general` 对应源码 `source_hamilt`
+
+- 主目录: `source/source_hamilt/module_hamilt_general/` 或 `source/module_hamilt_general/`
+- 关键文件:
+  - `xc.h/cpp` - 交换相关泛函
+  - `vdw.h/cpp` - 范德华修正
+
+### AST 数据
+
+- `graphify-out/source_hamilt_ast.json` (EXTRACTED)
+
+---
+
 *Created: 2026-04-06*

@@ -2061,3 +2061,98 @@ python3 tools/index_builder.py /root/projects/abacus-knowledge-wiki --verbose
 ```
 
 **状态**: ✅ 完成
+
+---
+
+## [2026-04-13 14:42] ingest | ABACUS 开发者手册 V0.2 (435页PDF)
+
+**操作**: 视觉阅读 `_ABACUS_Developer_V0p2.pdf` (435页, 北京大学, 2026年2月)
+**PDF 路径**: `raw/docs/_ABACUS_Developer_V0p2.pdf`
+**全文提取**: `raw/docs/_ABACUS_Developer_V0p2_full.txt` (1.0MB)
+
+### 提取的 Wiki 页面 (11页)
+
+| 页面路径 | 内容 | 来源页码 |
+|---------|------|---------|
+| `sources/abacus-developer-guide-v02-overview.md` | 文档概览、单位换算、常见问题 | Ch1, pp.4-17 |
+| `synthesis/compile-guide-developer-v02.md` | 编译指南汇总(GCC/Intel/Nvidia/超算) | Ch2.1, pp.18-90 |
+| `synthesis/modeling-guide-developer-v02.md` | 建模与赝势(STRU/NAO/晶胞优化) | Ch2.2, pp.81-137 |
+| `synthesis/dft-calculation-guide-developer-v02.md` | KS-DFT计算(平面波/杂化泛函/收敛性) | Ch2.3, pp.141-163 |
+| `synthesis/molecular-dynamics-guide-developer-v02.md` | 分子动力学(NVT/NPT/DeePMD/DPA-3) | Ch2.4, pp.164-179 |
+| `synthesis/ai-assisted-guide-developer-v02.md` | AI辅助(DPGEN/DeePKS-ES/案例) | Ch2.5, pp.180-204 |
+| `synthesis/special-features-guide-developer-v02.md` | 特色功能(随机波函数/TDDFT/OFDFT/溶剂) | Ch2.6, pp.205-222 |
+| `synthesis/post-processing-guide-developer-v02.md` | 后处理(DOS/ELF/Bader/声子/热导/Wannier) | Ch2.7, pp.223-293 |
+| `cases/surface-calculation-guide-developer-v02.md` | 表面计算(功函数/偶极修正/吸附能/电场) | Ch3.1, pp.291-314 |
+| `cases/test-examples-pw-developer-v02.md` | 10个典型算例 | Ch4.1, pp.312-327 |
+| `synthesis/development-standards-developer-v02.md` | 开发规范(C++规范/Doxygen/格式化/异构) | Ch5.1, pp.328-385 |
+| `synthesis/module-guide-developer-v02.md` | 模块介绍(ESolver/HSolver/FFT/Pyabacus) | Ch5.2-5.3, pp.386-434 |
+
+### 文档结构映射
+
+```
+第1章 介绍          pp.4-17    → sources/abacus-developer-guide-v02-overview.md
+第2章 用户          pp.18-293
+  2.1 编译          pp.18-90   → synthesis/compile-guide-developer-v02.md
+  2.2 建模          pp.81-137  → synthesis/modeling-guide-developer-v02.md
+  2.3 KS-DFT       pp.141-163 → synthesis/dft-calculation-guide-developer-v02.md
+  2.4 分子动力学     pp.164-179 → synthesis/molecular-dynamics-guide-developer-v02.md
+  2.5 AI辅助功能    pp.180-204 → synthesis/ai-assisted-guide-developer-v02.md
+  2.6 特色功能      pp.205-222 → synthesis/special-features-guide-developer-v02.md
+  2.7 后处理        pp.223-293 → synthesis/post-processing-guide-developer-v02.md
+第3章 教程(表面计算) pp.294-314 → cases/surface-calculation-guide-developer-v02.md
+第4章 测试          pp.315-327 → cases/test-examples-pw-developer-v02.md
+第5章 开发          pp.328-434
+  5.1 基础规范      pp.328-385 → synthesis/development-standards-developer-v02.md
+  5.2-5.3 模块介绍  pp.386-434 → synthesis/module-guide-developer-v02.md
+```
+
+**状态**: ✅ 完成 (11页, 23.4KB)
+
+---
+
+## [2026-04-13 15:07] ingest | 开发者手册 V0.2 补充提取
+
+**操作**: 补充提取缺失内容 (新闻稿、编译详细步骤、晶胞优化案例)
+
+### 新增 Wiki 页面 (3页)
+
+| 页面路径 | 内容 | 来源页码 |
+|---------|------|---------|
+| `sources/abacus-news-releases-v02.md` | 新闻稿完整列表 (126条) | Ch1.2, pp.5-16 |
+| `synthesis/compile-details-developer-v02.md` | 编译详细步骤(GCC/Intel/Toolchain/GPU/超算) | Ch2.1, pp.15-90 |
+| `cases/cell-orientation-developer-v02.md` | 晶胞朝向优化案例(碳纳米管/氮化硼/铜CO) | Ch2.2.3-5, pp.95-117 |
+
+### 更新内容
+- 提取 126 条公众号新闻稿（标题/链接/时间/作者）
+- 补充 9 种编译方式的详细步骤
+- 提取 3 个晶胞朝向优化案例
+
+**状态**: ✅ 完成 (3页, ~22KB)
+
+---
+
+## [2026-04-13 15:13] ingest | 开发者手册 V0.2 第二批补充提取
+
+**操作**: 补充提取剩余缺失内容 (DCU编译、测试算例详细、后处理详细、表面计算详细)
+
+### 新增 Wiki 页面 (4页)
+
+| 页面路径 | 内容 | 来源页码 |
+|---------|------|---------|
+| `synthesis/compile-dcu-amd-developer-v02.md` | 曙光DCU/AMD编译 + -i/--info功能 | Ch2.1.10-11, pp.79-83 |
+| `cases/test-examples-detail-developer-v02.md` | 10个测试算例详细说明 | Ch4.1.1, pp.312-327 |
+| `synthesis/post-processing-detail-developer-v02.md` | 后处理工具详细步骤 (DOS/ELF/Bader/声子/热导/Wannier/Candela) | Ch2.7, pp.223-293 |
+| `cases/surface-calculation-detail-developer-v02.md` | 表面计算详细参数 (功函数/偶极修正/吸附能/电场/补偿电荷) | Ch3.1, pp.291-314 |
+
+### 更新内容
+- 曙光DCU/AMD编译指南
+- 10个测试算例详细说明
+- 10个后处理工具的详细操作步骤和参数
+- 6个表面计算案例的详细参数和公式
+
+**状态**: ✅ 完成 (4页, ~7KB)
+
+### 总体统计
+- **总Wiki页面**: 18页
+- **总大小**: 53.2KB
+- **章节覆盖**: 66/66 (100%)

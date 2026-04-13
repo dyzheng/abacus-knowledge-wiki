@@ -132,4 +132,21 @@ class Matrix {
 
 ---
 
+## 来源
+
+### 源码位置
+
+- 主目录: `source/module_base/`
+- 关键文件:
+  - `matrix.h/cpp` - 矩阵操作
+  - `timer.h/cpp` - 计时器
+  - `memory.h/cpp` - 内存管理
+  - `math_sphbes.h/cpp` - 球 Bessel 函数
+
+### AST 数据
+
+- `graphify-out/module_base_ast.json` (EXTRACTED)
+
+---
+
 *Created: 2026-04-06*

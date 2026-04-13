@@ -407,6 +407,29 @@ module_hamilt_lcao
 
 ---
 
+## 来源
+
+### 源码位置
+
+> **注意**: `module_gint` 是 `module_hamilt_lcao` 的子模块
+
+- 主目录: `source/module_hamilt_lcao/module_gint/` 或 `source/source_lcao/module_gint/`
+- 关键文件:
+  - `gint.h/cpp` - 基类和统一接口
+  - `gint_gamma.h` - Gamma-only 版本
+  - `gint_k.h` - Multi-k 版本
+  - `grid_technique.h/cpp` - 网格技术
+
+### AST 数据
+
+- `graphify-out/source_lcao_ast.json` (EXTRACTED)
+
+### 推断依据
+
+- 数学公式和算法来自源码注释 (INFERRED, 0.9)
+
+---
+
 *Created: 2026-04-07*
 *Depth: Grid integration algorithm*
 *Sources: ABACUS source code*

@@ -432,6 +432,28 @@ ESolver_KS::after_scf()
 
 ---
 
+## 来源
+
+### 源码位置
+
+> **注意**: Wiki 中 `module_esolver` 对应源码 `source_esolver`
+
+- 主目录: `source/source_esolver/` 或 `source/module_esolver/`
+- 关键文件:
+  - `esolver_ks.h/cpp` - KS 求解器基类和 SCF 循环
+  - `esolver_ks_lcao.h/cpp` - LCAO 求解器
+  - `lcao_before_scf.cpp` - before_scf 实现
+
+### AST 数据
+
+- `graphify-out/source_esolver_ast.json` (EXTRACTED)
+
+### 推断依据
+
+- 流程图和公式来自源码注释 (INFERRED, 0.9)
+
+---
+
 *Created: 2026-04-07*
 *Depth: SCF loop analysis*
 *Sources: ABACUS source code*

@@ -339,6 +339,28 @@ this->getOperator()->add(my_op);
 
 ---
 
+## 来源
+
+### 源码位置
+
+> **注意**: Wiki 中 `module_hamilt_lcao` 对应源码 `source_lcao`
+
+- 主目录: `source/source_lcao/` 或 `source/module_hamilt_lcao/`
+- 关键文件:
+  - `hamilt_lcaodft/operator_lcao/` - 各 Operator 实现
+  - `hamilt_lcaodft/hamilt_lcao.cpp` - H(R) → H(k) 变换
+  - `module_hcontainer/` - 矩阵存储
+
+### AST 数据
+
+- `graphify-out/source_lcao_ast.json` (EXTRACTED)
+
+### 推断依据
+
+- 数学公式和源码位置标注来自代码注释和函数定义 (INFERRED, 0.9)
+
+---
+
 *Created: 2026-04-07*
 *Depth: Mathematical and physical analysis*
 *Sources: ABACUS source code with line references*

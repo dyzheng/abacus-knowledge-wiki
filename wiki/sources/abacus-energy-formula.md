@@ -206,6 +206,28 @@ pelec->f_en.deband = pelec->cal_delta_eband(ucell);
 
 ---
 
+## 来源
+
+### 源码位置
+
+> 本文是综合分析文档，整合多个模块的能量计算公式
+
+- 相关模块:
+  - `source/module_esolver/` - 能量计算入口
+  - `source/module_elecstate/` - 电荷密度和能量计算
+  - `source/source_hamilt/` - 哈密顿量相关
+
+- 关键文件:
+  - `fp_energy.cpp` - 能量公式汇总
+  - `elecstate_energy.cpp` - deband 计算
+  - `pot_xc.cpp` - E_xc 计算
+
+### 推断依据
+
+- 源码位置标注来自代码注释和函数定义 (INFERRED, 0.9)
+
+---
+
 *Created: 2026-04-08*
 *Purpose: Document energy calculation formulas discovered during debugging*
 *Key finding: deband uses rho after Symmetry_rho, not rho_out*

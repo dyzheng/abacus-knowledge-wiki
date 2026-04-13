@@ -136,4 +136,21 @@ bx, by, bz = 2  # 网格划分
 
 ---
 
+## 来源
+
+### 源码位置
+
+> **注意**: Wiki 中 `module_hamilt_lcao` 对应源码 `source_lcao`
+
+- 主目录: `source/source_lcao/` 或 `source/module_hamilt_lcao/`
+- 关键文件:
+  - `hamilt_lcao.h/cpp` - LCAO 哈密顿量
+  - `operator_lcao.h/cpp` - 算符
+
+### AST 数据
+
+- `graphify-out/source_lcao_ast.json` (EXTRACTED)
+
+---
+
 *Created: 2026-04-06*

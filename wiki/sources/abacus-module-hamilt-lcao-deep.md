@@ -366,6 +366,28 @@ public:
 
 ---
 
+## 来源
+
+### 源码位置
+
+> **注意**: Wiki 中 `module_hamilt_lcao` 对应源码 `source_lcao`
+
+- 主目录: `source/source_lcao/` 或 `source/module_hamilt_lcao/`
+- 关键文件:
+  - `hamilt_lcaodft/hamilt_lcao.h` - HamiltLCAO 主类
+  - `module_hcontainer/hcontainer.h` - HContainer 类
+  - `module_gint/gint.h` - 网格积分
+
+### AST 数据
+
+- `graphify-out/source_lcao_ast.json` (EXTRACTED)
+
+### 推断依据
+
+- 架构分析和代码路径来自源码结构 (INFERRED, 0.9)
+
+---
+
 *Created: 2026-04-07*
 *Depth: Deep analysis*
 *Sources: ABACUS source code, test files*

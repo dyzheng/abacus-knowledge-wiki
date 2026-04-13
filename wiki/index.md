@@ -16,16 +16,64 @@
 | **元素特性** | [[entities/elements/]] | 各元素参数推荐 | 4 |
 | **赝势** | [[entities/pseudopotentials/]] | 赝势选择指南 | 0 |
 | **计算类型** | [[entities/calculation-types/]] | SCF/relax/band 等 | 0 |
-| **最佳实践** | [[synthesis/]] | 材料计算最佳实践 | 11 |
+| **最佳实践** | [[synthesis/]] | 材料计算最佳实践 | 23 |
 | **失败模式** | [[failures/]] | 常见失败及解决方案 | 2 |
 | **调试指南** | [[debugging/]] | MPI/GPU/段错误调试 | 2 |
 | **验证方案** | [[validation/]] | 数值正确性验证 | 1 |
 | **开发规范** | [[development/]] | 代码风格/测试/性能/P0实施 | 8 |
 | **LLM Wiki 合规** | [[synthesis/]] | LLM Wiki 架构分析 | 1 |
-| **源码模块** | [[sources/]] | 源码/论文摘要 | 27 |
+| **源码模块** | [[sources/]] | 源码/论文摘要 | 28 |
 | **数据文件** | [[data/]] | 结构化数据（含 AST 提取） | 3 |
 | **Schema** | [[schema/]] | AGENTS.md + 模板 | 4 |
 | **Tools** | [[tools/]] | 编译/索引/Lint | 3 |
+| **案例/教程** | [[cases/]] | 表面计算/测试算例 | 8 |
+
+---
+
+## 开发者手册 V0.2 提取
+
+> 来源: `_ABACUS_Developer_V0p2.pdf` (435页, 北京大学, 2026年2月)
+> 提取日期: 2026-04-13
+
+### 概览
+| 页面 | 内容 |
+|------|------|
+| [[abacus-developer-guide-v02-overview]] | 文档概览、单位换算、基组选择、常见问题速查 |
+
+### 编译指南
+| 页面 | 内容 |
+|------|------|
+| [[compile-guide-developer-v02]] | GCC/Intel/Nvidia/超算/DCU编译方式汇总 |
+
+### 建模与DFT
+| 页面 | 内容 |
+|------|------|
+| [[modeling-guide-developer-v02]] | 赝势/STRU/晶胞优化/数值原子轨道 |
+| [[dft-calculation-guide-developer-v02]] | 平面波计算/杂化泛函/收敛性问题解决 |
+
+### 动力学与AI
+| 页面 | 内容 |
+|------|------|
+| [[molecular-dynamics-guide-developer-v02]] | NVT/NPT MD/DeePMD-kit/DPA-3 |
+| [[ai-assisted-guide-developer-v02]] | DPGEN/DeePKS-ES/案例教程 |
+
+### 特色功能与后处理
+| 页面 | 内容 |
+|------|------|
+| [[special-features-guide-developer-v02]] | 随机波函数/TDDFT/OFDFT/隐式溶剂 |
+| [[post-processing-guide-developer-v02]] | DOS/ELF/Bader/声子/热导/Wannier/Candela |
+
+### 案例与测试
+| 页面 | 内容 |
+|------|------|
+| [[surface-calculation-guide-developer-v02]] | 表面计算:功函数/偶极修正/吸附能/电场 |
+| [[test-examples-pw-developer-v02]] | 10个平面波典型算例 |
+
+### 开发规范与模块
+| 页面 | 内容 |
+|------|------|
+| [[development-standards-developer-v02]] | C++规范/Doxygen/格式化/异构计算 |
+| [[module-guide-developer-v02]] | ESolver/HSolver/FFT/Pyabacus模块介绍 |
 
 ---
 
@@ -170,20 +218,21 @@ module_esolver (SCF)
 ## 统计
 
 ```
-总页面数: 35
-参数定义: 6
+总页面数: 160
+参数定义: 11
 元素特性: 4
-最佳实践: 2
+最佳实践: 23
 失败模式: 2
-源码模块: 16
-来源摘要: 3
-案例文档: 2
+源码模块: 28
+来源摘要: 28
+案例文档: 8
+开发者手册V0.2提取: 12页 (23.4KB)
 ```
 
 ---
 
 *Created: 2026-04-06*
-*Last updated: 2026-04-06*
+*Last updated: 2026-04-13*
 ---
 
 ## 案例分析

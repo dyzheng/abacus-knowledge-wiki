@@ -180,6 +180,21 @@ chg_extrap = none
 
 ---
 
+## 来源
+
+### 源码位置
+
+- 主目录: `source/module_elecstate/module_charge/`
+- 关键文件:
+  - `charge_extrapolation.h/cpp` - 外推类定义和实现
+  - `esolver_ks_lcao.cpp` - 外推触发逻辑
+
+### AST 数据
+
+- `graphify-out/module_elecstate_ast.json` (EXTRACTED)
+
+---
+
 *Created: 2026-04-08*
 *Issue: MD vs SCF energy difference*
 *Sources: ABACUS source code*

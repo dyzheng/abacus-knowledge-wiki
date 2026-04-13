@@ -112,6 +112,13 @@ force_thr_ev      0.01
 
 ## 来源
 
+### AST 源码追溯（EXTRACTED, 1.0）
+
+- **参数定义**: `module_parameter/input_parameter.h`（AST 提取）
+- **默认值设置**: `module_io/read_input_item_relax.cpp` L44-58（AST 提取）
+
+### 文档来源
+
 - [[abacus-source-read-input-item-relax]] - 参数定义
 
 ---

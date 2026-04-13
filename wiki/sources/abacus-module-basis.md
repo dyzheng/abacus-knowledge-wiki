@@ -96,4 +96,21 @@ module_hsolver
 
 ---
 
+## 来源
+
+### 源码位置
+
+> **注意**: Wiki 中 `module_basis` 对应源码 `source_basis`
+
+- 主目录: `source/source_basis/` 或 `source/module_basis/`
+- 关键文件:
+  - `pw_basis.h/cpp` - 平面波基组
+  - `ao_basis.h/cpp` - 原子轨道基组
+
+### AST 数据
+
+- `graphify-out/source_basis_ast.json` (EXTRACTED)
+
+---
+
 *Created: 2026-04-06*

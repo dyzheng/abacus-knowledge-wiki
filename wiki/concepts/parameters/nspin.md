@@ -145,6 +145,13 @@ if (para.input.nspin != 1 && para.input.nspin != 2 && para.input.nspin != 4)
 
 ## 来源
 
+### AST 源码追溯（EXTRACTED, 1.0）
+
+- **参数定义**: `module_parameter/input_parameter.h`（AST 提取）
+- **参数检查**: `module_io/read_input_item_elec_stru.cpp` L308-323（AST 提取）
+
+### 文档来源
+
 - [[abacus-source-input-parameter-h]] - 参数定义
 - [[abacus-source-read-input-item-elec-stru]] - 读取和检查逻辑
 

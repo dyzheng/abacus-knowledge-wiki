@@ -395,6 +395,29 @@ ESolver::iter_finish()
 
 ---
 
+## 来源
+
+### 源码位置
+
+> **注意**: Wiki 中 `module_elecstate` 对应源码 `source_estate`
+
+- 主目录: `source/source_estate/` 或 `source/module_elecstate/`
+- 关键文件:
+  - `elecstate.h/cpp` - 基类
+  - `elecstate_lcao.h/cpp` - LCAO 版本
+  - `elecstate_energy.cpp` - 能量计算
+  - `module_dm/density_matrix.h` - 密度矩阵
+
+### AST 数据
+
+- `graphify-out/source_estate_ast.json` (EXTRACTED)
+
+### 推断依据
+
+- 数学公式和流程来自源码注释 (INFERRED, 0.9)
+
+---
+
 *Created: 2026-04-07*
 *Depth: Charge density and energy calculation*
 *Sources: ABACUS source code*

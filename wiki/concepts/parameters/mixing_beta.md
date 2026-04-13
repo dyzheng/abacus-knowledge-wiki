@@ -118,6 +118,13 @@ scf_nmax         100
 
 ## 来源
 
+### AST 源码追溯（EXTRACTED, 1.0）
+
+- **参数定义**: `module_parameter/input_parameter.h`（AST 提取）
+- **默认值设置**: `module_io/read_input_item_elec_stru.cpp` L380-397（AST 提取）
+
+### 文档来源
+
 - [[abacus-docs-input-main]]: ABACUS 官方 INPUT 参数文档
 - [[case-Fe2O3-relax-001]]: Fe₂O₃ 弛豫案例（mixing_beta=0.4）
 

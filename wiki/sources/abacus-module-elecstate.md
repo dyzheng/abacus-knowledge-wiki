@@ -121,4 +121,21 @@ module_elecstate (更新电荷)
 
 ---
 
+## 来源
+
+### 源码位置
+
+> **注意**: Wiki 中 `module_elecstate` 对应源码 `source_estate`
+
+- 主目录: `source/source_estate/` 或 `source/module_elecstate/`
+- 关键文件:
+  - `elecstate.h/cpp` - 电子态管理
+  - `charge.h/cpp` - 电荷密度
+
+### AST 数据
+
+- `graphify-out/source_estate_ast.json` (EXTRACTED)
+
+---
+
 *Created: 2026-04-06*

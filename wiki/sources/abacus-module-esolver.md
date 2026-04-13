@@ -93,5 +93,22 @@ module_esolver
 
 ---
 
+## 来源
+
+### 源码位置
+
+> **注意**: Wiki 中 `module_esolver` 对应源码 `source_esolver`
+
+- 主目录: `source/source_esolver/` 或 `source/module_esolver/`
+- 关键文件:
+  - `esolver_ks.h/cpp` - Kohn-Sham DFT 求解器
+  - `esolver_of.h/cpp` - OFDFT 求解器
+
+### AST 数据
+
+- `graphify-out/source_esolver_ast.json` (EXTRACTED)
+
+---
+
 *Created: 2026-04-06*
 *Source: abacus-develop/source/module_esolver/*
