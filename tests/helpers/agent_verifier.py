@@ -626,7 +626,7 @@ Raw 来源内容：
         for page in pages:
             try:
                 content = page.read_text(encoding="utf-8", errors="ignore")
-                wiki_contents += f"\n## Wiki: {page}\n{content[:1000]}\n"
+                wiki_contents += f"\n## Wiki: {page}\n{content[:2000]}\n"
             except Exception:
                 wiki_contents += f"\n## Wiki: {page}\n[无法读取]\n"
 
@@ -634,7 +634,19 @@ Raw 来源内容：
             for src in sources[:3]:
                 try:
                     src_content = src.read_text(encoding="utf-8", errors="ignore")
-                    source_contents += f"\n## Source: {src}\n{src_content[:500]}\n"
+                    if src.suffix in (".cpp", ".h"):
+                        keywords = [page.stem]
+                        matched_lines = []
+                        for line in src_content.split("\n"):
+                            if any(kw.lower() in line.lower() for kw in keywords):
+                                matched_lines.append(line)
+                        if matched_lines:
+                            snippet = "\n".join(matched_lines[:50])
+                        else:
+                            snippet = src_content[:2000]
+                    else:
+                        snippet = src_content[:2000]
+                    source_contents += f"\n## Source: {src}\n{snippet}\n"
                 except Exception:
                     source_contents += f"\n## Source: {src}\n[无法读取]\n"
 
