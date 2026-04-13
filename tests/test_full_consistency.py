@@ -1,5 +1,7 @@
 import pytest
 import json
+import subprocess
+import sys
 from pathlib import Path
 from datetime import datetime
 from tests.helpers.wiki_source_matcher import WikiSourceMatcher
@@ -300,3 +302,20 @@ class TestAgentVerifierFull:
             prompt = verifier._build_batch_prompt(pages)
             assert "Wiki 页面" in prompt
             assert "源码内容" in prompt
+
+
+class TestRunFullConsistency:
+    """运行入口脚本测试"""
+
+    def test_cli_help(self):
+        """CLI 帮助信息"""
+        result = subprocess.run(
+            [sys.executable, "tests/run_full_consistency.py", "--help"],
+            capture_output=True,
+            text=True,
+            cwd=str(Path(__file__).parent.parent),
+        )
+        assert result.returncode == 0
+        assert "--pages" in result.stdout
+        assert "--raw" in result.stdout
+        assert "--output" in result.stdout
