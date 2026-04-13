@@ -78,8 +78,13 @@ class WikiSourceMatcher:
         "deepks": ["module_esolver"],
         "pseudopotential": ["module_base", "module_cell"],
         "orbital": ["source_basis"],
-        "kpoints": ["source_io/module_parameter", "module_cell", "source_esolver"],
+        "kpoints": ["source_io/module_parameter", "module_cell"],
         "kspacing": ["source_io/module_parameter", "module_cell"],
+        "smearing": ["source_io/module_parameter", "source_esolver"],
+        "lcao": ["source_basis/module_ao", "source_lcao"],
+        "relax_cg": ["source_relax"],
+        "ast": ["source_io", "source_esolver"],
+        "polymorphism": ["module_base", "source_io/module_parameter"],
     }
 
     def __init__(self):
@@ -122,7 +127,15 @@ class WikiSourceMatcher:
 
         # 4. 关键词匹配 (longest keywords first to avoid false positives from short ones like "md")
         for keyword, modules in sorted(self.KEYWORD_TO_MODULES.items(), key=lambda x: -len(x[0])):
-            if keyword in full_path_str.lower() or keyword in page_name.lower():
+            # 关键词必须匹配路径目录名或页面名，不能匹配文件扩展名
+            # 将路径按目录分隔，排除最后的文件名扩展名
+            path_dirs = wiki_page.parent.parts  # 目录路径
+            page_stem = wiki_page.stem  # 不带扩展名的文件名
+            is_match = (
+                keyword in page_stem.lower()
+                or any(keyword in d.lower() for d in path_dirs)
+            )
+            if is_match:
                 source_paths = []
                 for mod in modules:
                     mod_dir = self._resolve_path(source_base, mod)
