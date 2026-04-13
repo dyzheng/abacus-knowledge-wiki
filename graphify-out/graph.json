@@ -9,7 +9,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L1",
       "id": "knowledge_wiki",
-      "community": 10
+      "community": 9
     },
     {
       "label": "WikiPage",
@@ -17,7 +17,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L16",
       "id": "knowledge_wiki_wikipage",
-      "community": 10
+      "community": 9
     },
     {
       "label": ".get_param()",
@@ -25,7 +25,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L23",
       "id": "knowledge_wiki_wikipage_get_param",
-      "community": 10
+      "community": 9
     },
     {
       "label": "KnowledgeWiki",
@@ -33,7 +33,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L34",
       "id": "knowledge_wiki_knowledgewiki",
-      "community": 10
+      "community": 9
     },
     {
       "label": ".__init__()",
@@ -41,7 +41,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L41",
       "id": "knowledge_wiki_knowledgewiki_init",
-      "community": 10
+      "community": 9
     },
     {
       "label": ".query()",
@@ -49,7 +49,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L55",
       "id": "knowledge_wiki_knowledgewiki_query",
-      "community": 10
+      "community": 9
     },
     {
       "label": ".get_element_params()",
@@ -57,7 +57,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L95",
       "id": "knowledge_wiki_knowledgewiki_get_element_params",
-      "community": 10
+      "community": 9
     },
     {
       "label": ".get_failure_diagnosis()",
@@ -65,7 +65,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L121",
       "id": "knowledge_wiki_knowledgewiki_get_failure_diagnosis",
-      "community": 10
+      "community": 9
     },
     {
       "label": ".get_best_practice()",
@@ -73,7 +73,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L157",
       "id": "knowledge_wiki_knowledgewiki_get_best_practice",
-      "community": 10
+      "community": 9
     },
     {
       "label": "._extract_best_practice()",
@@ -81,7 +81,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L181",
       "id": "knowledge_wiki_knowledgewiki_extract_best_practice",
-      "community": 10
+      "community": 9
     },
     {
       "label": ".list_elements()",
@@ -89,7 +89,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L197",
       "id": "knowledge_wiki_knowledgewiki_list_elements",
-      "community": 10
+      "community": 9
     },
     {
       "label": ".list_parameters()",
@@ -97,7 +97,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L210",
       "id": "knowledge_wiki_knowledgewiki_list_parameters",
-      "community": 10
+      "community": 9
     },
     {
       "label": ".list_failures()",
@@ -105,7 +105,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L223",
       "id": "knowledge_wiki_knowledgewiki_list_failures",
-      "community": 10
+      "community": 9
     },
     {
       "label": "ABACUS Knowledge Wiki \u5ba2\u6237\u7aef          \u7528\u4e8e\u67e5\u8be2\u548c\u66f4\u65b0\u77e5\u8bc6\u5e93",
@@ -113,7 +113,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L35",
       "id": "knowledge_wiki_rationale_35",
-      "community": 10
+      "community": 9
     },
     {
       "label": "\u521d\u59cb\u5316\u5ba2\u6237\u7aef                  Args:             wiki_path: abacus-knowledge-wiki \u7684\u8def\u5f84",
@@ -121,7 +121,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L42",
       "id": "knowledge_wiki_rationale_42",
-      "community": 10
+      "community": 9
     },
     {
       "label": "\u67e5\u8be2 wiki \u9875\u9762                  Args:             page_path: \u9875\u9762\u8def\u5f84\uff08\u76f8\u5bf9\u4e8e wiki/ \u76ee\u5f55\uff09",
@@ -129,7 +129,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L56",
       "id": "knowledge_wiki_rationale_56",
-      "community": 10
+      "community": 9
     },
     {
       "label": "\u83b7\u53d6\u5143\u7d20\u7684\u53c2\u6570\u63a8\u8350                  Args:             element: \u5143\u7d20\u7b26\u53f7\uff08\u5982 Fe, Si, Cu\uff09",
@@ -137,7 +137,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L96",
       "id": "knowledge_wiki_rationale_96",
-      "community": 10
+      "community": 9
     },
     {
       "label": "\u83b7\u53d6\u5931\u8d25\u6a21\u5f0f\u7684\u8bca\u65ad\u5efa\u8bae                  Args:             failure_mode: \u5931\u8d25\u6a21\u5f0f\u540d\u79f0\uff08\u5982 scf-not-co",
@@ -145,7 +145,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L122",
       "id": "knowledge_wiki_rationale_122",
-      "community": 10
+      "community": 9
     },
     {
       "label": "\u83b7\u53d6\u6700\u4f73\u5b9e\u8df5                  Args:             calc_type: \u8ba1\u7b97\u7c7b\u578b\uff08\u5982 relax, scf, band\uff09",
@@ -153,7 +153,7 @@
       "source_file": "knowledge_wiki.py",
       "source_location": "L158",
       "id": "knowledge_wiki_rationale_158",
-      "community": 10
+      "community": 9
     },
     {
       "label": "__init__.py",
@@ -161,7 +161,7 @@
       "source_file": "tests/helpers/__init__.py",
       "source_location": "L1",
       "id": "init",
-      "community": 16
+      "community": 17
     },
     {
       "label": "Helper modules for CI testing.",
@@ -169,7 +169,7 @@
       "source_file": "tests/helpers/__init__.py",
       "source_location": "L1",
       "id": "init_rationale_1",
-      "community": 16
+      "community": 17
     },
     {
       "label": "conftest.py",
@@ -177,7 +177,7 @@
       "source_file": "tests/conftest.py",
       "source_location": "L1",
       "id": "conftest",
-      "community": 13
+      "community": 14
     },
     {
       "label": "wiki_root()",
@@ -185,7 +185,7 @@
       "source_file": "tests/conftest.py",
       "source_location": "L14",
       "id": "conftest_wiki_root",
-      "community": 13
+      "community": 14
     },
     {
       "label": "raw_root()",
@@ -193,7 +193,7 @@
       "source_file": "tests/conftest.py",
       "source_location": "L19",
       "id": "conftest_raw_root",
-      "community": 13
+      "community": 14
     },
     {
       "label": "project_root()",
@@ -201,7 +201,7 @@
       "source_file": "tests/conftest.py",
       "source_location": "L24",
       "id": "conftest_project_root",
-      "community": 13
+      "community": 14
     },
     {
       "label": "test_context()",
@@ -209,7 +209,7 @@
       "source_file": "tests/conftest.py",
       "source_location": "L29",
       "id": "conftest_test_context",
-      "community": 13
+      "community": 14
     },
     {
       "label": "wiki_files()",
@@ -217,7 +217,7 @@
       "source_file": "tests/conftest.py",
       "source_location": "L39",
       "id": "conftest_wiki_files",
-      "community": 13
+      "community": 14
     },
     {
       "label": "wiki_link_parser()",
@@ -225,7 +225,7 @@
       "source_file": "tests/conftest.py",
       "source_location": "L45",
       "id": "conftest_wiki_link_parser",
-      "community": 13
+      "community": 14
     },
     {
       "label": "pytest_configure()",
@@ -233,7 +233,7 @@
       "source_file": "tests/conftest.py",
       "source_location": "L50",
       "id": "conftest_pytest_configure",
-      "community": 13
+      "community": 14
     },
     {
       "label": "pytest configuration and fixtures.",
@@ -241,7 +241,7 @@
       "source_file": "tests/conftest.py",
       "source_location": "L1",
       "id": "conftest_rationale_1",
-      "community": 13
+      "community": 14
     },
     {
       "label": "All markdown files in wiki directory.",
@@ -249,7 +249,7 @@
       "source_file": "tests/conftest.py",
       "source_location": "L40",
       "id": "conftest_rationale_40",
-      "community": 13
+      "community": 14
     },
     {
       "label": "agent_verifier.py",
@@ -257,7 +257,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L1",
       "id": "agent_verifier",
-      "community": 0
+      "community": 3
     },
     {
       "label": "ConfidenceLevel",
@@ -265,7 +265,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L18",
       "id": "agent_verifier_confidencelevel",
-      "community": 7
+      "community": 3
     },
     {
       "label": "Enum",
@@ -273,7 +273,7 @@
       "source_file": "",
       "source_location": "",
       "id": "enum",
-      "community": 7
+      "community": 4
     },
     {
       "label": "ThresholdConfig",
@@ -281,7 +281,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L25",
       "id": "agent_verifier_thresholdconfig",
-      "community": 0
+      "community": 3
     },
     {
       "label": ".get_threshold()",
@@ -289,7 +289,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L32",
       "id": "agent_verifier_thresholdconfig_get_threshold",
-      "community": 0
+      "community": 3
     },
     {
       "label": "Claim",
@@ -297,7 +297,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L42",
       "id": "agent_verifier_claim",
-      "community": 0
+      "community": 3
     },
     {
       "label": "RawSource",
@@ -305,7 +305,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L53",
       "id": "agent_verifier_rawsource",
-      "community": 0
+      "community": 3
     },
     {
       "label": "BatchResult",
@@ -313,7 +313,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L62",
       "id": "agent_verifier_batchresult",
-      "community": 0
+      "community": 3
     },
     {
       "label": "DeepResult",
@@ -321,7 +321,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L73",
       "id": "agent_verifier_deepresult",
-      "community": 0
+      "community": 3
     },
     {
       "label": "VerificationReport",
@@ -337,7 +337,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L99",
       "id": "agent_verifier_verificationreport_save_to_file",
-      "community": 0
+      "community": 3
     },
     {
       "label": ".save_json()",
@@ -345,7 +345,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L128",
       "id": "agent_verifier_verificationreport_save_json",
-      "community": 0
+      "community": 3
     },
     {
       "label": "AgentKnowledgeVerifier",
@@ -353,7 +353,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L166",
       "id": "agent_verifier_agentknowledgeverifier",
-      "community": 0
+      "community": 3
     },
     {
       "label": ".__init__()",
@@ -361,7 +361,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L181",
       "id": "agent_verifier_agentknowledgeverifier_init",
-      "community": 0
+      "community": 3
     },
     {
       "label": ".extract_claims_from_wiki()",
@@ -369,7 +369,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L195",
       "id": "agent_verifier_agentknowledgeverifier_extract_claims_from_wiki",
-      "community": 0
+      "community": 3
     },
     {
       "label": "._classify_claim()",
@@ -377,7 +377,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L222",
       "id": "agent_verifier_agentknowledgeverifier_classify_claim",
-      "community": 0
+      "community": 3
     },
     {
       "label": "._extract_section()",
@@ -385,7 +385,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L233",
       "id": "agent_verifier_agentknowledgeverifier_extract_section",
-      "community": 0
+      "community": 3
     },
     {
       "label": ".find_raw_source()",
@@ -393,7 +393,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L241",
       "id": "agent_verifier_agentknowledgeverifier_find_raw_source",
-      "community": 0
+      "community": 3
     },
     {
       "label": ".sample_pages()",
@@ -401,7 +401,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L284",
       "id": "agent_verifier_agentknowledgeverifier_sample_pages",
-      "community": 0
+      "community": 3
     },
     {
       "label": ".batch_compare()",
@@ -409,7 +409,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L321",
       "id": "agent_verifier_agentknowledgeverifier_batch_compare",
-      "community": 0
+      "community": 3
     },
     {
       "label": ".deep_compare()",
@@ -417,7 +417,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L399",
       "id": "agent_verifier_agentknowledgeverifier_deep_compare",
-      "community": 0
+      "community": 3
     },
     {
       "label": "._extract_section_content()",
@@ -425,7 +425,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L481",
       "id": "agent_verifier_agentknowledgeverifier_extract_section_content",
-      "community": 0
+      "community": 3
     },
     {
       "label": ".verify()",
@@ -433,7 +433,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L498",
       "id": "agent_verifier_agentknowledgeverifier_verify",
-      "community": 0
+      "community": 3
     },
     {
       "label": ".generate_report_markdown()",
@@ -441,7 +441,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L547",
       "id": "agent_verifier_agentknowledgeverifier_generate_report_markdown",
-      "community": 0
+      "community": 3
     },
     {
       "label": "create_agent_verifier()",
@@ -449,7 +449,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L603",
       "id": "agent_verifier_create_agent_verifier",
-      "community": 0
+      "community": 3
     },
     {
       "label": "get_test_reports_dir()",
@@ -457,7 +457,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L649",
       "id": "agent_verifier_get_test_reports_dir",
-      "community": 0
+      "community": 3
     },
     {
       "label": "run_and_save_report()",
@@ -465,7 +465,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L666",
       "id": "agent_verifier_run_and_save_report",
-      "community": 0
+      "community": 3
     },
     {
       "label": "Agent L5 \u77e5\u8bc6\u4e00\u81f4\u6027\u9a8c\u8bc1\u5668\u3002  \u9a8c\u8bc1\u903b\u8f91\uff1a 1. \u62bd\u6837 - \u4f18\u5148 EXTRACTED \u7f6e\u4fe1\u5ea6\u9875\u9762 2. \u6279\u91cf\u6bd4\u5bf9 - \u5feb\u901f\u626b\u63cf\uff0c\u7c97\u7c92\u5ea6\u8bc4\u5206 3. \u6df1\u5ea6\u6bd4",
@@ -473,7 +473,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L1",
       "id": "agent_verifier_rationale_1",
-      "community": 0
+      "community": 3
     },
     {
       "label": "\u4fdd\u5b58\u62a5\u544a\u5230\u4e34\u65f6\u6587\u4ef6\u5939          Args:             output_dir: \u8f93\u51fa\u76ee\u5f55\uff08\u5efa\u8bae\u4f7f\u7528 .test_reports/\uff09",
@@ -481,7 +481,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L100",
       "id": "agent_verifier_rationale_100",
-      "community": 0
+      "community": 3
     },
     {
       "label": "\u4fdd\u5b58 JSON \u683c\u5f0f\u62a5\u544a\uff08\u4fbf\u4e8e\u7a0b\u5e8f\u5316\u5904\u7406\uff09",
@@ -489,7 +489,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L129",
       "id": "agent_verifier_rationale_129",
-      "community": 0
+      "community": 3
     },
     {
       "label": "Agent \u77e5\u8bc6\u4e00\u81f4\u6027\u9a8c\u8bc1\u5668      \u7528\u4e8e\u5728 agent \u73af\u5883\u4e2d\u9a8c\u8bc1 Wiki \u4e0e Raw \u7684\u77e5\u8bc6\u4e00\u81f4\u6027\u3002     \u4f7f\u7528 agent \u5185\u7f6e LLM \u8fdb\u884c\u6bd4\u5bf9\uff0c",
@@ -497,7 +497,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L167",
       "id": "agent_verifier_rationale_167",
-      "community": 0
+      "community": 3
     },
     {
       "label": "\u521b\u5efa Agent \u9a8c\u8bc1\u5668      Args:         wiki_root: Wiki \u6839\u76ee\u5f55         raw_root: Raw \u6839\u76ee\u5f55",
@@ -505,7 +505,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L611",
       "id": "agent_verifier_rationale_611",
-      "community": 0
+      "community": 3
     },
     {
       "label": "\u83b7\u53d6\u6d4b\u8bd5\u62a5\u544a\u8f93\u51fa\u76ee\u5f55      Args:         project_root: \u9879\u76ee\u6839\u76ee\u5f55\uff08\u9ed8\u8ba4\u5f53\u524d\u76ee\u5f55\uff09      Returns:",
@@ -513,7 +513,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L650",
       "id": "agent_verifier_rationale_650",
-      "community": 0
+      "community": 3
     },
     {
       "label": "\u8fd0\u884c\u9a8c\u8bc1\u5e76\u4fdd\u5b58\u62a5\u544a      Args:         llm_call: Agent \u7684 LLM \u8c03\u7528\u51fd\u6570         wiki_root: Wiki",
@@ -521,7 +521,7 @@
       "source_file": "tests/helpers/agent_verifier.py",
       "source_location": "L675",
       "id": "agent_verifier_rationale_675",
-      "community": 0
+      "community": 3
     },
     {
       "label": "coupling_checker.py",
@@ -529,7 +529,7 @@
       "source_file": "tests/helpers/coupling_checker.py",
       "source_location": "L1",
       "id": "coupling_checker",
-      "community": 4
+      "community": 1
     },
     {
       "label": "CouplingIssue",
@@ -537,7 +537,7 @@
       "source_file": "tests/helpers/coupling_checker.py",
       "source_location": "L17",
       "id": "coupling_checker_couplingissue",
-      "community": 4
+      "community": 1
     },
     {
       "label": "CouplingChecker",
@@ -545,7 +545,7 @@
       "source_file": "tests/helpers/coupling_checker.py",
       "source_location": "L26",
       "id": "coupling_checker_couplingchecker",
-      "community": 4
+      "community": 1
     },
     {
       "label": ".__init__()",
@@ -553,7 +553,7 @@
       "source_file": "tests/helpers/coupling_checker.py",
       "source_location": "L29",
       "id": "coupling_checker_couplingchecker_init",
-      "community": 4
+      "community": 1
     },
     {
       "label": ".check_parameter_module_dependency()",
@@ -561,7 +561,7 @@
       "source_file": "tests/helpers/coupling_checker.py",
       "source_location": "L34",
       "id": "coupling_checker_couplingchecker_check_parameter_module_dependency",
-      "community": 4
+      "community": 1
     },
     {
       "label": ".check_state_graph_integrity()",
@@ -569,7 +569,7 @@
       "source_file": "tests/helpers/coupling_checker.py",
       "source_location": "L98",
       "id": "coupling_checker_couplingchecker_check_state_graph_integrity",
-      "community": 4
+      "community": 1
     },
     {
       "label": ".check_transformation_edges()",
@@ -577,7 +577,7 @@
       "source_file": "tests/helpers/coupling_checker.py",
       "source_location": "L157",
       "id": "coupling_checker_couplingchecker_check_transformation_edges",
-      "community": 4
+      "community": 1
     },
     {
       "label": ".check_page_coupling_graph()",
@@ -585,7 +585,7 @@
       "source_file": "tests/helpers/coupling_checker.py",
       "source_location": "L199",
       "id": "coupling_checker_couplingchecker_check_page_coupling_graph",
-      "community": 4
+      "community": 1
     },
     {
       "label": ".run_all_checks()",
@@ -593,7 +593,7 @@
       "source_file": "tests/helpers/coupling_checker.py",
       "source_location": "L266",
       "id": "coupling_checker_couplingchecker_run_all_checks",
-      "community": 4
+      "community": 1
     },
     {
       "label": "\u77e5\u8bc6\u70b9\u8026\u5408\u5173\u7cfb\u6821\u9a8c\u3002  \u6821\u9a8c\uff1a - \u53c2\u6570-\u6a21\u5757\u4f9d\u8d56\u4e00\u81f4\u6027 - \u9875\u9762\u95f4\u5f15\u7528\u5173\u7cfb\u5b8c\u6574\u6027 - \u77e5\u8bc6\u56fe\u8c31\u8fde\u901a\u6027",
@@ -601,7 +601,7 @@
       "source_file": "tests/helpers/coupling_checker.py",
       "source_location": "L1",
       "id": "coupling_checker_rationale_1",
-      "community": 4
+      "community": 1
     },
     {
       "label": "git_utils.py",
@@ -609,7 +609,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L1",
       "id": "git_utils",
-      "community": 8
+      "community": 2
     },
     {
       "label": "GitStatus",
@@ -617,7 +617,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L12",
       "id": "git_utils_gitstatus",
-      "community": 8
+      "community": 2
     },
     {
       "label": "GitUtils",
@@ -625,7 +625,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L20",
       "id": "git_utils_gitutils",
-      "community": 8
+      "community": 2
     },
     {
       "label": ".__init__()",
@@ -633,7 +633,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L23",
       "id": "git_utils_gitutils_init",
-      "community": 8
+      "community": 2
     },
     {
       "label": ".run_git()",
@@ -641,7 +641,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L26",
       "id": "git_utils_gitutils_run_git",
-      "community": 8
+      "community": 2
     },
     {
       "label": ".get_status()",
@@ -649,7 +649,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L36",
       "id": "git_utils_gitutils_get_status",
-      "community": 8
+      "community": 2
     },
     {
       "label": ".get_submodule_status()",
@@ -657,7 +657,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L52",
       "id": "git_utils_gitutils_get_submodule_status",
-      "community": 8
+      "community": 2
     },
     {
       "label": ".get_file_hash()",
@@ -665,7 +665,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L60",
       "id": "git_utils_gitutils_get_file_hash",
-      "community": 8
+      "community": 2
     },
     {
       "label": ".get_file_mtime()",
@@ -673,7 +673,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L67",
       "id": "git_utils_gitutils_get_file_mtime",
-      "community": 8
+      "community": 2
     },
     {
       "label": ".load_compile_state()",
@@ -681,7 +681,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L73",
       "id": "git_utils_gitutils_load_compile_state",
-      "community": 8
+      "community": 2
     },
     {
       "label": ".save_compile_state()",
@@ -689,7 +689,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L79",
       "id": "git_utils_gitutils_save_compile_state",
-      "community": 8
+      "community": 2
     },
     {
       "label": "Git operations wrapper for drift detection.",
@@ -697,7 +697,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L1",
       "id": "git_utils_rationale_1",
-      "community": 8
+      "community": 2
     },
     {
       "label": "Git repository status.",
@@ -705,7 +705,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L13",
       "id": "git_utils_rationale_13",
-      "community": 8
+      "community": 2
     },
     {
       "label": "Git operations wrapper.",
@@ -713,7 +713,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L21",
       "id": "git_utils_rationale_21",
-      "community": 8
+      "community": 2
     },
     {
       "label": "Run git command and return output.",
@@ -721,7 +721,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L27",
       "id": "git_utils_rationale_27",
-      "community": 8
+      "community": 2
     },
     {
       "label": "Get current git status.",
@@ -729,7 +729,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L37",
       "id": "git_utils_rationale_37",
-      "community": 8
+      "community": 2
     },
     {
       "label": "Get git status for a submodule.",
@@ -737,7 +737,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L53",
       "id": "git_utils_rationale_53",
-      "community": 8
+      "community": 2
     },
     {
       "label": "Compute SHA256 hash of file.",
@@ -745,7 +745,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L61",
       "id": "git_utils_rationale_61",
-      "community": 8
+      "community": 2
     },
     {
       "label": "Get file modification time.",
@@ -753,7 +753,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L68",
       "id": "git_utils_rationale_68",
-      "community": 8
+      "community": 2
     },
     {
       "label": "Load compile state JSON.",
@@ -761,7 +761,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L74",
       "id": "git_utils_rationale_74",
-      "community": 8
+      "community": 2
     },
     {
       "label": "Save compile state JSON.",
@@ -769,7 +769,7 @@
       "source_file": "tests/helpers/git_utils.py",
       "source_location": "L80",
       "id": "git_utils_rationale_80",
-      "community": 8
+      "community": 2
     },
     {
       "label": "llm_config.py",
@@ -777,7 +777,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L1",
       "id": "llm_config",
-      "community": 5
+      "community": 4
     },
     {
       "label": "LLMProvider",
@@ -785,7 +785,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L22",
       "id": "llm_config_llmprovider",
-      "community": 5
+      "community": 4
     },
     {
       "label": "LLMConfig",
@@ -793,7 +793,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L31",
       "id": "llm_config_llmconfig",
-      "community": 5
+      "community": 4
     },
     {
       "label": "api_key()",
@@ -801,7 +801,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L40",
       "id": "llm_config_api_key",
-      "community": 5
+      "community": 4
     },
     {
       "label": ".is_available()",
@@ -809,7 +809,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L45",
       "id": "llm_config_llmconfig_is_available",
-      "community": 5
+      "community": 4
     },
     {
       "label": "L5TestConfig",
@@ -825,7 +825,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L67",
       "id": "llm_config_from_file",
-      "community": 5
+      "community": 4
     },
     {
       "label": "ClaimCache",
@@ -833,7 +833,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L98",
       "id": "llm_config_claimcache",
-      "community": 5
+      "community": 4
     },
     {
       "label": ".__init__()",
@@ -841,7 +841,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L99",
       "id": "llm_config_claimcache_init",
-      "community": 5
+      "community": 4
     },
     {
       "label": "._get_cache_key()",
@@ -849,7 +849,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L104",
       "id": "llm_config_claimcache_get_cache_key",
-      "community": 5
+      "community": 4
     },
     {
       "label": ".get()",
@@ -857,7 +857,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L108",
       "id": "llm_config_claimcache_get",
-      "community": 5
+      "community": 4
     },
     {
       "label": ".set()",
@@ -865,7 +865,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L124",
       "id": "llm_config_claimcache_set",
-      "community": 5
+      "community": 4
     },
     {
       "label": "LLMVerifier",
@@ -873,7 +873,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L137",
       "id": "llm_config_llmverifier",
-      "community": 5
+      "community": 4
     },
     {
       "label": ".__init__()",
@@ -881,7 +881,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L145",
       "id": "llm_config_llmverifier_init",
-      "community": 5
+      "community": 4
     },
     {
       "label": ".is_available()",
@@ -889,7 +889,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L154",
       "id": "llm_config_llmverifier_is_available",
-      "community": 5
+      "community": 4
     },
     {
       "label": ".verify_claim()",
@@ -897,7 +897,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L159",
       "id": "llm_config_llmverifier_verify_claim",
-      "community": 5
+      "community": 4
     },
     {
       "label": ".detect_contradiction()",
@@ -905,7 +905,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L207",
       "id": "llm_config_llmverifier_detect_contradiction",
-      "community": 5
+      "community": 4
     },
     {
       "label": ".evaluate_answer()",
@@ -913,7 +913,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L239",
       "id": "llm_config_llmverifier_evaluate_answer",
-      "community": 5
+      "community": 4
     },
     {
       "label": "sample_pages()",
@@ -921,7 +921,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L269",
       "id": "llm_config_sample_pages",
-      "community": 5
+      "community": 4
     },
     {
       "label": "extract_claims()",
@@ -929,7 +929,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L276",
       "id": "llm_config_extract_claims",
-      "community": 5
+      "community": 4
     },
     {
       "label": "create_verifier_for_agent()",
@@ -937,7 +937,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L297",
       "id": "llm_config_create_verifier_for_agent",
-      "community": 5
+      "community": 4
     },
     {
       "label": "L5 LLM \u914d\u7f6e\u6846\u67b6\u3002  \u5b9a\u4e49 LLM \u6d4b\u8bd5\u7684\u914d\u7f6e\u63a5\u53e3\uff0c\u652f\u6301\uff1a - model \u9009\u62e9 - sample_rate \u62bd\u6837\u7387 - cache \u7f13\u5b58\u7b56\u7565 - cos",
@@ -945,7 +945,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L1",
       "id": "llm_config_rationale_1",
-      "community": 5
+      "community": 4
     },
     {
       "label": "LLM \u9a8c\u8bc1\u5668      \u652f\u6301\u4e24\u79cd\u6a21\u5f0f\uff1a     1. \u72ec\u7acb\u6a21\u5f0f\uff1a\u914d\u7f6e API key     2. Agent \u6a21\u5f0f\uff1a\u4f20\u5165 llm_call \u51fd\u6570\uff0c\u4f7f\u7528 ag",
@@ -953,7 +953,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L138",
       "id": "llm_config_rationale_138",
-      "community": 5
+      "community": 4
     },
     {
       "label": "\u4e3a agent \u521b\u5efa\u9a8c\u8bc1\u5668\uff08\u4f7f\u7528 agent \u5185\u7f6e LLM\uff09      Args:         llm_call: Agent \u7684 LLM \u8c03\u7528\u51fd\u6570\uff0c\u63a5\u53d7",
@@ -961,7 +961,7 @@
       "source_file": "tests/helpers/llm_config.py",
       "source_location": "L298",
       "id": "llm_config_rationale_298",
-      "community": 5
+      "community": 4
     },
     {
       "label": "source_parser.py",
@@ -969,7 +969,7 @@
       "source_file": "tests/helpers/source_parser.py",
       "source_location": "L1",
       "id": "source_parser",
-      "community": 3
+      "community": 5
     },
     {
       "label": "ParameterDef",
@@ -977,7 +977,7 @@
       "source_file": "tests/helpers/source_parser.py",
       "source_location": "L11",
       "id": "source_parser_parameterdef",
-      "community": 3
+      "community": 5
     },
     {
       "label": "SourceParser",
@@ -985,7 +985,7 @@
       "source_file": "tests/helpers/source_parser.py",
       "source_location": "L20",
       "id": "source_parser_sourceparser",
-      "community": 3
+      "community": 5
     },
     {
       "label": ".extract_parameters()",
@@ -993,7 +993,7 @@
       "source_file": "tests/helpers/source_parser.py",
       "source_location": "L34",
       "id": "source_parser_sourceparser_extract_parameters",
-      "community": 3
+      "community": 5
     },
     {
       "label": ".extract_all_parameters()",
@@ -1001,7 +1001,7 @@
       "source_file": "tests/helpers/source_parser.py",
       "source_location": "L58",
       "id": "source_parser_sourceparser_extract_all_parameters",
-      "community": 3
+      "community": 5
     },
     {
       "label": ".get_known_parameters()",
@@ -1009,7 +1009,7 @@
       "source_file": "tests/helpers/source_parser.py",
       "source_location": "L74",
       "id": "source_parser_sourceparser_get_known_parameters",
-      "community": 3
+      "community": 5
     },
     {
       "label": ".compare_parameters()",
@@ -1017,7 +1017,7 @@
       "source_file": "tests/helpers/source_parser.py",
       "source_location": "L86",
       "id": "source_parser_sourceparser_compare_parameters",
-      "community": 3
+      "community": 5
     },
     {
       "label": "Regex-based C++ parameter extraction from ABACUS source.",
@@ -1025,7 +1025,7 @@
       "source_file": "tests/helpers/source_parser.py",
       "source_location": "L1",
       "id": "source_parser_rationale_1",
-      "community": 3
+      "community": 5
     },
     {
       "label": "Parameter definition from source.",
@@ -1033,7 +1033,7 @@
       "source_file": "tests/helpers/source_parser.py",
       "source_location": "L12",
       "id": "source_parser_rationale_12",
-      "community": 3
+      "community": 5
     },
     {
       "label": "Parse ABACUS C++ source for parameter definitions.",
@@ -1041,7 +1041,7 @@
       "source_file": "tests/helpers/source_parser.py",
       "source_location": "L21",
       "id": "source_parser_rationale_21",
-      "community": 3
+      "community": 5
     },
     {
       "label": "Extract parameter definitions from source file.",
@@ -1049,7 +1049,7 @@
       "source_file": "tests/helpers/source_parser.py",
       "source_location": "L35",
       "id": "source_parser_rationale_35",
-      "community": 3
+      "community": 5
     },
     {
       "label": "Extract all parameters from source directory.",
@@ -1057,7 +1057,7 @@
       "source_file": "tests/helpers/source_parser.py",
       "source_location": "L59",
       "id": "source_parser_rationale_59",
-      "community": 3
+      "community": 5
     },
     {
       "label": "Get parameters documented in wiki.",
@@ -1065,7 +1065,7 @@
       "source_file": "tests/helpers/source_parser.py",
       "source_location": "L75",
       "id": "source_parser_rationale_75",
-      "community": 3
+      "community": 5
     },
     {
       "label": "Compare source parameters with wiki documentation.",
@@ -1073,7 +1073,7 @@
       "source_file": "tests/helpers/source_parser.py",
       "source_location": "L88",
       "id": "source_parser_rationale_88",
-      "community": 3
+      "community": 5
     },
     {
       "label": "wiki_index.py",
@@ -1292,12 +1292,60 @@
       "community": 1
     },
     {
+      "label": "wiki_source_matcher.py",
+      "file_type": "code",
+      "source_file": "tests/helpers/wiki_source_matcher.py",
+      "source_location": "L1",
+      "id": "wiki_source_matcher",
+      "community": 10
+    },
+    {
+      "label": "WikiSourceMatcher",
+      "file_type": "code",
+      "source_file": "tests/helpers/wiki_source_matcher.py",
+      "source_location": "L12",
+      "id": "wiki_source_matcher_wikisourcematcher",
+      "community": 10
+    },
+    {
+      "label": ".match_wiki_to_source()",
+      "file_type": "code",
+      "source_file": "tests/helpers/wiki_source_matcher.py",
+      "source_location": "L75",
+      "id": "wiki_source_matcher_wikisourcematcher_match_wiki_to_source",
+      "community": 10
+    },
+    {
+      "label": "._extract_source_refs()",
+      "file_type": "code",
+      "source_file": "tests/helpers/wiki_source_matcher.py",
+      "source_location": "L114",
+      "id": "wiki_source_matcher_wikisourcematcher_extract_source_refs",
+      "community": 10
+    },
+    {
+      "label": "Wiki\u2192\u6e90\u7801\u6620\u5c04\u5668  \u5c06 Wiki \u9875\u9762\u6620\u5c04\u5230\u76f8\u5173 ABACUS \u6e90\u7801\u6587\u4ef6/\u76ee\u5f55\u3002 \u4f18\u5148\u7ea7\uff1a\u76f4\u63a5\u5f15\u7528 > \u53c2\u6570\u540d\u6620\u5c04 > \u6a21\u5757\u540d\u6620\u5c04 > \u5173\u952e\u8bcd\u5339\u914d",
+      "file_type": "rationale",
+      "source_file": "tests/helpers/wiki_source_matcher.py",
+      "source_location": "L1",
+      "id": "wiki_source_matcher_rationale_1",
+      "community": 10
+    },
+    {
+      "label": "Wiki \u9875\u9762\u5230 ABACUS \u6e90\u7801\u7684\u6620\u5c04\u5668",
+      "file_type": "rationale",
+      "source_file": "tests/helpers/wiki_source_matcher.py",
+      "source_location": "L13",
+      "id": "wiki_source_matcher_rationale_13",
+      "community": 10
+    },
+    {
       "label": "protocols.py",
       "file_type": "code",
       "source_file": "tests/protocols.py",
       "source_location": "L1",
       "id": "protocols",
-      "community": 2
+      "community": 0
     },
     {
       "label": "Severity",
@@ -1305,7 +1353,7 @@
       "source_file": "tests/protocols.py",
       "source_location": "L16",
       "id": "protocols_severity",
-      "community": 2
+      "community": 4
     },
     {
       "label": "TestContext",
@@ -1321,7 +1369,7 @@
       "source_file": "tests/protocols.py",
       "source_location": "L32",
       "id": "protocols_testresult",
-      "community": 2
+      "community": 0
     },
     {
       "label": ".add_error()",
@@ -1329,7 +1377,7 @@
       "source_file": "tests/protocols.py",
       "source_location": "L41",
       "id": "protocols_testresult_add_error",
-      "community": 2
+      "community": 0
     },
     {
       "label": ".add_warning()",
@@ -1337,7 +1385,7 @@
       "source_file": "tests/protocols.py",
       "source_location": "L45",
       "id": "protocols_testresult_add_warning",
-      "community": 2
+      "community": 0
     },
     {
       "label": ".add_info()",
@@ -1345,7 +1393,7 @@
       "source_file": "tests/protocols.py",
       "source_location": "L48",
       "id": "protocols_testresult_add_info",
-      "community": 2
+      "community": 0
     },
     {
       "label": ".merge()",
@@ -1353,7 +1401,7 @@
       "source_file": "tests/protocols.py",
       "source_location": "L51",
       "id": "protocols_testresult_merge",
-      "community": 2
+      "community": 0
     },
     {
       "label": "TestLayer",
@@ -1361,7 +1409,7 @@
       "source_file": "tests/protocols.py",
       "source_location": "L58",
       "id": "protocols_testlayer",
-      "community": 2
+      "community": 0
     },
     {
       "label": "ABC",
@@ -1369,7 +1417,7 @@
       "source_file": "",
       "source_location": "",
       "id": "abc",
-      "community": 2
+      "community": 0
     },
     {
       "label": "run()",
@@ -1377,7 +1425,7 @@
       "source_file": "tests/protocols.py",
       "source_location": "L64",
       "id": "protocols_run",
-      "community": 2
+      "community": 0
     },
     {
       "label": ".before_test()",
@@ -1385,7 +1433,7 @@
       "source_file": "tests/protocols.py",
       "source_location": "L67",
       "id": "protocols_testlayer_before_test",
-      "community": 2
+      "community": 0
     },
     {
       "label": ".after_test()",
@@ -1393,7 +1441,7 @@
       "source_file": "tests/protocols.py",
       "source_location": "L70",
       "id": "protocols_testlayer_after_test",
-      "community": 2
+      "community": 0
     },
     {
       "label": ".on_fail()",
@@ -1401,7 +1449,7 @@
       "source_file": "tests/protocols.py",
       "source_location": "L73",
       "id": "protocols_testlayer_on_fail",
-      "community": 2
+      "community": 0
     },
     {
       "label": "execute_layer()",
@@ -1409,7 +1457,7 @@
       "source_file": "tests/protocols.py",
       "source_location": "L77",
       "id": "protocols_execute_layer",
-      "community": 2
+      "community": 0
     },
     {
       "label": "Unified protocol interface for CI testing layers.  Each test layer implements Te",
@@ -1417,7 +1465,7 @@
       "source_file": "tests/protocols.py",
       "source_location": "L1",
       "id": "protocols_rationale_1",
-      "community": 2
+      "community": 0
     },
     {
       "label": "Test execution context.",
@@ -1433,7 +1481,7 @@
       "source_file": "tests/protocols.py",
       "source_location": "L33",
       "id": "protocols_rationale_33",
-      "community": 2
+      "community": 0
     },
     {
       "label": "Base class for test layers.",
@@ -1441,7 +1489,7 @@
       "source_file": "tests/protocols.py",
       "source_location": "L59",
       "id": "protocols_rationale_59",
-      "community": 2
+      "community": 0
     },
     {
       "label": "Execute a test layer with lifecycle hooks.",
@@ -1449,7 +1497,7 @@
       "source_file": "tests/protocols.py",
       "source_location": "L78",
       "id": "protocols_rationale_78",
-      "community": 2
+      "community": 0
     },
     {
       "label": "run_all.py",
@@ -1457,7 +1505,7 @@
       "source_file": "tests/run_all.py",
       "source_location": "L1",
       "id": "run_all",
-      "community": 17
+      "community": 18
     },
     {
       "label": "main()",
@@ -1465,7 +1513,7 @@
       "source_file": "tests/run_all.py",
       "source_location": "L17",
       "id": "run_all_main",
-      "community": 17
+      "community": 18
     },
     {
       "label": "test_consistency.py",
@@ -1473,7 +1521,7 @@
       "source_file": "tests/test_consistency.py",
       "source_location": "L1",
       "id": "test_consistency",
-      "community": 4
+      "community": 1
     },
     {
       "label": "ConsistencyTests",
@@ -1481,7 +1529,7 @@
       "source_file": "tests/test_consistency.py",
       "source_location": "L16",
       "id": "test_consistency_consistencytests",
-      "community": 4
+      "community": 1
     },
     {
       "label": "TestLayer",
@@ -1489,7 +1537,7 @@
       "source_file": "",
       "source_location": "",
       "id": "testlayer",
-      "community": 3
+      "community": 11
     },
     {
       "label": ".run()",
@@ -1497,7 +1545,7 @@
       "source_file": "tests/test_consistency.py",
       "source_location": "L21",
       "id": "test_consistency_consistencytests_run",
-      "community": 4
+      "community": 1
     },
     {
       "label": "._test_index_completeness()",
@@ -1505,7 +1553,7 @@
       "source_file": "tests/test_consistency.py",
       "source_location": "L34",
       "id": "test_consistency_consistencytests_test_index_completeness",
-      "community": 4
+      "community": 1
     },
     {
       "label": "._test_confidence_labels()",
@@ -1513,7 +1561,7 @@
       "source_file": "tests/test_consistency.py",
       "source_location": "L63",
       "id": "test_consistency_consistencytests_test_confidence_labels",
-      "community": 4
+      "community": 1
     },
     {
       "label": "._test_cross_ref_validity()",
@@ -1521,7 +1569,7 @@
       "source_file": "tests/test_consistency.py",
       "source_location": "L82",
       "id": "test_consistency_consistencytests_test_cross_ref_validity",
-      "community": 4
+      "community": 1
     },
     {
       "label": "._test_no_circular_refs()",
@@ -1529,7 +1577,7 @@
       "source_file": "tests/test_consistency.py",
       "source_location": "L97",
       "id": "test_consistency_consistencytests_test_no_circular_refs",
-      "community": 4
+      "community": 1
     },
     {
       "label": "._test_knowledge_coupling()",
@@ -1537,7 +1585,7 @@
       "source_file": "tests/test_consistency.py",
       "source_location": "L130",
       "id": "test_consistency_consistencytests_test_knowledge_coupling",
-      "community": 4
+      "community": 1
     },
     {
       "label": "TestL2Consistency",
@@ -1545,7 +1593,7 @@
       "source_file": "tests/test_consistency.py",
       "source_location": "L153",
       "id": "test_consistency_testl2consistency",
-      "community": 4
+      "community": 1
     },
     {
       "label": ".test_index_completeness()",
@@ -1553,7 +1601,7 @@
       "source_file": "tests/test_consistency.py",
       "source_location": "L156",
       "id": "test_consistency_testl2consistency_test_index_completeness",
-      "community": 4
+      "community": 1
     },
     {
       "label": ".test_confidence_labels()",
@@ -1561,7 +1609,7 @@
       "source_file": "tests/test_consistency.py",
       "source_location": "L162",
       "id": "test_consistency_testl2consistency_test_confidence_labels",
-      "community": 4
+      "community": 1
     },
     {
       "label": ".test_cross_ref_validity()",
@@ -1569,7 +1617,7 @@
       "source_file": "tests/test_consistency.py",
       "source_location": "L168",
       "id": "test_consistency_testl2consistency_test_cross_ref_validity",
-      "community": 4
+      "community": 1
     },
     {
       "label": "consistency_layer()",
@@ -1577,7 +1625,7 @@
       "source_file": "tests/test_consistency.py",
       "source_location": "L176",
       "id": "test_consistency_consistency_layer",
-      "community": 4
+      "community": 1
     },
     {
       "label": "L2: Consistency Tests - Page relationship validity.  Tests run: <10 seconds, zer",
@@ -1585,7 +1633,7 @@
       "source_file": "tests/test_consistency.py",
       "source_location": "L1",
       "id": "test_consistency_rationale_1",
-      "community": 4
+      "community": 0
     },
     {
       "label": "pytest wrapper for L2 tests.",
@@ -1593,7 +1641,7 @@
       "source_file": "tests/test_consistency.py",
       "source_location": "L154",
       "id": "test_consistency_rationale_154",
-      "community": 4
+      "community": 0
     },
     {
       "label": "test_drift.py",
@@ -1713,7 +1761,7 @@
       "source_file": "tests/test_drift.py",
       "source_location": "L1",
       "id": "test_drift_rationale_1",
-      "community": 2
+      "community": 0
     },
     {
       "label": "pytest wrapper for L3 tests.",
@@ -1721,7 +1769,79 @@
       "source_file": "tests/test_drift.py",
       "source_location": "L234",
       "id": "test_drift_rationale_234",
-      "community": 2
+      "community": 0
+    },
+    {
+      "label": "test_full_consistency.py",
+      "file_type": "code",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L1",
+      "id": "test_full_consistency",
+      "community": 10
+    },
+    {
+      "label": "TestWikiSourceMatcher",
+      "file_type": "code",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L6",
+      "id": "test_full_consistency_testwikisourcematcher",
+      "community": 10
+    },
+    {
+      "label": "matcher()",
+      "file_type": "code",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L10",
+      "id": "test_full_consistency_matcher",
+      "community": 10
+    },
+    {
+      "label": ".test_param_mapping_exists()",
+      "file_type": "code",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L13",
+      "id": "test_full_consistency_testwikisourcematcher_test_param_mapping_exists",
+      "community": 10
+    },
+    {
+      "label": ".test_module_mapping_exists()",
+      "file_type": "code",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L20",
+      "id": "test_full_consistency_testwikisourcematcher_test_module_mapping_exists",
+      "community": 10
+    },
+    {
+      "label": ".test_keyword_mapping_exists()",
+      "file_type": "code",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L26",
+      "id": "test_full_consistency_testwikisourcematcher_test_keyword_mapping_exists",
+      "community": 10
+    },
+    {
+      "label": "PARAM_TO_SOURCE \u5e94\u5305\u542b\u5df2\u77e5\u53c2\u6570\u6620\u5c04",
+      "file_type": "rationale",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L14",
+      "id": "test_full_consistency_rationale_14",
+      "community": 10
+    },
+    {
+      "label": "MODULE_TO_SOURCE \u5e94\u5305\u542b\u5df2\u77e5\u6a21\u5757\u6620\u5c04",
+      "file_type": "rationale",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L21",
+      "id": "test_full_consistency_rationale_21",
+      "community": 10
+    },
+    {
+      "label": "KEYWORD_TO_MODULES \u5e94\u5305\u542b\u5173\u952e\u8bcd\u6620\u5c04",
+      "file_type": "rationale",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L27",
+      "id": "test_full_consistency_rationale_27",
+      "community": 10
     },
     {
       "label": "test_quality.py",
@@ -1921,7 +2041,7 @@
       "source_file": "tests/test_structure.py",
       "source_location": "L1",
       "id": "test_structure",
-      "community": 1
+      "community": 11
     },
     {
       "label": "StructureTests",
@@ -1929,7 +2049,7 @@
       "source_file": "tests/test_structure.py",
       "source_location": "L15",
       "id": "test_structure_structuretests",
-      "community": 1
+      "community": 11
     },
     {
       "label": ".run()",
@@ -1937,7 +2057,7 @@
       "source_file": "tests/test_structure.py",
       "source_location": "L18",
       "id": "test_structure_structuretests_run",
-      "community": 1
+      "community": 11
     },
     {
       "label": "._test_wiki_link_existence()",
@@ -1945,7 +2065,7 @@
       "source_file": "tests/test_structure.py",
       "source_location": "L30",
       "id": "test_structure_structuretests_test_wiki_link_existence",
-      "community": 1
+      "community": 11
     },
     {
       "label": "._test_file_naming()",
@@ -1953,7 +2073,7 @@
       "source_file": "tests/test_structure.py",
       "source_location": "L40",
       "id": "test_structure_structuretests_test_file_naming",
-      "community": 1
+      "community": 11
     },
     {
       "label": "._test_encoding()",
@@ -1961,7 +2081,7 @@
       "source_file": "tests/test_structure.py",
       "source_location": "L53",
       "id": "test_structure_structuretests_test_encoding",
-      "community": 1
+      "community": 11
     },
     {
       "label": "._test_markdown_syntax()",
@@ -1969,7 +2089,7 @@
       "source_file": "tests/test_structure.py",
       "source_location": "L60",
       "id": "test_structure_structuretests_test_markdown_syntax",
-      "community": 1
+      "community": 11
     },
     {
       "label": "._test_no_orphan_pages()",
@@ -1977,7 +2097,7 @@
       "source_file": "tests/test_structure.py",
       "source_location": "L74",
       "id": "test_structure_structuretests_test_no_orphan_pages",
-      "community": 1
+      "community": 11
     },
     {
       "label": "TestL1Structure",
@@ -1985,7 +2105,7 @@
       "source_file": "tests/test_structure.py",
       "source_location": "L100",
       "id": "test_structure_testl1structure",
-      "community": 1
+      "community": 11
     },
     {
       "label": ".test_wiki_link_existence()",
@@ -1993,7 +2113,7 @@
       "source_file": "tests/test_structure.py",
       "source_location": "L103",
       "id": "test_structure_testl1structure_test_wiki_link_existence",
-      "community": 1
+      "community": 11
     },
     {
       "label": ".test_file_naming()",
@@ -2001,7 +2121,7 @@
       "source_file": "tests/test_structure.py",
       "source_location": "L110",
       "id": "test_structure_testl1structure_test_file_naming",
-      "community": 1
+      "community": 11
     },
     {
       "label": ".test_encoding()",
@@ -2009,7 +2129,7 @@
       "source_file": "tests/test_structure.py",
       "source_location": "L116",
       "id": "test_structure_testl1structure_test_encoding",
-      "community": 1
+      "community": 11
     },
     {
       "label": ".test_no_orphan_pages()",
@@ -2017,7 +2137,7 @@
       "source_file": "tests/test_structure.py",
       "source_location": "L122",
       "id": "test_structure_testl1structure_test_no_orphan_pages",
-      "community": 1
+      "community": 11
     },
     {
       "label": "structure_layer()",
@@ -2025,7 +2145,7 @@
       "source_file": "tests/test_structure.py",
       "source_location": "L130",
       "id": "test_structure_structure_layer",
-      "community": 1
+      "community": 11
     },
     {
       "label": "L1: Structure Tests - File format compliance.  Tests run: <5 seconds, zero token",
@@ -2033,7 +2153,7 @@
       "source_file": "tests/test_structure.py",
       "source_location": "L1",
       "id": "test_structure_rationale_1",
-      "community": 1
+      "community": 0
     },
     {
       "label": "pytest wrapper for L1 tests.",
@@ -2041,7 +2161,7 @@
       "source_file": "tests/test_structure.py",
       "source_location": "L101",
       "id": "test_structure_rationale_101",
-      "community": 1
+      "community": 0
     },
     {
       "label": "test_traceability.py",
@@ -2049,7 +2169,7 @@
       "source_file": "tests/test_traceability.py",
       "source_location": "L1",
       "id": "test_traceability",
-      "community": 3
+      "community": 5
     },
     {
       "label": "TraceabilityTests",
@@ -2057,7 +2177,7 @@
       "source_file": "tests/test_traceability.py",
       "source_location": "L15",
       "id": "test_traceability_traceabilitytests",
-      "community": 3
+      "community": 5
     },
     {
       "label": ".run()",
@@ -2065,7 +2185,7 @@
       "source_file": "tests/test_traceability.py",
       "source_location": "L52",
       "id": "test_traceability_traceabilitytests_run",
-      "community": 3
+      "community": 5
     },
     {
       "label": "._test_source_exists()",
@@ -2073,7 +2193,7 @@
       "source_file": "tests/test_traceability.py",
       "source_location": "L65",
       "id": "test_traceability_traceabilitytests_test_source_exists",
-      "community": 3
+      "community": 5
     },
     {
       "label": "._test_source_attribution()",
@@ -2081,7 +2201,7 @@
       "source_file": "tests/test_traceability.py",
       "source_location": "L95",
       "id": "test_traceability_traceabilitytests_test_source_attribution",
-      "community": 3
+      "community": 5
     },
     {
       "label": "._test_source_attribution_ratio()",
@@ -2089,7 +2209,7 @@
       "source_file": "tests/test_traceability.py",
       "source_location": "L120",
       "id": "test_traceability_traceabilitytests_test_source_attribution_ratio",
-      "community": 3
+      "community": 5
     },
     {
       "label": "._test_parameter_sync()",
@@ -2097,7 +2217,7 @@
       "source_file": "tests/test_traceability.py",
       "source_location": "L154",
       "id": "test_traceability_traceabilitytests_test_parameter_sync",
-      "community": 3
+      "community": 5
     },
     {
       "label": "._test_claim_traceability()",
@@ -2105,7 +2225,7 @@
       "source_file": "tests/test_traceability.py",
       "source_location": "L190",
       "id": "test_traceability_traceabilitytests_test_claim_traceability",
-      "community": 3
+      "community": 5
     },
     {
       "label": "TestL4Traceability",
@@ -2113,7 +2233,7 @@
       "source_file": "tests/test_traceability.py",
       "source_location": "L228",
       "id": "test_traceability_testl4traceability",
-      "community": 3
+      "community": 5
     },
     {
       "label": ".test_source_attribution()",
@@ -2121,7 +2241,7 @@
       "source_file": "tests/test_traceability.py",
       "source_location": "L231",
       "id": "test_traceability_testl4traceability_test_source_attribution",
-      "community": 3
+      "community": 5
     },
     {
       "label": ".test_parameter_sync()",
@@ -2129,7 +2249,7 @@
       "source_file": "tests/test_traceability.py",
       "source_location": "L237",
       "id": "test_traceability_testl4traceability_test_parameter_sync",
-      "community": 3
+      "community": 5
     },
     {
       "label": "traceability_layer()",
@@ -2137,7 +2257,7 @@
       "source_file": "tests/test_traceability.py",
       "source_location": "L245",
       "id": "test_traceability_traceability_layer",
-      "community": 3
+      "community": 5
     },
     {
       "label": "L4: Traceability Tests - Wiki to Raw source validation.  Tests run: 30-60 second",
@@ -2145,7 +2265,7 @@
       "source_file": "tests/test_traceability.py",
       "source_location": "L1",
       "id": "test_traceability_rationale_1",
-      "community": 3
+      "community": 0
     },
     {
       "label": "pytest wrapper for L4 tests.",
@@ -2153,7 +2273,7 @@
       "source_file": "tests/test_traceability.py",
       "source_location": "L229",
       "id": "test_traceability_rationale_229",
-      "community": 3
+      "community": 0
     },
     {
       "label": "generate_state_graph.py",
@@ -2161,7 +2281,7 @@
       "source_file": "tools/generate_state_graph.py",
       "source_location": "L1",
       "id": "generate_state_graph",
-      "community": 14
+      "community": 15
     },
     {
       "label": "generate_charge_density_states()",
@@ -2169,7 +2289,7 @@
       "source_file": "tools/generate_state_graph.py",
       "source_location": "L12",
       "id": "generate_state_graph_generate_charge_density_states",
-      "community": 14
+      "community": 15
     },
     {
       "label": "get_stage_description()",
@@ -2177,7 +2297,7 @@
       "source_file": "tools/generate_state_graph.py",
       "source_location": "L44",
       "id": "generate_state_graph_get_stage_description",
-      "community": 14
+      "community": 15
     },
     {
       "label": "generate_transformation_edges_v2()",
@@ -2185,7 +2305,7 @@
       "source_file": "tools/generate_state_graph.py",
       "source_location": "L54",
       "id": "generate_state_graph_generate_transformation_edges_v2",
-      "community": 14
+      "community": 15
     },
     {
       "label": "generate_iteration_edge()",
@@ -2193,7 +2313,7 @@
       "source_file": "tools/generate_state_graph.py",
       "source_location": "L95",
       "id": "generate_state_graph_generate_iteration_edge",
-      "community": 14
+      "community": 15
     },
     {
       "label": "main()",
@@ -2201,7 +2321,7 @@
       "source_file": "tools/generate_state_graph.py",
       "source_location": "L108",
       "id": "generate_state_graph_main",
-      "community": 14
+      "community": 15
     },
     {
       "label": "\u751f\u6210\u8fed\u4ee3\u8fb9\uff1arho_symm \u2192 \u4e0b\u4e00\u8f6e rho_in",
@@ -2209,7 +2329,7 @@
       "source_file": "tools/generate_state_graph.py",
       "source_location": "L96",
       "id": "generate_state_graph_rationale_96",
-      "community": 14
+      "community": 15
     },
     {
       "label": "generate_transformation_edges.py",
@@ -2217,7 +2337,7 @@
       "source_file": "tools/generate_transformation_edges.py",
       "source_location": "L1",
       "id": "generate_transformation_edges",
-      "community": 15
+      "community": 16
     },
     {
       "label": "load_config()",
@@ -2225,7 +2345,7 @@
       "source_file": "tools/generate_transformation_edges.py",
       "source_location": "L13",
       "id": "generate_transformation_edges_load_config",
-      "community": 15
+      "community": 16
     },
     {
       "label": "load_ast_data()",
@@ -2233,7 +2353,7 @@
       "source_file": "tools/generate_transformation_edges.py",
       "source_location": "L48",
       "id": "generate_transformation_edges_load_ast_data",
-      "community": 15
+      "community": 16
     },
     {
       "label": "find_function_in_ast()",
@@ -2241,7 +2361,7 @@
       "source_file": "tools/generate_transformation_edges.py",
       "source_location": "L53",
       "id": "generate_transformation_edges_find_function_in_ast",
-      "community": 15
+      "community": 16
     },
     {
       "label": "find_source_file_nodes()",
@@ -2249,7 +2369,7 @@
       "source_file": "tools/generate_transformation_edges.py",
       "source_location": "L68",
       "id": "generate_transformation_edges_find_source_file_nodes",
-      "community": 15
+      "community": 16
     },
     {
       "label": "generate_transformation_edges()",
@@ -2257,7 +2377,7 @@
       "source_file": "tools/generate_transformation_edges.py",
       "source_location": "L81",
       "id": "generate_transformation_edges_generate_transformation_edges",
-      "community": 15
+      "community": 16
     },
     {
       "label": "main()",
@@ -2265,7 +2385,7 @@
       "source_file": "tools/generate_transformation_edges.py",
       "source_location": "L127",
       "id": "generate_transformation_edges_main",
-      "community": 15
+      "community": 16
     },
     {
       "label": "incremental_compiler.py",
@@ -2457,7 +2577,7 @@
       "source_file": "tools/index_builder.py",
       "source_location": "L1",
       "id": "index_builder",
-      "community": 12
+      "community": 13
     },
     {
       "label": "PageMetadata",
@@ -2465,7 +2585,7 @@
       "source_file": "tools/index_builder.py",
       "source_location": "L21",
       "id": "index_builder_pagemetadata",
-      "community": 12
+      "community": 13
     },
     {
       "label": "IndexBuilder",
@@ -2473,7 +2593,7 @@
       "source_file": "tools/index_builder.py",
       "source_location": "L32",
       "id": "index_builder_indexbuilder",
-      "community": 12
+      "community": 13
     },
     {
       "label": ".__init__()",
@@ -2481,7 +2601,7 @@
       "source_file": "tools/index_builder.py",
       "source_location": "L51",
       "id": "index_builder_indexbuilder_init",
-      "community": 12
+      "community": 13
     },
     {
       "label": ".build()",
@@ -2489,7 +2609,7 @@
       "source_file": "tools/index_builder.py",
       "source_location": "L60",
       "id": "index_builder_indexbuilder_build",
-      "community": 12
+      "community": 13
     },
     {
       "label": "._scan_pages()",
@@ -2497,7 +2617,7 @@
       "source_file": "tools/index_builder.py",
       "source_location": "L78",
       "id": "index_builder_indexbuilder_scan_pages",
-      "community": 12
+      "community": 13
     },
     {
       "label": "._extract_metadata()",
@@ -2505,7 +2625,7 @@
       "source_file": "tools/index_builder.py",
       "source_location": "L93",
       "id": "index_builder_indexbuilder_extract_metadata",
-      "community": 12
+      "community": 13
     },
     {
       "label": "._extract_keywords()",
@@ -2513,7 +2633,7 @@
       "source_file": "tools/index_builder.py",
       "source_location": "L139",
       "id": "index_builder_indexbuilder_extract_keywords",
-      "community": 12
+      "community": 13
     },
     {
       "label": "._parse_cross_refs()",
@@ -2521,7 +2641,7 @@
       "source_file": "tools/index_builder.py",
       "source_location": "L175",
       "id": "index_builder_indexbuilder_parse_cross_refs",
-      "community": 12
+      "community": 13
     },
     {
       "label": "._generate_index_files()",
@@ -2529,7 +2649,7 @@
       "source_file": "tools/index_builder.py",
       "source_location": "L193",
       "id": "index_builder_indexbuilder_generate_index_files",
-      "community": 12
+      "community": 13
     },
     {
       "label": "._count_by_type()",
@@ -2537,7 +2657,7 @@
       "source_file": "tools/index_builder.py",
       "source_location": "L220",
       "id": "index_builder_indexbuilder_count_by_type",
-      "community": 12
+      "community": 13
     },
     {
       "label": "main()",
@@ -2545,7 +2665,7 @@
       "source_file": "tools/index_builder.py",
       "source_location": "L229",
       "id": "index_builder_main",
-      "community": 12
+      "community": 13
     },
     {
       "label": "physical_quantity_query.py",
@@ -2713,7 +2833,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L1",
       "id": "wiki_linter",
-      "community": 9
+      "community": 8
     },
     {
       "label": "LintIssue",
@@ -2721,7 +2841,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L21",
       "id": "wiki_linter_lintissue",
-      "community": 9
+      "community": 8
     },
     {
       "label": "LintReport",
@@ -2729,7 +2849,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L31",
       "id": "wiki_linter_lintreport",
-      "community": 9
+      "community": 8
     },
     {
       "label": "error_count()",
@@ -2737,7 +2857,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L37",
       "id": "wiki_linter_error_count",
-      "community": 9
+      "community": 8
     },
     {
       "label": "warning_count()",
@@ -2745,7 +2865,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L41",
       "id": "wiki_linter_warning_count",
-      "community": 9
+      "community": 8
     },
     {
       "label": "info_count()",
@@ -2753,7 +2873,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L45",
       "id": "wiki_linter_info_count",
-      "community": 9
+      "community": 8
     },
     {
       "label": "WikiLinter",
@@ -2761,7 +2881,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L49",
       "id": "wiki_linter_wikilinter",
-      "community": 9
+      "community": 8
     },
     {
       "label": ".__init__()",
@@ -2769,7 +2889,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L52",
       "id": "wiki_linter_wikilinter_init",
-      "community": 9
+      "community": 8
     },
     {
       "label": ".lint()",
@@ -2777,7 +2897,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L62",
       "id": "wiki_linter_wikilinter_lint",
-      "community": 9
+      "community": 8
     },
     {
       "label": "._load_pages()",
@@ -2785,7 +2905,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L81",
       "id": "wiki_linter_wikilinter_load_pages",
-      "community": 9
+      "community": 8
     },
     {
       "label": "._parse_links()",
@@ -2793,7 +2913,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L87",
       "id": "wiki_linter_wikilinter_parse_links",
-      "community": 9
+      "community": 8
     },
     {
       "label": "._check_cross_references()",
@@ -2801,7 +2921,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L105",
       "id": "wiki_linter_wikilinter_check_cross_references",
-      "community": 9
+      "community": 8
     },
     {
       "label": "._check_index()",
@@ -2809,7 +2929,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L137",
       "id": "wiki_linter_wikilinter_check_index",
-      "community": 9
+      "community": 8
     },
     {
       "label": "._check_log()",
@@ -2817,7 +2937,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L170",
       "id": "wiki_linter_wikilinter_check_log",
-      "community": 9
+      "community": 8
     },
     {
       "label": "._check_page_format()",
@@ -2825,7 +2945,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L194",
       "id": "wiki_linter_wikilinter_check_page_format",
-      "community": 9
+      "community": 8
     },
     {
       "label": "._check_content_consistency()",
@@ -2833,7 +2953,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L227",
       "id": "wiki_linter_wikilinter_check_content_consistency",
-      "community": 9
+      "community": 8
     },
     {
       "label": ".generate_report_markdown()",
@@ -2841,7 +2961,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L258",
       "id": "wiki_linter_wikilinter_generate_report_markdown",
-      "community": 9
+      "community": 8
     },
     {
       "label": "main()",
@@ -2849,7 +2969,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L300",
       "id": "wiki_linter_main",
-      "community": 9
+      "community": 8
     },
     {
       "label": "\u89e3\u6790\u6240\u6709 Cross-references",
@@ -2857,7 +2977,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L88",
       "id": "wiki_linter_rationale_88",
-      "community": 9
+      "community": 8
     },
     {
       "label": "\u68c0\u67e5 Cross-reference \u6709\u6548\u6027",
@@ -2865,7 +2985,7 @@
       "source_file": "tools/wiki_linter.py",
       "source_location": "L106",
       "id": "wiki_linter_rationale_106",
-      "community": 9
+      "community": 8
     },
     {
       "label": "wiki_linter_v2.py",
@@ -2873,7 +2993,7 @@
       "source_file": "tools/wiki_linter_v2.py",
       "source_location": "L1",
       "id": "wiki_linter_v2",
-      "community": 11
+      "community": 12
     },
     {
       "label": "LintSeverity",
@@ -2881,7 +3001,7 @@
       "source_file": "tools/wiki_linter_v2.py",
       "source_location": "L15",
       "id": "wiki_linter_v2_lintseverity",
-      "community": 7
+      "community": 4
     },
     {
       "label": "LintIssue",
@@ -2889,7 +3009,7 @@
       "source_file": "tools/wiki_linter_v2.py",
       "source_location": "L21",
       "id": "wiki_linter_v2_lintissue",
-      "community": 11
+      "community": 12
     },
     {
       "label": "WikiLinter",
@@ -2897,7 +3017,7 @@
       "source_file": "tools/wiki_linter_v2.py",
       "source_location": "L30",
       "id": "wiki_linter_v2_wikilinter",
-      "community": 11
+      "community": 12
     },
     {
       "label": ".__init__()",
@@ -2905,7 +3025,7 @@
       "source_file": "tools/wiki_linter_v2.py",
       "source_location": "L33",
       "id": "wiki_linter_v2_wikilinter_init",
-      "community": 11
+      "community": 12
     },
     {
       "label": ".lint_all()",
@@ -2913,7 +3033,7 @@
       "source_file": "tools/wiki_linter_v2.py",
       "source_location": "L52",
       "id": "wiki_linter_v2_wikilinter_lint_all",
-      "community": 11
+      "community": 12
     },
     {
       "label": "._check_wiki_pages()",
@@ -2921,7 +3041,7 @@
       "source_file": "tools/wiki_linter_v2.py",
       "source_location": "L70",
       "id": "wiki_linter_v2_wikilinter_check_wiki_pages",
-      "community": 11
+      "community": 12
     },
     {
       "label": "._check_rho_reference()",
@@ -2929,7 +3049,7 @@
       "source_file": "tools/wiki_linter_v2.py",
       "source_location": "L86",
       "id": "wiki_linter_v2_wikilinter_check_rho_reference",
-      "community": 11
+      "community": 12
     },
     {
       "label": "._check_confidence_format()",
@@ -2937,7 +3057,7 @@
       "source_file": "tools/wiki_linter_v2.py",
       "source_location": "L106",
       "id": "wiki_linter_v2_wikilinter_check_confidence_format",
-      "community": 11
+      "community": 12
     },
     {
       "label": "._check_relation_reference()",
@@ -2945,7 +3065,7 @@
       "source_file": "tools/wiki_linter_v2.py",
       "source_location": "L123",
       "id": "wiki_linter_v2_wikilinter_check_relation_reference",
-      "community": 11
+      "community": 12
     },
     {
       "label": "._check_state_graph()",
@@ -2953,7 +3073,7 @@
       "source_file": "tools/wiki_linter_v2.py",
       "source_location": "L140",
       "id": "wiki_linter_v2_wikilinter_check_state_graph",
-      "community": 11
+      "community": 12
     },
     {
       "label": "._check_transformation_edges()",
@@ -2961,7 +3081,7 @@
       "source_file": "tools/wiki_linter_v2.py",
       "source_location": "L195",
       "id": "wiki_linter_v2_wikilinter_check_transformation_edges",
-      "community": 11
+      "community": 12
     },
     {
       "label": "._check_confidence_labels()",
@@ -2969,7 +3089,7 @@
       "source_file": "tools/wiki_linter_v2.py",
       "source_location": "L228",
       "id": "wiki_linter_v2_wikilinter_check_confidence_labels",
-      "community": 11
+      "community": 12
     },
     {
       "label": ".generate_report()",
@@ -2977,7 +3097,7 @@
       "source_file": "tools/wiki_linter_v2.py",
       "source_location": "L252",
       "id": "wiki_linter_v2_wikilinter_generate_report",
-      "community": 11
+      "community": 12
     },
     {
       "label": "main()",
@@ -2985,7 +3105,7 @@
       "source_file": "tools/wiki_linter_v2.py",
       "source_location": "L289",
       "id": "wiki_linter_v2_main",
-      "community": 11
+      "community": 12
     }
   ],
   "links": [
@@ -6614,6 +6734,126 @@
       "confidence_score": 1.0
     },
     {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/helpers/wiki_source_matcher.py",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_src": "wiki_source_matcher",
+      "_tgt": "wiki_source_matcher_wikisourcematcher",
+      "source": "wiki_source_matcher",
+      "target": "wiki_source_matcher_wikisourcematcher",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/helpers/wiki_source_matcher.py",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_src": "wiki_source_matcher_rationale_1",
+      "_tgt": "wiki_source_matcher",
+      "source": "wiki_source_matcher",
+      "target": "wiki_source_matcher_rationale_1",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/helpers/wiki_source_matcher.py",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_src": "wiki_source_matcher_wikisourcematcher",
+      "_tgt": "wiki_source_matcher_wikisourcematcher_match_wiki_to_source",
+      "source": "wiki_source_matcher_wikisourcematcher",
+      "target": "wiki_source_matcher_wikisourcematcher_match_wiki_to_source",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/helpers/wiki_source_matcher.py",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_src": "wiki_source_matcher_wikisourcematcher",
+      "_tgt": "wiki_source_matcher_wikisourcematcher_extract_source_refs",
+      "source": "wiki_source_matcher_wikisourcematcher",
+      "target": "wiki_source_matcher_wikisourcematcher_extract_source_refs",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/helpers/wiki_source_matcher.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_src": "wiki_source_matcher_rationale_13",
+      "_tgt": "wiki_source_matcher_wikisourcematcher",
+      "source": "wiki_source_matcher_wikisourcematcher",
+      "target": "wiki_source_matcher_rationale_13",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L3",
+      "weight": 0.8,
+      "_src": "test_full_consistency_testwikisourcematcher",
+      "_tgt": "wiki_source_matcher_wikisourcematcher",
+      "source": "wiki_source_matcher_wikisourcematcher",
+      "target": "test_full_consistency_testwikisourcematcher",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L3",
+      "weight": 0.8,
+      "_src": "test_full_consistency_rationale_14",
+      "_tgt": "wiki_source_matcher_wikisourcematcher",
+      "source": "wiki_source_matcher_wikisourcematcher",
+      "target": "test_full_consistency_rationale_14",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L3",
+      "weight": 0.8,
+      "_src": "test_full_consistency_rationale_21",
+      "_tgt": "wiki_source_matcher_wikisourcematcher",
+      "source": "wiki_source_matcher_wikisourcematcher",
+      "target": "test_full_consistency_rationale_21",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "uses",
+      "confidence": "INFERRED",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L3",
+      "weight": 0.8,
+      "_src": "test_full_consistency_rationale_27",
+      "_tgt": "wiki_source_matcher_wikisourcematcher",
+      "source": "wiki_source_matcher_wikisourcematcher",
+      "target": "test_full_consistency_rationale_27",
+      "confidence_score": 0.5
+    },
+    {
+      "relation": "calls",
+      "confidence": "INFERRED",
+      "source_file": "tests/helpers/wiki_source_matcher.py",
+      "source_location": "L98",
+      "weight": 0.8,
+      "_src": "wiki_source_matcher_wikisourcematcher_match_wiki_to_source",
+      "_tgt": "wiki_source_matcher_wikisourcematcher_extract_source_refs",
+      "source": "wiki_source_matcher_wikisourcematcher_match_wiki_to_source",
+      "target": "wiki_source_matcher_wikisourcematcher_extract_source_refs",
+      "confidence_score": 0.5
+    },
+    {
       "relation": "imports_from",
       "confidence": "EXTRACTED",
       "source_file": "tests/protocols.py",
@@ -8375,6 +8615,102 @@
       "_tgt": "test_drift_testl3drift",
       "source": "test_drift_testl3drift",
       "target": "test_drift_rationale_234",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_src": "test_full_consistency",
+      "_tgt": "test_full_consistency_testwikisourcematcher",
+      "source": "test_full_consistency",
+      "target": "test_full_consistency_testwikisourcematcher",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_src": "test_full_consistency",
+      "_tgt": "test_full_consistency_matcher",
+      "source": "test_full_consistency",
+      "target": "test_full_consistency_matcher",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_src": "test_full_consistency_testwikisourcematcher",
+      "_tgt": "test_full_consistency_testwikisourcematcher_test_param_mapping_exists",
+      "source": "test_full_consistency_testwikisourcematcher",
+      "target": "test_full_consistency_testwikisourcematcher_test_param_mapping_exists",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_src": "test_full_consistency_testwikisourcematcher",
+      "_tgt": "test_full_consistency_testwikisourcematcher_test_module_mapping_exists",
+      "source": "test_full_consistency_testwikisourcematcher",
+      "target": "test_full_consistency_testwikisourcematcher_test_module_mapping_exists",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_src": "test_full_consistency_testwikisourcematcher",
+      "_tgt": "test_full_consistency_testwikisourcematcher_test_keyword_mapping_exists",
+      "source": "test_full_consistency_testwikisourcematcher",
+      "target": "test_full_consistency_testwikisourcematcher_test_keyword_mapping_exists",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_src": "test_full_consistency_rationale_14",
+      "_tgt": "test_full_consistency_testwikisourcematcher_test_param_mapping_exists",
+      "source": "test_full_consistency_testwikisourcematcher_test_param_mapping_exists",
+      "target": "test_full_consistency_rationale_14",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_src": "test_full_consistency_rationale_21",
+      "_tgt": "test_full_consistency_testwikisourcematcher_test_module_mapping_exists",
+      "source": "test_full_consistency_testwikisourcematcher_test_module_mapping_exists",
+      "target": "test_full_consistency_rationale_21",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "source_file": "tests/test_full_consistency.py",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_src": "test_full_consistency_rationale_27",
+      "_tgt": "test_full_consistency_testwikisourcematcher_test_keyword_mapping_exists",
+      "source": "test_full_consistency_testwikisourcematcher_test_keyword_mapping_exists",
+      "target": "test_full_consistency_rationale_27",
       "confidence_score": 1.0
     },
     {

@@ -12,6 +12,10 @@ import re
 class WikiSourceMatcher:
     """Wiki 页面到 ABACUS 源码的映射器"""
 
+    MAX_MODULE_FILES = 10
+    MAX_KEYWORD_FILES = 5
+    MAX_KEYWORD_FILES_TOTAL = 20
+
     PARAM_TO_SOURCE: Dict[str, str] = {
         "ecutwfc": "module_parameter/input_parameter.cpp",
         "ecutrho": "module_parameter/input_parameter.cpp",
@@ -75,44 +79,51 @@ class WikiSourceMatcher:
     def match_wiki_to_source(self, wiki_page: Path, raw_root: Path) -> List[Path]:
         source_base = raw_root / "abacus-source" / "source"
         page_name = wiki_page.stem
-        page_path = str(wiki_page.relative_to(wiki_page.parent.parent))
+        full_path_str = str(wiki_page)
 
-        if "extracted/parameters" in page_path:
+        if "extracted/parameters" in full_path_str:
             param_name = page_name
             if param_name in self.PARAM_TO_SOURCE:
                 src_path = source_base / self.PARAM_TO_SOURCE[param_name]
                 return [src_path] if src_path.exists() else []
 
-        if "extracted/modules" in page_path:
+        if "extracted/modules" in full_path_str:
             module_name = page_name.replace("abacus-module-", "")
             if module_name in self.MODULE_TO_SOURCE:
                 src_dir = source_base / self.MODULE_TO_SOURCE[module_name]
                 if src_dir.exists():
                     return (
-                        list(src_dir.rglob("*.cpp"))[:10]
-                        + list(src_dir.rglob("*.h"))[:10]
+                        list(src_dir.rglob("*.cpp"))[: self.MAX_MODULE_FILES]
+                        + list(src_dir.rglob("*.h"))[: self.MAX_MODULE_FILES]
                     )
                 return []
 
-        if "extracted/source-refs" in page_path:
+        if "extracted/source-refs" in full_path_str:
             refs = self._extract_source_refs(wiki_page, source_base)
             if refs:
                 return refs
 
         for keyword, modules in self.KEYWORD_TO_MODULES.items():
-            if keyword in page_path.lower() or keyword in page_name.lower():
+            if keyword in full_path_str.lower() or keyword in page_name.lower():
                 source_paths = []
                 for mod in modules:
                     mod_dir = source_base / mod
                     if mod_dir.exists():
-                        source_paths.extend(list(mod_dir.rglob("*.cpp"))[:5])
-                        source_paths.extend(list(mod_dir.rglob("*.h"))[:5])
-                return source_paths[:20]
+                        source_paths.extend(
+                            list(mod_dir.rglob("*.cpp"))[: self.MAX_KEYWORD_FILES]
+                        )
+                        source_paths.extend(
+                            list(mod_dir.rglob("*.h"))[: self.MAX_KEYWORD_FILES]
+                        )
+                return source_paths[: self.MAX_KEYWORD_FILES_TOTAL]
 
         return []
 
     def _extract_source_refs(self, wiki_page: Path, source_base: Path) -> List[Path]:
-        content = wiki_page.read_text(encoding="utf-8", errors="ignore")
+        try:
+            content = wiki_page.read_text(encoding="utf-8", errors="ignore")
+        except (OSError, UnicodeDecodeError):
+            return []
         refs = []
 
         file_pattern = re.compile(r"`(module_\w+|source_\w+)/([^`]+\.(?:cpp|h))`")
