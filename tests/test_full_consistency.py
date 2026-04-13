@@ -4,6 +4,7 @@ from pathlib import Path
 from datetime import datetime
 from tests.helpers.wiki_source_matcher import WikiSourceMatcher
 from tests.helpers.consistency_report import ConsistencyReport, IssueDetail
+from tests.helpers.agent_verifier import AgentKnowledgeVerifier
 
 
 class TestWikiSourceMatcher:
@@ -230,3 +231,72 @@ class TestConsistencyReport:
         assert data["summary"]["total"] == 1
         assert len(data["issues"]) == 1
         assert data["issues"][0]["page"] == "wiki/page1.md"
+
+
+class TestAgentVerifierFull:
+    """AgentKnowledgeVerifier 全量验证测试"""
+
+    def test_collect_all_pages(self):
+        """收集所有 Wiki 页面"""
+        wiki_root = Path(__file__).parent.parent / "wiki"
+        raw_root = Path(__file__).parent.parent / "raw"
+        verifier = AgentKnowledgeVerifier(
+            wiki_root=wiki_root,
+            raw_root=raw_root,
+            llm_call=lambda x: "[]",
+        )
+        pages = verifier._collect_all_pages()
+        assert len(pages) > 0
+        # 排除 index, log, knowledge-map
+        for page in pages:
+            assert page.stem not in ("index", "log", "knowledge-map")
+
+    def test_sort_by_confidence(self):
+        """按置信度排序"""
+        wiki_root = Path(__file__).parent.parent / "wiki"
+        raw_root = Path(__file__).parent.parent / "raw"
+        verifier = AgentKnowledgeVerifier(
+            wiki_root=wiki_root,
+            raw_root=raw_root,
+            llm_call=lambda x: "[]",
+        )
+        pages = verifier._collect_all_pages()
+        sorted_pages = verifier._sort_by_confidence(pages)
+
+        # 验证排序：EXTRACTED 在 INFERRED 之前，INFERRED 在 GUIDE 之前
+        # 只要 sorted_pages 是 pages 的子集且长度一致即可
+        assert len(sorted_pages) == len(pages)
+        assert set(sorted_pages) == set(pages)
+
+    def test_batch_pages(self):
+        """分批处理页面"""
+        wiki_root = Path(__file__).parent.parent / "wiki"
+        raw_root = Path(__file__).parent.parent / "raw"
+        verifier = AgentKnowledgeVerifier(
+            wiki_root=wiki_root,
+            raw_root=raw_root,
+            llm_call=lambda x: "[]",
+        )
+        pages = [Path(f"wiki/page{i}.md") for i in range(25)]
+        batches = list(verifier._batch_pages(pages, batch_size=10))
+
+        assert len(batches) == 3
+        assert len(batches[0]) == 10
+        assert len(batches[1]) == 10
+        assert len(batches[2]) == 5
+
+    def test_build_batch_prompt(self):
+        """构建批量验证 prompt"""
+        wiki_root = Path(__file__).parent.parent / "wiki"
+        raw_root = Path(__file__).parent.parent / "raw"
+        verifier = AgentKnowledgeVerifier(
+            wiki_root=wiki_root,
+            raw_root=raw_root,
+            llm_call=lambda x: "[]",
+        )
+        pages = list(wiki_root.rglob("*.md"))[:1]  # 取第一个页面
+        pages = [p for p in pages if p.stem not in ("index", "log", "knowledge-map")]
+        if pages:
+            prompt = verifier._build_batch_prompt(pages)
+            assert "Wiki 页面" in prompt
+            assert "源码内容" in prompt

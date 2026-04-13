@@ -544,6 +544,220 @@ Raw 来源内容：
             timestamp=datetime.now().isoformat(),
         )
 
+    # === 全量验证方法 ===
+
+    def _collect_all_pages(self) -> List[Path]:
+        """收集所有 Wiki 页面
+
+        Returns:
+            所有 .md 文件路径列表（排除 index, log, knowledge-map）
+        """
+        pages = []
+        for md_file in self.wiki_root.rglob("*.md"):
+            if md_file.stem in ("index", "log", "knowledge-map"):
+                continue
+            pages.append(md_file)
+        return pages
+
+    def _sort_by_confidence(self, pages: List[Path]) -> List[Path]:
+        """按置信度排序：EXTRACTED > INFERRED > GUIDE
+
+        Args:
+            pages: Wiki 页面列表
+
+        Returns:
+            按置信度排序后的页面列表
+        """
+        extracted = []
+        inferred = []
+        guide = []
+
+        for page in pages:
+            try:
+                content = page.read_text(encoding="utf-8", errors="ignore")
+            except Exception:
+                guide.append(page)
+                continue
+
+            if "EXTRACTED" in content:
+                extracted.append(page)
+            elif "INFERRED" in content:
+                inferred.append(page)
+            else:
+                guide.append(page)
+
+        return extracted + inferred + guide
+
+    def _batch_pages(self, pages: List[Path], batch_size: int = 10) -> List[List[Path]]:
+        """分批处理页面
+
+        Args:
+            pages: Wiki 页面列表
+            batch_size: 每批页面数
+
+        Returns:
+            分批后的页面列表
+        """
+        batches = []
+        for i in range(0, len(pages), batch_size):
+            batches.append(pages[i : i + batch_size])
+        return batches
+
+    def _build_batch_prompt(self, pages: List[Path], matcher=None) -> str:
+        """构建批量验证 prompt
+
+        Args:
+            pages: 一批 Wiki 页面
+            matcher: WikiSourceMatcher 实例（可选）
+
+        Returns:
+            用于 LLM 验证的 prompt 字符串
+        """
+        if matcher is None:
+            from tests.helpers.wiki_source_matcher import WikiSourceMatcher
+
+            matcher = WikiSourceMatcher()
+
+        page_list = "\n".join([f"- {p}" for p in pages])
+
+        wiki_contents = ""
+        source_contents = ""
+
+        for page in pages:
+            try:
+                content = page.read_text(encoding="utf-8", errors="ignore")
+                wiki_contents += f"\n## Wiki: {page}\n{content[:1000]}\n"
+            except Exception:
+                wiki_contents += f"\n## Wiki: {page}\n[无法读取]\n"
+
+            sources = matcher.match_wiki_to_source(page, self.raw_root)
+            for src in sources[:3]:
+                try:
+                    src_content = src.read_text(encoding="utf-8", errors="ignore")
+                    source_contents += f"\n## Source: {src}\n{src_content[:500]}\n"
+                except Exception:
+                    source_contents += f"\n## Source: {src}\n[无法读取]\n"
+
+        prompt = f"""请对以下 Wiki 页面与源码内容进行一致性验证：
+
+## Wiki 页面列表
+{page_list}
+
+## Wiki 内容
+{wiki_contents}
+
+## 相关源码内容
+{source_contents}
+
+请对每个页面判断：
+1. 参数默认值是否与源码一致？（如果有）
+2. 功能描述是否与源码实际能力一致？
+3. 引用的函数/类/模块是否存在？
+4. 计算流程描述是否正确？
+
+输出格式（JSON数组）：
+[
+  {{
+    "page": "page_path",
+    "consistency_score": 0-10,
+    "issues": ["问题1", "问题2"],
+    "confidence": "EXTRACTED/INFERRED/GUIDE",
+    "needs_update": true/false
+  }}
+]
+
+只输出JSON，不要其他内容。"""
+        return prompt
+
+    def _parse_batch_response(self, response: str, pages: List[Path]) -> List[Dict]:
+        """解析 LLM 批量验证响应
+
+        Args:
+            response: LLM 响应字符串
+            pages: 验证的页面列表
+
+        Returns:
+            验证结果列表
+        """
+        json_match = re.search(r"\[.*\]", response, re.DOTALL)
+        if not json_match:
+            return [
+                {
+                    "page": str(p),
+                    "consistency_score": 0,
+                    "issues": ["无法解析 LLM 响应"],
+                    "confidence": self._get_page_confidence(p),
+                }
+                for p in pages
+            ]
+
+        try:
+            results = json.loads(json_match.group())
+            for r in results:
+                r.setdefault("consistency_score", 0)
+                r.setdefault("issues", [])
+                r.setdefault("confidence", "UNKNOWN")
+                r.setdefault("source_ref", "")
+            return results
+        except json.JSONDecodeError:
+            return [
+                {
+                    "page": str(p),
+                    "consistency_score": 0,
+                    "issues": ["JSON 解析失败"],
+                    "confidence": self._get_page_confidence(p),
+                }
+                for p in pages
+            ]
+
+    def _get_page_confidence(self, page: Path) -> str:
+        """获取 Wiki 页面的置信度"""
+        try:
+            content = page.read_text(encoding="utf-8", errors="ignore")
+            if "EXTRACTED" in content:
+                return "EXTRACTED"
+            elif "INFERRED" in content:
+                return "INFERRED"
+            else:
+                return "GUIDE"
+        except Exception:
+            return "UNKNOWN"
+
+    def verify_full(
+        self,
+        llm_call: Callable[[str], str],
+        batch_size: int = 10,
+        raw_commit: str = "",
+    ) -> "ConsistencyReport":
+        """全量 Wiki→Code 一致性验证
+
+        Args:
+            llm_call: LLM 调用函数
+            batch_size: 每批处理的页面数
+            raw_commit: Raw 源码 commit hash（可选）
+
+        Returns:
+            ConsistencyReport 验证报告
+        """
+        from tests.helpers.consistency_report import ConsistencyReport
+        from tests.helpers.wiki_source_matcher import WikiSourceMatcher
+
+        all_pages = self._collect_all_pages()
+        sorted_pages = self._sort_by_confidence(all_pages)
+        matcher = WikiSourceMatcher()
+
+        all_results = []
+        for page_batch in self._batch_pages(sorted_pages, batch_size=batch_size):
+            prompt = self._build_batch_prompt(page_batch, matcher)
+            response = llm_call(prompt)
+            results = self._parse_batch_response(response, page_batch)
+            all_results.extend(results)
+
+        report = ConsistencyReport.from_results(all_results)
+        report.raw_commit = raw_commit
+
+        return report
+
     def generate_report_markdown(self, report: VerificationReport) -> str:
         """生成 Markdown 格式报告"""
         lines = [
