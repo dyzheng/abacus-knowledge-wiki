@@ -66,15 +66,15 @@ class TestWikiSourceMatcher:
         fake_page.write_text("ecutwfc parameter")
 
         raw_root = tmp_path / "raw"
-        source_base = raw_root / "abacus-source" / "source"
-        target_dir = source_base / "module_parameter"
+        source_base = raw_root / "source"
+        target_dir = source_base / "source_io" / "module_parameter"
         target_dir.mkdir(parents=True)
-        (target_dir / "input_parameter.cpp").write_text("// test")
+        (target_dir / "input_parameter.h").write_text("// test")
 
         result = matcher.match_wiki_to_source(fake_page, raw_root)
         assert isinstance(result, list)
         assert len(result) == 1
-        assert result[0].name == "input_parameter.cpp"
+        assert result[0].name == "input_parameter.h"
 
     def test_extract_source_refs_with_mock_content(self, matcher, tmp_path):
         """_extract_source_refs should extract file references from content"""
@@ -121,8 +121,8 @@ class TestWikiSourceMatcher:
         fake_page.write_text("DFPT test page")
 
         raw_root = tmp_path / "raw"
-        source_base = raw_root / "abacus-source" / "source"
-        for mod in ["module_cell", "module_elecstate", "module_base"]:
+        source_base = raw_root / "source"
+        for mod in ["module_cell", "source_estate", "module_base"]:
             mod_dir = source_base / mod
             mod_dir.mkdir(parents=True, exist_ok=True)
             (mod_dir / "test.cpp").write_text("// test")
@@ -142,7 +142,7 @@ class TestWikiSourceMatcher:
         fake_page.write_text("cell module")
 
         raw_root = tmp_path / "raw"
-        source_base = raw_root / "abacus-source" / "source"
+        source_base = raw_root / "source"
         cell_dir = source_base / "module_cell"
         cell_dir.mkdir(parents=True)
         for i in range(15):
