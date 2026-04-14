@@ -175,3 +175,61 @@ class TestConflictDetector:
         """代码有参数，PDF 无"""
         conflicts = detector.detect("new_param", "value", None)
         assert conflicts == []  # 不是冲突，是代码新增
+
+
+from tests.helpers.knowledge_fuser import KnowledgeFuser
+
+
+class TestKnowledgeFuser:
+    """知识融合测试"""
+
+    @pytest.fixture
+    def fuser(self):
+        return KnowledgeFuser()
+
+    def test_fuse_code_with_pdf_supplement(self, fuser, tmp_path):
+        """融合代码真相源 + PDF 补充说明"""
+        wiki_page = tmp_path / "ecutwfc.md"
+        wiki_page.write_text("# ecutwfc\n\n## 参数规格\n\n默认值: 0\n")
+
+        pdf_content = "平面波基组的精度由 ecutwfc 控制。推荐值为 50 Ry。"
+        conflicts = []
+
+        result = fuser.fuse(wiki_page, pdf_content, conflicts)
+
+        assert "📖 PDF 补充说明" in result
+        assert "平面波基组" in result
+        assert "默认值: 0" in result  # 代码真相保留
+
+    def test_fuse_with_conflict_annotation(self, fuser, tmp_path):
+        """融合时标注冲突"""
+        wiki_page = tmp_path / "ecutwfc.md"
+        wiki_page.write_text("# ecutwfc\n\n## 参数规格\n\n默认值: 0\n")
+
+        conflicts = [
+            Conflict(
+                param_name="ecutwfc",
+                conflict_type="default_value",
+                code_value="0",
+                pdf_value="50 Ry",
+                resolution="code_wins",
+            )
+        ]
+        pdf_content = "推荐值为 50 Ry。"
+
+        result = fuser.fuse(wiki_page, pdf_content, conflicts)
+
+        assert "⚠️ PDF 与代码差异" in result
+        assert "PDF 值: 50 Ry" in result
+        assert "代码值: 0" in result
+        assert "默认值: 0" in result  # 代码真相保留
+
+    def test_fuse_pdf_only_no_conflict(self, fuser, tmp_path):
+        """无冲突时直接补充 PDF 内容"""
+        wiki_page = tmp_path / "test.md"
+        wiki_page.write_text("# test\n\n## 描述\n")
+
+        result = fuser.fuse(wiki_page, "这是 PDF 的补充说明。", [])
+
+        assert "📖 PDF 补充说明" in result
+        assert "这是 PDF 的补充说明" in result
