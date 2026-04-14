@@ -282,3 +282,53 @@ class TestConflictReport:
         data = json.loads(json_path.read_text())
         assert data["summary"]["total"] == 1
         assert len(data["conflicts"]) == 1
+
+
+import subprocess
+import sys
+
+
+class TestCodeTruthIntegration:
+    """代码为真相源集成测试"""
+
+    def test_cli_help(self):
+        """CLI 帮助信息"""
+        result = subprocess.run(
+            [sys.executable, "tests/run_code_truth_verification.py", "--help"],
+            capture_output=True,
+            text=True,
+            cwd=str(Path(__file__).parent.parent),
+        )
+        assert result.returncode == 0
+        assert "--pdf" in result.stdout
+        assert "--wiki" in result.stdout
+
+    def test_dry_run(self, tmp_path):
+        """dry-run 模式"""
+        wiki_root = tmp_path / "wiki" / "extracted" / "parameters"
+        wiki_root.mkdir(parents=True)
+        (wiki_root / "ecutwfc.md").write_text("# ecutwfc\n\n默认值: 0\n")
+
+        pdf_file = tmp_path / "pdf.txt"
+        pdf_file.write_text("ecutwfc = 50 Ry\n\n平面波基组的精度由 ecutwfc 控制。")
+
+        result = subprocess.run(
+            [
+                sys.executable,
+                "tests/run_code_truth_verification.py",
+                "--wiki",
+                str(tmp_path / "wiki"),
+                "--pdf",
+                str(pdf_file),
+                "--output",
+                str(tmp_path / "reports"),
+            ],
+            capture_output=True,
+            text=True,
+            cwd=str(Path(__file__).parent.parent),
+        )
+        assert result.returncode == 0
+        assert "冲突" in result.stdout or "Conflict" in result.stdout
+
+        reports = list((tmp_path / "reports").glob("conflict_report_*.json"))
+        assert len(reports) > 0
