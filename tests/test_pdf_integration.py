@@ -132,3 +132,46 @@ ecutwfc = 50 Ry
 
         knowledges = extractor.extract_and_match("", wiki_root.parent.parent)
         assert knowledges == []
+
+
+from tests.helpers.conflict_detector import ConflictDetector, Conflict
+
+
+class TestConflictDetector:
+    """冲突检测测试"""
+
+    @pytest.fixture
+    def detector(self):
+        return ConflictDetector()
+
+    def test_default_value_conflict(self, detector):
+        """默认值冲突检测"""
+        code_value = "0"
+        pdf_value = "50 Ry"
+
+        conflicts = detector.detect("ecutwfc", code_value, pdf_value)
+
+        assert len(conflicts) == 1
+        assert conflicts[0].param_name == "ecutwfc"
+        assert conflicts[0].conflict_type == "default_value"
+        assert conflicts[0].code_value == "0"
+        assert conflicts[0].pdf_value == "50 Ry"
+        assert conflicts[0].resolution == "code_wins"
+
+    def test_no_conflict_same_values(self, detector):
+        """值相同无冲突"""
+        conflicts = detector.detect("mixing_beta", "0.8", "0.8")
+        assert conflicts == []
+
+    def test_param_not_in_code(self, detector):
+        """PDF 有参数，代码无"""
+        conflicts = detector.detect("old_param", None, "some_value")
+
+        assert len(conflicts) == 1
+        assert conflicts[0].conflict_type == "param_not_in_code"
+        assert conflicts[0].resolution == "pdf_supplement"
+
+    def test_param_not_in_pdf(self, detector):
+        """代码有参数，PDF 无"""
+        conflicts = detector.detect("new_param", "value", None)
+        assert conflicts == []  # 不是冲突，是代码新增
