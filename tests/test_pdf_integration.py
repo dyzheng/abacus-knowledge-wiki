@@ -1,140 +1,43 @@
+"""代码真相 vs Wiki 集成测试
+
+测试 CodeTruthExtractor, ConflictDetector, ConflictReport 的集成。
+"""
+
 import pytest
+import json
 from pathlib import Path
-from tests.helpers.pdf_extractor import PdfExtractor, PdfKnowledge
+from tests.helpers.code_truth_extractor import CodeTruthExtractor
+from tests.helpers.conflict_detector import ConflictDetector, Conflict
+from tests.helpers.conflict_report import ConflictReport
 
 
-class TestPdfExtractor:
-    """PDF 知识提取测试"""
+class TestCodeTruthExtractor:
+    """代码真相提取测试"""
 
     @pytest.fixture
     def extractor(self):
-        return PdfExtractor()
+        return CodeTruthExtractor()
 
-    @pytest.fixture
-    def sample_pdf_text(self):
-        return """
-## 2.3 平面波基组
+    def test_extract_from_real_source(self, extractor):
+        """从实际源码提取参数"""
+        raw_root = Path("raw/abacus-source")
+        if not raw_root.exists():
+            pytest.skip("raw/abacus-source not available")
 
-平面波基组的精度由 ecutwfc 参数控制。推荐默认值为 50 Ry（PW基组）或 100 Ry（LCAO基组）。
+        params = extractor.extract_all(raw_root)
 
-ecutwfc = 50 Ry
+        assert len(params) > 100
+        assert "ecutwfc" in params
+        assert params["ecutwfc"].default_value == "0"
+        assert params["basis_type"].default_value == '"pw"'
+        assert params["nspin"].default_value == "1"
 
-该参数影响截断能平面波基组的精度。较高的 ecutwfc 值意味着更精确但更耗时的计算。
-
-## 2.4 结构优化
-
-relax_cg_thr 参数用于控制共轭梯度算法的收敛阈值，默认值为 0.1。
-
-relax_cg_thr = 0.1
-
-当原子间最大力小于该阈值时，结构优化认为已收敛。
-        """
-
-    def test_param_name_matching(self, extractor, sample_pdf_text, tmp_path):
-        """参数名精确匹配"""
-        wiki_root = tmp_path / "wiki" / "extracted" / "parameters"
-        wiki_root.mkdir(parents=True)
-        (wiki_root / "ecutwfc.md").write_text("# ecutwfc\n")
-        (wiki_root / "relax_cg_thr.md").write_text("# relax_cg_thr\n")
-
-        knowledges = extractor.extract_and_match(
-            sample_pdf_text, wiki_root.parent.parent
-        )
-
-        matched_params = [k.param_name for k in knowledges]
-        assert "ecutwfc" in matched_params
-        assert "relax_cg_thr" in matched_params
-
-    def test_pdf_knowledge_structure(self, extractor, sample_pdf_text, tmp_path):
-        """PDF 知识数据结构"""
-        wiki_root = tmp_path / "wiki" / "extracted" / "parameters"
-        wiki_root.mkdir(parents=True)
-        (wiki_root / "ecutwfc.md").write_text("# ecutwfc\n")
-
-        knowledges = extractor.extract_and_match(
-            sample_pdf_text, wiki_root.parent.parent
-        )
-
-        ecutwfc_knowledge = [k for k in knowledges if k.param_name == "ecutwfc"][0]
-        assert ecutwfc_knowledge.wiki_page.name == "ecutwfc.md"
-        assert "50 Ry" in ecutwfc_knowledge.value
-        assert "平面波基组" in ecutwfc_knowledge.source
-
-    def test_no_match_returns_empty(self, extractor, tmp_path):
-        """无匹配时返回空列表"""
-        wiki_root = tmp_path / "wiki" / "extracted" / "parameters"
-        wiki_root.mkdir(parents=True)
-
-        knowledges = extractor.extract_and_match("无相关内容", wiki_root.parent.parent)
-        assert knowledges == []
-
-    def test_chapter_title_matching(self, extractor, tmp_path):
-        """章节标题匹配"""
-        wiki_root = tmp_path / "wiki" / "extracted" / "parameters"
-        wiki_root.mkdir(parents=True)
-        (wiki_root / "ecutwfc.md").write_text("# ecutwfc\n")
-
-        pdf_text = """
-## 平面波基组
-
-平面波基组是密度泛函理论计算中常用的基组类型。
-推荐使用较高的截断能以获得精确的结果。
-"""
-        knowledges = extractor.extract_and_match(pdf_text, wiki_root.parent.parent)
-
-        matched_params = [k.param_name for k in knowledges]
-        assert "ecutwfc" in matched_params
-        ecutwfc_knowledge = [k for k in knowledges if k.param_name == "ecutwfc"][0]
-        assert ecutwfc_knowledge.value is None
-        assert "截断能" in ecutwfc_knowledge.source
-
-    def test_keyword_matching(self, extractor, tmp_path):
-        """关键词模式匹配"""
-        wiki_root = tmp_path / "wiki" / "extracted" / "parameters"
-        wiki_root.mkdir(parents=True)
-        (wiki_root / "ecutwfc.md").write_text("# ecutwfc\n")
-
-        pdf_text = """
-本研究中平面波基组的截断能 ecutwfc 设置为 60 Ry。
-"""
-        knowledges = extractor.extract_and_match(pdf_text, wiki_root.parent.parent)
-
-        matched_params = [k.param_name for k in knowledges]
-        assert "ecutwfc" in matched_params
-        ecutwfc_knowledge = [k for k in knowledges if k.param_name == "ecutwfc"][0]
-        assert ecutwfc_knowledge.value is None
-
-    def test_deduplication(self, extractor, tmp_path):
-        """去重行为：同一参数只保留一个条目"""
-        wiki_root = tmp_path / "wiki" / "extracted" / "parameters"
-        wiki_root.mkdir(parents=True)
-        (wiki_root / "ecutwfc.md").write_text("# ecutwfc\n")
-
-        pdf_text = """
-## 平面波基组
-
-平面波基组的精度由 ecutwfc 控制。
-
-ecutwfc = 50 Ry
-
-平面波基组 ecutwfc 推荐设置为 50 到 100 Ry 之间。
-"""
-        knowledges = extractor.extract_and_match(pdf_text, wiki_root.parent.parent)
-
-        ecutwfc_count = sum(1 for k in knowledges if k.param_name == "ecutwfc")
-        assert ecutwfc_count == 1
-
-    def test_empty_string_input(self, extractor, tmp_path):
-        """空字符串输入返回空列表"""
-        wiki_root = tmp_path / "wiki" / "extracted" / "parameters"
-        wiki_root.mkdir(parents=True)
-        (wiki_root / "ecutwfc.md").write_text("# ecutwfc\n")
-
-        knowledges = extractor.extract_and_match("", wiki_root.parent.parent)
-        assert knowledges == []
-
-
-from tests.helpers.conflict_detector import ConflictDetector, Conflict
+    def test_param_type_inference(self, extractor):
+        """参数类型推断"""
+        assert extractor._infer_type("0") == "double"
+        assert extractor._infer_type("true") == "bool"
+        assert extractor._infer_type('"scf"') == "string"
+        assert extractor._infer_type("{}") == "vector"
 
 
 class TestConflictDetector:
@@ -146,97 +49,47 @@ class TestConflictDetector:
 
     def test_default_value_conflict(self, detector):
         """默认值冲突检测"""
-        code_value = "0"
-        pdf_value = "50 Ry"
+        code_params = {"ecutwfc": "0"}
+        wiki_params = {"ecutwfc": "50 Ry"}
 
-        conflicts = detector.detect("ecutwfc", code_value, pdf_value)
+        conflicts = detector.detect_all(code_params, wiki_params)
 
         assert len(conflicts) == 1
         assert conflicts[0].param_name == "ecutwfc"
         assert conflicts[0].conflict_type == "default_value"
         assert conflicts[0].code_value == "0"
-        assert conflicts[0].pdf_value == "50 Ry"
+        assert conflicts[0].wiki_value == "50 Ry"
         assert conflicts[0].resolution == "code_wins"
 
     def test_no_conflict_same_values(self, detector):
         """值相同无冲突"""
-        conflicts = detector.detect("mixing_beta", "0.8", "0.8")
-        assert conflicts == []
+        code_params = {"mixing_beta": "0.8"}
+        wiki_params = {"mixing_beta": "0.8"}
 
-    def test_param_not_in_code(self, detector):
-        """PDF 有参数，代码无"""
-        conflicts = detector.detect("old_param", None, "some_value")
+        conflicts = detector.detect_all(code_params, wiki_params)
+        assert len(conflicts) == 0
+
+    def test_param_not_in_wiki(self, detector):
+        """代码有参数，Wiki 无"""
+        code_params = {"new_param": "value"}
+        wiki_params = {}
+
+        conflicts = detector.detect_all(code_params, wiki_params)
 
         assert len(conflicts) == 1
-        assert conflicts[0].conflict_type == "param_not_in_code"
-        assert conflicts[0].resolution == "pdf_supplement"
+        assert conflicts[0].conflict_type == "param_not_in_wiki"
+        assert conflicts[0].resolution == "wiki_supplement"
 
-    def test_param_not_in_pdf(self, detector):
-        """代码有参数，PDF 无"""
-        conflicts = detector.detect("new_param", "value", None)
-        assert conflicts == []  # 不是冲突，是代码新增
+    def test_wiki_only(self, detector):
+        """Wiki 有参数，代码无"""
+        code_params = {}
+        wiki_params = {"old_param": "value"}
 
+        conflicts = detector.detect_all(code_params, wiki_params)
 
-from tests.helpers.knowledge_fuser import KnowledgeFuser
-
-
-class TestKnowledgeFuser:
-    """知识融合测试"""
-
-    @pytest.fixture
-    def fuser(self):
-        return KnowledgeFuser()
-
-    def test_fuse_code_with_pdf_supplement(self, fuser, tmp_path):
-        """融合代码真相源 + PDF 补充说明"""
-        wiki_page = tmp_path / "ecutwfc.md"
-        wiki_page.write_text("# ecutwfc\n\n## 参数规格\n\n默认值: 0\n")
-
-        pdf_content = "平面波基组的精度由 ecutwfc 控制。推荐值为 50 Ry。"
-        conflicts = []
-
-        result = fuser.fuse(wiki_page, pdf_content, conflicts)
-
-        assert "📖 PDF 补充说明" in result
-        assert "平面波基组" in result
-        assert "默认值: 0" in result  # 代码真相保留
-
-    def test_fuse_with_conflict_annotation(self, fuser, tmp_path):
-        """融合时标注冲突"""
-        wiki_page = tmp_path / "ecutwfc.md"
-        wiki_page.write_text("# ecutwfc\n\n## 参数规格\n\n默认值: 0\n")
-
-        conflicts = [
-            Conflict(
-                param_name="ecutwfc",
-                conflict_type="default_value",
-                code_value="0",
-                pdf_value="50 Ry",
-                resolution="code_wins",
-            )
-        ]
-        pdf_content = "推荐值为 50 Ry。"
-
-        result = fuser.fuse(wiki_page, pdf_content, conflicts)
-
-        assert "⚠️ PDF 与代码差异" in result
-        assert "PDF 值: 50 Ry" in result
-        assert "代码值: 0" in result
-        assert "默认值: 0" in result  # 代码真相保留
-
-    def test_fuse_pdf_only_no_conflict(self, fuser, tmp_path):
-        """无冲突时直接补充 PDF 内容"""
-        wiki_page = tmp_path / "test.md"
-        wiki_page.write_text("# test\n\n## 描述\n")
-
-        result = fuser.fuse(wiki_page, "这是 PDF 的补充说明。", [])
-
-        assert "📖 PDF 补充说明" in result
-        assert "这是 PDF 的补充说明" in result
-
-
-import json
-from tests.helpers.conflict_report import ConflictReport
+        assert len(conflicts) == 1
+        assert conflicts[0].conflict_type == "wiki_only"
+        assert conflicts[0].resolution == "manual_review"
 
 
 class TestConflictReport:
@@ -266,7 +119,7 @@ class TestConflictReport:
 
         assert md_path.exists()
         content = md_path.read_text()
-        assert "PDF vs 代码 冲突报告" in content
+        assert "代码真相 vs Wiki 冲突报告" in content
         assert "ecutwfc" in content
         assert "50 Ry" in content
 
@@ -284,15 +137,14 @@ class TestConflictReport:
         assert len(data["conflicts"]) == 1
 
 
-import subprocess
-import sys
-
-
 class TestCodeTruthIntegration:
-    """代码为真相源集成测试"""
+    """代码真相集成测试"""
 
     def test_cli_help(self):
         """CLI 帮助信息"""
+        import subprocess
+        import sys
+
         result = subprocess.run(
             [sys.executable, "tests/run_code_truth_verification.py", "--help"],
             capture_output=True,
@@ -300,35 +152,29 @@ class TestCodeTruthIntegration:
             cwd=str(Path(__file__).parent.parent),
         )
         assert result.returncode == 0
-        assert "--pdf" in result.stdout
         assert "--wiki" in result.stdout
+        assert "--raw" in result.stdout
 
-    def test_dry_run(self, tmp_path):
-        """dry-run 模式"""
-        wiki_root = tmp_path / "wiki" / "extracted" / "parameters"
-        wiki_root.mkdir(parents=True)
-        (wiki_root / "ecutwfc.md").write_text("# ecutwfc\n\n默认值: 0\n")
-
-        pdf_file = tmp_path / "pdf.txt"
-        pdf_file.write_text("ecutwfc = 50 Ry\n\n平面波基组的精度由 ecutwfc 控制。")
+    def test_full_run(self, tmp_path):
+        """完整运行验证"""
+        import subprocess
+        import sys
 
         result = subprocess.run(
             [
                 sys.executable,
                 "tests/run_code_truth_verification.py",
-                "--wiki",
-                str(tmp_path / "wiki"),
-                "--pdf",
-                str(pdf_file),
-                "--output",
-                str(tmp_path / "reports"),
+                "--wiki", "wiki/",
+                "--raw", "raw/abacus-source",
+                "--output", str(tmp_path),
             ],
             capture_output=True,
             text=True,
             cwd=str(Path(__file__).parent.parent),
         )
         assert result.returncode == 0
-        assert "冲突" in result.stdout or "Conflict" in result.stdout
+        assert "冲突检测" in result.stdout
 
-        reports = list((tmp_path / "reports").glob("conflict_report_*.json"))
+        # 检查报告已生成
+        reports = list(tmp_path.glob("code_truth_report_*.json"))
         assert len(reports) > 0
