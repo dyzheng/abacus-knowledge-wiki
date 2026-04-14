@@ -233,3 +233,52 @@ class TestKnowledgeFuser:
 
         assert "📖 PDF 补充说明" in result
         assert "这是 PDF 的补充说明" in result
+
+
+import json
+from tests.helpers.conflict_report import ConflictReport
+
+
+class TestConflictReport:
+    """冲突报告测试"""
+
+    def test_report_generation(self, tmp_path):
+        """生成冲突报告"""
+        conflicts = [
+            Conflict("ecutwfc", "default_value", "0", "50 Ry", "code_wins"),
+            Conflict("relax_cg_thr", "default_value", "0.5", "0.1", "code_wins"),
+        ]
+
+        report = ConflictReport.from_conflicts(conflicts)
+
+        assert report.summary["total"] == 2
+        assert report.summary["conflicts"] == 2
+        assert report.summary["code_wins"] == 2
+
+    def test_save_markdown(self, tmp_path):
+        """保存 Markdown 报告"""
+        conflicts = [
+            Conflict("ecutwfc", "default_value", "0", "50 Ry", "code_wins"),
+        ]
+
+        report = ConflictReport.from_conflicts(conflicts)
+        md_path = report.save_to_file(tmp_path)
+
+        assert md_path.exists()
+        content = md_path.read_text()
+        assert "PDF vs 代码 冲突报告" in content
+        assert "ecutwfc" in content
+        assert "50 Ry" in content
+
+    def test_save_json(self, tmp_path):
+        """保存 JSON 报告"""
+        conflicts = [
+            Conflict("ecutwfc", "default_value", "0", "50 Ry", "code_wins"),
+        ]
+
+        report = ConflictReport.from_conflicts(conflicts)
+        json_path = report.save_json(tmp_path)
+
+        data = json.loads(json_path.read_text())
+        assert data["summary"]["total"] == 1
+        assert len(data["conflicts"]) == 1
