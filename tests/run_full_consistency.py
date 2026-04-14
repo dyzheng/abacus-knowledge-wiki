@@ -150,7 +150,7 @@ def main():
         md_path = report.save_to_file(output_dir)
         json_path = report.save_json(output_dir)
 
-        print(f"\nDry-run 报告已保存:")
+        print(f"\n报告已保存 (点击或复制路径打开):")
         print(f"  Markdown: {md_path}")
         print(f"  JSON:     {json_path}")
         print()
