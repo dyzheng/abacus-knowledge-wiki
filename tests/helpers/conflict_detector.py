@@ -1,93 +1,113 @@
-"""冲突检测器
+"""代码真相 vs Wiki 冲突检测器
 
-检测代码 vs PDF 的冲突：默认值、功能描述、参数存在性。
+检测代码真相源与现有 Wiki 页面的冲突。
 """
 
 from dataclasses import dataclass
-from typing import List, Optional
+from typing import List, Optional, Dict
 import re
 
 
 @dataclass
 class Conflict:
     """冲突详情"""
-
     param_name: str
-    conflict_type: str  # "default_value" | "param_not_in_code" | "feature_description"
+    conflict_type: str  # "default_value" | "param_not_in_wiki" | "wiki_only"
     code_value: Optional[str]
-    pdf_value: Optional[str]
-    resolution: str  # "code_wins" | "pdf_supplement" | "manual_review"
+    wiki_value: Optional[str]
+    resolution: str  # "code_wins" | "wiki_supplement" | "manual_review"
     description: str = ""
 
 
 class ConflictDetector:
-    """检测代码与 PDF 之间的冲突"""
+    """检测代码真相与 Wiki 的冲突"""
 
-    def detect(
+    def detect_all(
         self,
-        param_name: str,
-        code_value: Optional[str],
-        pdf_value: Optional[str],
+        code_params: Dict[str, str],  # param_name → code_value
+        wiki_params: Dict[str, str],  # param_name → wiki_value
     ) -> List[Conflict]:
-        """检测单个参数的冲突
+        """检测所有冲突
 
         Args:
-            param_name: 参数名
-            code_value: 代码中的值
-            pdf_value: PDF 中的值
+            code_params: 代码参数映射
+            wiki_params: Wiki 参数映射
 
         Returns:
             冲突列表
         """
         conflicts = []
 
-        # 情况1: 代码和 PDF 都有值，但不同
-        if code_value and pdf_value and self._values_differ(code_value, pdf_value):
-            conflicts.append(
-                Conflict(
-                    param_name=param_name,
-                    conflict_type="default_value",
-                    code_value=code_value,
-                    pdf_value=pdf_value,
-                    resolution="code_wins",
-                    description=f"默认值冲突：代码={code_value}, PDF={pdf_value}",
-                )
-            )
+        all_params = set(code_params.keys()) | set(wiki_params.keys())
 
-        # 情况2: PDF 有参数，代码无
-        elif pdf_value and not code_value:
-            conflicts.append(
-                Conflict(
-                    param_name=param_name,
-                    conflict_type="param_not_in_code",
+        for param in sorted(all_params):
+            code_val = code_params.get(param)
+            wiki_val = wiki_params.get(param)
+
+            if code_val and wiki_val:
+                # 两者都有值，检查是否冲突
+                if self._values_differ(code_val, wiki_val):
+                    conflicts.append(Conflict(
+                        param_name=param,
+                        conflict_type="default_value",
+                        code_value=code_val,
+                        wiki_value=wiki_val,
+                        resolution="code_wins",
+                        description=f"默认值冲突：代码={code_val}, Wiki={wiki_val}",
+                    ))
+                # else: 一致，无冲突
+
+            elif code_val and not wiki_val:
+                # 代码有，Wiki 无 → 建议补充
+                conflicts.append(Conflict(
+                    param_name=param,
+                    conflict_type="param_not_in_wiki",
+                    code_value=code_val,
+                    wiki_value=None,
+                    resolution="wiki_supplement",
+                    description=f"代码有参数 {param}，但 Wiki 中未记录",
+                ))
+
+            elif wiki_val and not code_val:
+                # Wiki 有，代码无 → 可能是废弃参数或非 input_parameter.h 中的参数
+                conflicts.append(Conflict(
+                    param_name=param,
+                    conflict_type="wiki_only",
                     code_value=None,
-                    pdf_value=pdf_value,
-                    resolution="pdf_supplement",
-                    description=f"PDF 提及参数 {param_name}，但代码中未找到",
-                )
-            )
-
-        # 情况3: 代码有参数，PDF 无 → 不是冲突，是代码新增
+                    wiki_value=wiki_val,
+                    resolution="manual_review",
+                    description=f"Wiki 记录参数 {param}，但代码 input_parameter.h 中未找到",
+                ))
 
         return conflicts
 
-    def _values_differ(self, code_val: str, pdf_val: str) -> bool:
+    def _values_differ(self, code_val: str, wiki_val: str) -> bool:
         """判断两个值是否实质性不同"""
         # 规范化比较
-        code_norm = code_val.strip().lower()
-        pdf_norm = pdf_val.strip().lower()
+        code_norm = code_val.strip().lower().replace('"', '')
+        wiki_norm = wiki_val.strip().lower().replace('"', '')
 
-        if code_norm == pdf_norm:
+        # 完全相同
+        if code_norm == wiki_norm:
             return False
 
-        # 数字比较（忽略单位）
-        code_num = re.findall(r"[\d.]+", code_norm)
-        pdf_num = re.findall(r"[\d.]+", pdf_norm)
+        # 提取数字比较
+        code_nums = re.findall(r'[\d.]+', code_norm)
+        wiki_nums = re.findall(r'[\d.]+', wiki_norm)
 
-        if code_num and pdf_num:
+        if code_nums and wiki_nums:
             try:
-                return abs(float(code_num[0]) - float(pdf_num[0])) > 0.001
+                if abs(float(code_nums[0]) - float(wiki_nums[0])) > 0.001:
+                    return True
             except ValueError:
                 pass
+        else:
+            # 非数字值，直接比较
+            if code_norm != wiki_norm:
+                return True
+
+        # 如果数字相同但 Wiki 有额外说明（如单位），不算冲突
+        if code_nums and wiki_nums and code_nums[0] == wiki_nums[0]:
+            return False
 
         return True

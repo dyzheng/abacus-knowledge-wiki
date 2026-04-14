@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""代码为真相源 + PDF 增量补充验证入口脚本
+"""代码真相 vs Wiki 冲突验证入口脚本
+
+从源码提取参数真相，与现有 Wiki 页面比对，生成冲突报告。
 
 用法:
     python tests/run_code_truth_verification.py [选项]
@@ -18,85 +20,102 @@ import re
 from datetime import datetime
 
 
+def extract_wiki_params(wiki_root: Path) -> dict:
+    """从 Wiki 页面提取参数默认值"""
+    params = {}
+
+    for md_file in wiki_root.rglob("*.md"):
+        if md_file.stem in ("index", "log", "knowledge-map"):
+            continue
+
+        content = md_file.read_text(encoding="utf-8", errors="ignore")
+        # 提取默认值
+        default_match = re.search(r'\*\*默认值\*\*\s*\|\s*(.+?)\s*\|', content)
+        if default_match:
+            params[md_file.stem] = default_match.group(1).strip()
+
+    return params
+
+
 def main():
-    parser = argparse.ArgumentParser(description="代码为真相源 + PDF 增量补充验证")
+    parser = argparse.ArgumentParser(description="代码真相 vs Wiki 冲突验证")
     parser.add_argument("--wiki", default="wiki/", help="Wiki 根目录")
-    parser.add_argument(
-        "--pdf",
-        default="raw/docs/_ABACUS_Developer_V0p2_full.txt",
-        help="PDF 全文提取文本",
-    )
+    parser.add_argument("--raw", default="raw/abacus-source", help="ABACUS 源码目录")
     parser.add_argument("--output", default=".test_reports/", help="报告输出目录")
-    parser.add_argument("--dry-run", action="store_true", help="仅收集，不写入")
 
     args = parser.parse_args()
 
     wiki_root = Path(args.wiki)
-    pdf_file = Path(args.pdf)
+    raw_root = Path(args.raw)
     output_dir = Path(args.output)
 
     print("=" * 60)
-    print("代码为真相源 + PDF 增量补充验证")
+    print("代码真相 vs Wiki 冲突验证")
     print("=" * 60)
-    print(f"  Wiki:   {wiki_root}")
-    print(f"  PDF:    {pdf_file}")
+    print(f"  Wiki:  {wiki_root}")
+    print(f"  Raw:   {raw_root}")
     print(f"  Output: {output_dir}")
     print()
 
-    from tests.helpers.pdf_extractor import PdfExtractor
+    from tests.helpers.code_truth_extractor import CodeTruthExtractor
     from tests.helpers.conflict_detector import ConflictDetector
     from tests.helpers.conflict_report import ConflictReport
 
-    # 加载 PDF 文本
-    if not pdf_file.exists():
-        print(f"WARNING: PDF 文本文件不存在: {pdf_file}")
-        pdf_text = ""
-    else:
-        pdf_text = pdf_file.read_text(encoding="utf-8", errors="ignore")
-        print(f"PDF 文本加载: {len(pdf_text)} 字符")
+    # 1. 从源码提取真相
+    extractor = CodeTruthExtractor()
+    code_params_raw = extractor.extract_all(raw_root)
+    code_params = {name: param.default_value for name, param in code_params_raw.items()}
+    print(f"代码真相提取: {len(code_params)} 个参数")
 
-    # 提取 PDF 知识并匹配
-    extractor = PdfExtractor()
-    pdf_knowledges = extractor.extract_and_match(pdf_text, wiki_root)
-    print(f"PDF 知识匹配: {len(pdf_knowledges)} 条")
+    # 2. 从 Wiki 提取参数值
+    wiki_params = extract_wiki_params(wiki_root)
+    print(f"Wiki 参数提取: {len(wiki_params)} 个参数")
+    print()
 
-    # 检测冲突
+    # 3. 检测冲突
     detector = ConflictDetector()
-    all_conflicts = []
-    for knowledge in pdf_knowledges:
-        # 从 Wiki 页面提取代码值
-        code_value = None
-        if knowledge.wiki_page.exists():
-            content = knowledge.wiki_page.read_text(encoding="utf-8", errors="ignore")
-            # 简单提取：查找"默认值"或"值"
-            val_match = re.search(r"(?:默认值|值)\s*[:：]\s*(.+)", content)
-            if val_match:
-                code_value = val_match.group(1).strip()
+    conflicts = detector.detect_all(code_params, wiki_params)
+    print(f"冲突检测: {len(conflicts)} 条")
 
-        conflicts = detector.detect(knowledge.param_name, code_value, knowledge.value)
-        all_conflicts.extend(conflicts)
+    # 统计
+    code_wins = sum(1 for c in conflicts if c.resolution == "code_wins")
+    wiki_supplement = sum(1 for c in conflicts if c.resolution == "wiki_supplement")
+    manual_review = sum(1 for c in conflicts if c.resolution == "manual_review")
+    consistent = len(wiki_params) - code_wins - manual_review
 
-    print(f"冲突检测: {len(all_conflicts)} 条")
+    print(f"  默认值冲突: {code_wins}")
+    print(f"  Wiki 需补充: {wiki_supplement}")
+    print(f"  需人工审核: {manual_review}")
+    print(f"  一致: {consistent}")
+    print()
 
-    # 生成报告
-    if not args.dry_run and all_conflicts:
-        report = ConflictReport.from_conflicts(all_conflicts)
-        md_path = report.save_to_file(output_dir)
-        json_path = report.save_json(output_dir)
+    # 4. 生成报告
+    report = ConflictReport.from_conflicts(conflicts)
+    md_path = report.save_to_file(output_dir)
+    json_path = report.save_json(output_dir)
 
-        print(f"\n报告已保存 (点击或复制路径打开):")
-        print(f"  Markdown: {md_path}")
-        print(f"  JSON:     {json_path}")
+    print(f"报告已保存 (点击或复制路径打开):")
+    print(f"  Markdown: {md_path}")
+    print(f"  JSON:     {json_path}")
 
-    # 输出摘要
-    if all_conflicts:
-        print(f"\n冲突摘要:")
-        for conflict in all_conflicts:
-            print(
-                f"  ❌ {conflict.param_name}: PDF={conflict.pdf_value}, Code={conflict.code_value}"
-            )
-    else:
-        print(f"\n✅ 无冲突发现")
+    # 5. 输出冲突摘要
+    if code_wins > 0:
+        print(f"\n默认值冲突（以代码为准）:")
+        for c in conflicts:
+            if c.conflict_type == "default_value":
+                print(f"  ❌ {c.param_name}: Wiki={c.wiki_value}, Code={c.code_value}")
+
+    if wiki_supplement > 0:
+        print(f"\n代码有但 Wiki 未记录（前 20 个）:")
+        for c in conflicts[:20]:
+            if c.conflict_type == "param_not_in_wiki":
+                print(f"  + {c.param_name}: {c.code_value}")
+
+    if manual_review > 0:
+        print(f"\nWiki 有但代码未找到:")
+        for c in conflicts:
+            if c.conflict_type == "wiki_only":
+                print(f"  ? {c.param_name}: Wiki={c.wiki_value}")
 
     print()
     print("=" * 60)
