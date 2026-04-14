@@ -94,7 +94,7 @@ class ConsistencyReport:
         """
         output_dir.mkdir(parents=True, exist_ok=True)
         ts = self.timestamp.replace(":", "-").replace(".", "-")
-        output_path = output_dir / f"full_consistency_report_{ts}.md"
+        output_path = (output_dir / f"full_consistency_report_{ts}.md").resolve()
 
         content = self._generate_markdown()
         output_path.write_text(content, encoding="utf-8")
@@ -112,7 +112,7 @@ class ConsistencyReport:
         """
         output_dir.mkdir(parents=True, exist_ok=True)
         ts = self.timestamp.replace(":", "-").replace(".", "-")
-        output_path = output_dir / f"full_consistency_report_{ts}.json"
+        output_path = (output_dir / f"full_consistency_report_{ts}.json").resolve()
 
         data = {
             "timestamp": self.timestamp,
