@@ -4,7 +4,7 @@
 """
 
 from pathlib import Path
-from typing import List, Dict
+from typing import List, Dict, Optional
 from dataclasses import dataclass
 import re
 
@@ -14,13 +14,18 @@ class PdfKnowledge:
     """从 PDF 提取的知识"""
 
     param_name: str
-    value: str
+    value: Optional[str]
     source: str
     wiki_page: Path
 
 
 class PdfExtractor:
     """从 PDF 全文提取结构化知识"""
+
+    CONTEXT_SIZE = 200
+    CHAPTER_CONTENT_LIMIT = 300
+    VALUE_MIN_LENGTH = 3
+    VALUE_MAX_LENGTH = 50
 
     PDF_KEYWORDS_TO_PARAM: Dict[str, str] = {
         "平面波基组.*ecutwfc": "ecutwfc",
@@ -62,21 +67,23 @@ class PdfExtractor:
             匹配到的 PDF 知识列表
         """
         knowledges = []
-        param_pages = list((wiki_root / "extracted" / "parameters").rglob("*.md"))
+        param_dir = wiki_root / "extracted" / "parameters"
+        if not wiki_root.exists() or not param_dir.exists():
+            return []
+        param_pages = list(param_dir.rglob("*.md"))
         param_names = {p.stem: p for p in param_pages}
 
-        param_pattern = re.compile(r"(\w+)\s*[=:]\s*([^\n,;]{3,50})")
+        param_pattern = re.compile(
+            rf"(\w+)\s*[=:]\s*([^\n,;]{{{self.VALUE_MIN_LENGTH},{self.VALUE_MAX_LENGTH}}})"
+        )
         for match in param_pattern.finditer(pdf_text):
             param_name = match.group(1)
             param_value = match.group(2).strip()
             if param_name in param_names:
-                context = self._get_context(pdf_text, match.start(), 200)
+                context = self._get_context(pdf_text, match.start(), self.CONTEXT_SIZE)
                 knowledges.append(
-                    PdfKnowledge(
-                        param_name=param_name,
-                        value=param_value,
-                        source=context,
-                        wiki_page=param_names[param_name],
+                    self._create_knowledge(
+                        param_name, param_value, context, param_names[param_name]
                     )
                 )
 
@@ -87,13 +94,12 @@ class PdfExtractor:
                 )
                 chapter_match = chapter_pattern.search(pdf_text)
                 if chapter_match:
-                    chapter_content = chapter_match.group(1)[:300]
+                    chapter_content = chapter_match.group(1)[
+                        : self.CHAPTER_CONTENT_LIMIT
+                    ]
                     knowledges.append(
-                        PdfKnowledge(
-                            param_name=wiki_name,
-                            value=None,
-                            source=chapter_content,
-                            wiki_page=param_names[wiki_name],
+                        self._create_knowledge(
+                            wiki_name, None, chapter_content, param_names[wiki_name]
                         )
                     )
 
@@ -101,17 +107,26 @@ class PdfExtractor:
             if param_name in param_names:
                 match = re.search(pattern, pdf_text, re.IGNORECASE)
                 if match:
-                    context = self._get_context(pdf_text, match.start(), 200)
+                    context = self._get_context(
+                        pdf_text, match.start(), self.CONTEXT_SIZE
+                    )
                     knowledges.append(
-                        PdfKnowledge(
-                            param_name=param_name,
-                            value=None,
-                            source=context,
-                            wiki_page=param_names[param_name],
+                        self._create_knowledge(
+                            param_name, None, context, param_names[param_name]
                         )
                     )
 
         return self._deduplicate(knowledges)
+
+    def _create_knowledge(
+        self, param_name: str, value: Optional[str], source: str, wiki_page: Path
+    ) -> PdfKnowledge:
+        return PdfKnowledge(
+            param_name=param_name,
+            value=value,
+            source=source,
+            wiki_page=wiki_page,
+        )
 
     def _get_context(self, text: str, pos: int, context_size: int) -> str:
         """获取匹配位置周围的上下文"""
