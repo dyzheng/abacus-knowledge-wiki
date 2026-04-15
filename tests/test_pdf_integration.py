@@ -32,6 +32,31 @@ class TestCodeTruthExtractor:
         assert params["basis_type"].default_value == '"pw"'
         assert params["nspin"].default_value == "1"
 
+    def test_extract_defaults_from_real_source(self, extractor):
+        """提取完整默认值信息（含条件默认值）"""
+        raw_root = Path("raw/abacus-source")
+        if not raw_root.exists():
+            pytest.skip("raw/abacus-source not available")
+
+        defaults = extractor.extract_defaults(raw_root)
+
+        assert len(defaults) > 100
+        assert "ecutwfc" in defaults
+        assert defaults["ecutwfc"].initial == "0"
+        # ecutwfc has conditional defaults: 50 for PW, 100 for LCAO
+        assert len(defaults["ecutwfc"].conditions) > 0
+        assert "50" in defaults["ecutwfc"].actual
+
+        assert "mixing_beta" in defaults
+        assert defaults["mixing_beta"].initial == "-1.0"
+        # mixing_beta has conditional defaults: 0.8 for nspin=1, 0.4 for nspin=2/4
+        assert "0.8" in defaults["mixing_beta"].actual
+
+        assert "relax_cg_thr" in defaults
+        assert defaults["relax_cg_thr"].initial == "0.5"
+        # relax_cg_thr has no conditional override
+        assert defaults["relax_cg_thr"].actual == "0.5"
+
     def test_param_type_inference(self, extractor):
         """参数类型推断"""
         assert extractor._infer_type("0") == "double"
@@ -90,6 +115,40 @@ class TestConflictDetector:
         assert len(conflicts) == 1
         assert conflicts[0].conflict_type == "wiki_only"
         assert conflicts[0].resolution == "manual_review"
+
+    def test_code_default_info_conflict(self, detector):
+        """CodeDefaultInfo 对象冲突检测"""
+        from tests.helpers.code_truth_extractor import CodeDefaultInfo
+
+        code_params = {
+            "ecutwfc": CodeDefaultInfo(
+                name="ecutwfc", initial="0", actual="50 (PW) / 100 (LCAO)"
+            )
+        }
+        wiki_params = {"ecutwfc": "50 Ry"}
+
+        conflicts = detector.detect_all(code_params, wiki_params)
+
+        # Wiki value 50 matches one of the conditional values, so no conflict
+        assert len(conflicts) == 0
+
+    def test_code_default_info_no_match(self, detector):
+        """CodeDefaultInfo 不匹配 Wiki 值"""
+        from tests.helpers.code_truth_extractor import CodeDefaultInfo
+
+        code_params = {
+            "relax_cg_thr": CodeDefaultInfo(
+                name="relax_cg_thr", initial="0.5", actual="0.5"
+            )
+        }
+        wiki_params = {"relax_cg_thr": "0.1"}
+
+        conflicts = detector.detect_all(code_params, wiki_params)
+
+        assert len(conflicts) == 1
+        assert conflicts[0].param_name == "relax_cg_thr"
+        assert conflicts[0].conflict_type == "default_value"
+        assert conflicts[0].code_value == "0.5"
 
 
 class TestConflictReport:
@@ -164,9 +223,12 @@ class TestCodeTruthIntegration:
             [
                 sys.executable,
                 "tests/run_code_truth_verification.py",
-                "--wiki", "wiki/",
-                "--raw", "raw/abacus-source",
-                "--output", str(tmp_path),
+                "--wiki",
+                "wiki/",
+                "--raw",
+                "raw/abacus-source",
+                "--output",
+                str(tmp_path),
             ],
             capture_output=True,
             text=True,

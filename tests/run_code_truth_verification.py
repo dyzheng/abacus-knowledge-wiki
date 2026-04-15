@@ -30,7 +30,7 @@ def extract_wiki_params(wiki_root: Path) -> dict:
 
         content = md_file.read_text(encoding="utf-8", errors="ignore")
         # 提取默认值
-        default_match = re.search(r'\*\*默认值\*\*\s*\|\s*(.+?)\s*\|', content)
+        default_match = re.search(r"\*\*默认值\*\*\s*\|\s*(.+?)\s*\|", content)
         if default_match:
             params[md_file.stem] = default_match.group(1).strip()
 
@@ -63,8 +63,8 @@ def main():
 
     # 1. 从源码提取真相
     extractor = CodeTruthExtractor()
-    code_params_raw = extractor.extract_all(raw_root)
-    code_params = {name: param.default_value for name, param in code_params_raw.items()}
+    code_defaults = extractor.extract_defaults(raw_root)
+    code_params = {name: info for name, info in code_defaults.items()}
     print(f"代码真相提取: {len(code_params)} 个参数")
 
     # 2. 从 Wiki 提取参数值
