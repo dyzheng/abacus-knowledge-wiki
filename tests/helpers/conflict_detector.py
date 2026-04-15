@@ -111,47 +111,75 @@ class ConflictDetector:
         return str(code_entry)
 
     def _values_differ(self, code_val: str, wiki_val: str) -> bool:
-        """判断两个值是否实质性不同"""
-        # 规范化比较
+        """判断两个值是否实质性不同
+
+        增强版：处理条件默认值的自然语言描述
+        """
+        # 1. 规范化
         code_norm = code_val.strip().lower().replace('"', "")
         wiki_norm = wiki_val.strip().lower().replace('"', "")
 
-        # 完全相同
+        # 2. 完全相同
         if code_norm == wiki_norm:
             return False
 
-        # 对于条件性默认值（如 "50 (PW) / 100 (LCAO)"），检查 wiki 值是否匹配任一条件
-        if " / " in code_norm:
-            # Extract all numeric values from code
-            code_parts = code_norm.split(" / ")
-            for part in code_parts:
-                part_nums = re.findall(r"[\d.]+", part.strip())
-                wiki_nums = re.findall(r"[\d.]+", wiki_norm)
-                if part_nums and wiki_nums:
-                    try:
-                        if abs(float(part_nums[0]) - float(wiki_nums[0])) < 0.001:
-                            return False  # Wiki matches one of the conditional values
-                    except ValueError:
-                        pass
-            return True
+        # 3. Wiki 是条件描述（包含 "/" 或 "自动" 或 "见下表"）
+        wiki_is_conditional = (
+            "/" in wiki_norm
+            or "自动" in wiki_norm
+            or "见下表" in wiki_norm
+            or "取决于" in wiki_norm
+            or "视情况" in wiki_norm
+        )
 
-        # 提取数字比较
-        code_nums = re.findall(r"[\d.]+", code_norm)
-        wiki_nums = re.findall(r"[\d.]+", wiki_norm)
+        # 4. 代码是条件描述
+        code_is_conditional = "/" in code_norm and (
+            "(" in code_norm or "==" in code_norm
+        )
 
-        if code_nums and wiki_nums:
-            try:
-                if abs(float(code_nums[0]) - float(wiki_nums[0])) > 0.001:
-                    return True
-            except ValueError:
-                pass
-        else:
-            # 非数字值，直接比较
-            if code_norm != wiki_norm:
-                return True
+        # 5. 两者都是条件描述 → 提取数字比较
+        if wiki_is_conditional or code_is_conditional:
+            wiki_nums = self._extract_all_numbers(wiki_norm)
+            code_nums = self._extract_all_numbers(code_norm)
 
-        # 如果数字相同但 Wiki 有额外说明（如单位），不算冲突
-        if code_nums and wiki_nums and code_nums[0] == wiki_nums[0]:
-            return False
+            # 如果数字集合完全匹配 → 一致
+            if wiki_nums and code_nums:
+                wiki_num_set = set(wiki_nums)
+                code_num_set = set(code_nums)
 
-        return True
+                # Wiki 的数字都出现在代码中 → 一致
+                if wiki_num_set.issubset(code_num_set) or code_num_set.issubset(
+                    wiki_num_set
+                ):
+                    return False
+
+                # 有部分重叠 → 可能一致，不算冲突
+                if wiki_num_set & code_num_set:
+                    return False
+
+            # Wiki 说"自动"，代码有条件值 → 一致
+            if "自动" in wiki_norm or "见下表" in wiki_norm:
+                if code_is_conditional:
+                    return False
+
+        # 6. 两者都是具体值 → 直接比较
+        code_num = self._extract_first_number(code_norm)
+        wiki_num = self._extract_first_number(wiki_norm)
+
+        if code_num is not None and wiki_num is not None:
+            return abs(code_num - wiki_num) > 0.001
+
+        # 7. 非数字值，直接比较
+        return code_norm != wiki_norm
+
+    def _extract_all_numbers(self, text: str) -> list:
+        """提取文本中的所有数字（浮点数）"""
+        matches = re.findall(r"[\d]+\.?[\d]*", text)
+        return [float(m) for m in matches if m]
+
+    def _extract_first_number(self, text: str) -> Optional[float]:
+        """提取文本中的第一个数字（浮点数）"""
+        match = re.search(r"[\d]+\.?[\d]*", text)
+        if match:
+            return float(match.group())
+        return None

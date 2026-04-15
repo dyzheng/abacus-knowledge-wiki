@@ -150,6 +150,44 @@ class TestConflictDetector:
         assert conflicts[0].conflict_type == "default_value"
         assert conflicts[0].code_value == "0.5"
 
+    def test_conditional_defaults_ecutwfc_no_conflict(self, detector):
+        """ecutwfc: Wiki条件描述与代码条件描述一致 → 无冲突"""
+        code_params = {"ecutwfc": "50 (PW) / 100 (LCAO)"}
+        wiki_params = {"ecutwfc": "50 Ry（PW基组）/ 100 Ry（LCAO基组）"}
+
+        conflicts = detector.detect_all(code_params, wiki_params)
+
+        assert len(conflicts) == 0
+
+    def test_conditional_defaults_mixing_beta_no_conflict(self, detector):
+        """mixing_beta: Wiki说"自动"，代码有条件值 → 无冲突"""
+        code_params = {"mixing_beta": "0.8 (nspin == 1) / 0.4 (nspin == 2)"}
+        wiki_params = {"mixing_beta": "自动（见下表）"}
+
+        conflicts = detector.detect_all(code_params, wiki_params)
+
+        assert len(conflicts) == 0
+
+    def test_concrete_values_differ_relax_cg_thr_conflict(self, detector):
+        """relax_cg_thr: 两者都是具体值且不同 → 冲突"""
+        code_params = {"relax_cg_thr": "0.5"}
+        wiki_params = {"relax_cg_thr": "0.1"}
+
+        conflicts = detector.detect_all(code_params, wiki_params)
+
+        assert len(conflicts) == 1
+        assert conflicts[0].param_name == "relax_cg_thr"
+        assert conflicts[0].conflict_type == "default_value"
+
+    def test_same_concrete_values_no_conflict(self, detector):
+        """basis_type: 两者都是具体值且相同 → 无冲突"""
+        code_params = {"basis_type": "pw"}
+        wiki_params = {"basis_type": "pw"}
+
+        conflicts = detector.detect_all(code_params, wiki_params)
+
+        assert len(conflicts) == 0
+
 
 class TestConflictReport:
     """冲突报告测试"""
